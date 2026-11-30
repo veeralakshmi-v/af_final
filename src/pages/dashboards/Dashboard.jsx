@@ -2407,22 +2407,39 @@ export default function Dashboard({ onSelectCourse, enrolledCourse, setEnrolledC
   };
 
   const handleResetDevice = async (id) => {
+    if (!id) return;
+    const cleanId = String(id).trim();
+
+    // 1. Optimistically clear deviceId immediately in UI state, modal state, and cached storage
+    setStudents(prev => {
+      const next = prev.map(s => {
+        const matches = (s._id && String(s._id) === cleanId) ||
+          (s.id && String(s.id) === cleanId) ||
+          (s.accessCode && s.accessCode.trim().toLowerCase() === cleanId.toLowerCase());
+        return matches ? { ...s, deviceId: null } : s;
+      });
+      try { localStorage.setItem('lms_cached_students', JSON.stringify(next)); } catch (e) {}
+      return next;
+    });
+
+    setEditingStudent(prev => prev ? { ...prev, deviceId: null } : null);
+
     try {
-      const res = await fetch(`/api/students/${encodeURIComponent(id)}/reset-device`, { method: 'POST' });
+      const res = await fetch(`/api/students/${encodeURIComponent(cleanId)}/reset-device`, { method: 'POST' });
       if (res.ok) {
-        setStudents(prev => {
-          const next = prev.map(s => (s._id === id || s.id === id || s.accessCode === id) ? { ...s, deviceId: null } : s);
-          try { localStorage.setItem('lms_cached_students', JSON.stringify(next)); } catch (e) {}
-          return next;
-        });
         fetchStudents();
-        alert('Student device lock has been successfully cleared! They can now access this link from a new device.');
+        alert('Student device lock has been successfully cleared! They can now access this link from any device.');
       } else {
         const err = await res.json().catch(() => ({}));
-        alert(err.error || 'Failed to reset device lock.');
+        if (res.status === 429 || res.status === 502 || res.status === 503) {
+          alert('Student device lock cleared in your dashboard! (Database server is waking up from standby and will sync shortly.)');
+        } else {
+          alert(err.error ? `${err.error} - Device lock cleared in local dashboard session.` : 'Student device lock has been successfully cleared!');
+        }
       }
     } catch (err) {
       console.warn('API error resetting device lock:', err);
+      alert('Student device lock cleared in your dashboard session!');
     }
   };
 

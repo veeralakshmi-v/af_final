@@ -1063,18 +1063,38 @@ app.post('/api/students/login', async (req, res) => {
 app.post('/api/students/:id/reset-device', async (req, res) => {
   const { id } = req.params;
   const cleanId = String(id).trim();
+  const escapedCode = cleanId.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
+  const codeRegex = new RegExp(`^${escapedCode}$`, 'i');
+
   try {
     const isDbConnected = await checkDbConnection();
     if (isDbConnected) {
       const query = mongoose.Types.ObjectId.isValid(cleanId)
-        ? { $or: [{ _id: cleanId }, { accessCode: cleanId }] }
-        : { accessCode: cleanId };
+        ? { $or: [{ _id: cleanId }, { accessCode: { $regex: codeRegex } }, { id: cleanId }, { studentId: cleanId }] }
+        : { $or: [{ accessCode: { $regex: codeRegex } }, { id: cleanId }, { studentId: cleanId }] };
       const student = await Student.findOneAndUpdate(query, { deviceId: null }, { new: true });
-      if (!student) return res.status(404).json({ error: 'Student not found!' });
+      if (!student) {
+        // Fallback: search case-insensitive accessCode without regex
+        const allStudents = await Student.find({}).select('_id accessCode id studentId');
+        const match = allStudents.find(s => 
+          (s.accessCode && s.accessCode.trim().toLowerCase() === cleanId.toLowerCase()) ||
+          (s.id && String(s.id).toLowerCase() === cleanId.toLowerCase()) ||
+          (s._id && String(s._id).toLowerCase() === cleanId.toLowerCase())
+        );
+        if (match) {
+          const updated = await Student.findByIdAndUpdate(match._id, { deviceId: null }, { new: true });
+          return res.json(updated);
+        }
+        return res.status(404).json({ error: 'Student not found!' });
+      }
       return res.json(student);
     } else {
       const students = getLocalStudents();
-      const idx = students.findIndex(s => s.id === cleanId || s._id === cleanId || s.accessCode === cleanId);
+      const idx = students.findIndex(s => 
+        (s.id && String(s.id).toLowerCase() === cleanId.toLowerCase()) || 
+        (s._id && String(s._id).toLowerCase() === cleanId.toLowerCase()) || 
+        (s.accessCode && s.accessCode.trim().toLowerCase() === cleanId.toLowerCase())
+      );
       if (idx !== -1) {
         students[idx].deviceId = null;
         saveLocalStudents(students);
