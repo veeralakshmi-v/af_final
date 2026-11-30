@@ -1427,6 +1427,8 @@ export default function LandingPage({ onLoginSuccess }) {
         const err = await res.json().catch(() => ({}));
         if (res.status === 429 || res.status >= 500 || !err.error) {
           if (tryCachedStudentLogin()) return;
+          setErrorMsg(err.error || 'Database server is waking up from standby. Please wait a few seconds and try again.');
+          return;
         }
         setErrorMsg(err.error || 'Login failed. Check Access Key.');
       }

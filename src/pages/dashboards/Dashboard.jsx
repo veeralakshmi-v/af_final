@@ -2020,9 +2020,9 @@ export default function Dashboard({ onSelectCourse, enrolledCourse, setEnrolledC
         setEditingStudent(null);
         fetchStudents();
       } else {
-        if (res.status === 429) {
-          // Cloudflare rate limit: changes are already safely saved to local and cached state
-          console.warn('Status 429 encountered, local optimistic state preserved.');
+        if (res.status === 429 || res.status === 503) {
+          // Cloudflare/Render rate limit or cold start: changes are already safely saved to local and cached state
+          console.warn('Status 429/503 encountered, local optimistic state preserved.');
           setEditingStudent(null);
         } else {
           const err = await res.json().catch(() => ({}));
@@ -2334,7 +2334,7 @@ export default function Dashboard({ onSelectCourse, enrolledCourse, setEnrolledC
         fetchStudents();
       } else {
         const err = await res.json().catch(() => ({}));
-        setAdminError(err.error || (res.status === 413 ? 'Student photo file is too large! Please choose a smaller photo.' : `Registration failed (Status ${res.status}).`));
+        setAdminError(err.error || (res.status === 413 ? 'Student photo file is too large! Please choose a smaller photo.' : (res.status === 429 || res.status === 503) ? 'Database server is waking up from standby (free tier). Please wait a few seconds and try enrolling again.' : `Registration failed (Status ${res.status}).`));
       }
     } catch (err) {
       setAdminError(err.message ? `Registration issue: ${err.message}` : 'Could not reach backend API server.');
@@ -2383,7 +2383,11 @@ export default function Dashboard({ onSelectCourse, enrolledCourse, setEnrolledC
         setActiveTab('database');
       } else {
         const err = await res.json().catch(() => ({}));
-        setAdminError(err.error || `Failed to register staff (Status ${res.status}).`);
+        if (res.status === 429 || res.status === 503) {
+          setAdminError(err.error || 'Database server is waking up from standby (free tier). Please wait a few seconds and click Create Staff Credentials again.');
+        } else {
+          setAdminError(err.error || `Failed to register staff (Status ${res.status}).`);
+        }
       }
     } catch (err) {
       setAdminError(err.message ? `Staff registration issue: ${err.message}` : 'Could not reach backend API server.');

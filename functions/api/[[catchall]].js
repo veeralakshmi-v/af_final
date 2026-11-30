@@ -20,32 +20,72 @@ export async function onRequest(context) {
   }
   cleanHeaders.set('host', 'af-final.onrender.com');
 
-  try {
-    const proxyRequest = new Request(backendUrl, {
-      method: context.request.method,
-      headers: cleanHeaders,
-      body: ['GET', 'HEAD'].includes(context.request.method) ? undefined : context.request.body,
-      redirect: 'follow',
-    });
+  const body = ['GET', 'HEAD'].includes(context.request.method)
+    ? undefined
+    : await context.request.arrayBuffer();
 
-    const response = await fetch(proxyRequest);
-    const resHeaders = new Headers(response.headers);
+  const maxRetries = 2;
+  let lastResponse = null;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (attempt > 0) {
+      await new Promise(r => setTimeout(r, 2200));
+    }
+
+    try {
+      const proxyRequest = new Request(backendUrl.toString(), {
+        method: context.request.method,
+        headers: cleanHeaders,
+        body: body ? body.slice(0) : undefined,
+        redirect: 'follow',
+      });
+
+      const response = await fetch(proxyRequest);
+      lastResponse = response;
+
+      const isHibernating = response.status === 429 || response.status === 502 || response.status === 503;
+      if (!isHibernating || attempt === maxRetries) {
+        break;
+      }
+    } catch (fetchErr) {
+      if (attempt === maxRetries) {
+        return new Response(JSON.stringify({ error: 'Backend unreachable: ' + fetchErr.message }), {
+          status: 502,
+          headers: { 'Content-Type': 'application/json', 'access-control-allow-origin': '*' }
+        });
+      }
+    }
+  }
+
+  if (lastResponse) {
+    const resHeaders = new Headers(lastResponse.headers);
     resHeaders.set('access-control-allow-origin', '*');
     resHeaders.set('access-control-allow-methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
     resHeaders.set('access-control-allow-headers', 'Content-Type, Authorization');
-    // Delete content-encoding and content-length so Cloudflare/browser correctly handles decompressed streams
     resHeaders.delete('content-encoding');
     resHeaders.delete('content-length');
 
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
+    if (lastResponse.status === 429 || lastResponse.status === 502) {
+      return new Response(JSON.stringify({ error: 'Database server is waking up from standby. Please wait a few seconds and try again.' }), {
+        status: 503,
+        headers: {
+          'Content-Type': 'application/json',
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
+          'access-control-allow-headers': 'Content-Type, Authorization'
+        }
+      });
+    }
+
+    return new Response(lastResponse.body, {
+      status: lastResponse.status,
+      statusText: lastResponse.statusText,
       headers: resHeaders
     });
-  } catch (err) {
-    return new Response(JSON.stringify({ error: 'Backend unreachable: ' + err.message }), {
-      status: 502,
-      headers: { 'Content-Type': 'application/json', 'access-control-allow-origin': '*' }
-    });
   }
+
+  return new Response(JSON.stringify({ error: 'No response received from backend' }), {
+    status: 502,
+    headers: { 'Content-Type': 'application/json', 'access-control-allow-origin': '*' }
+  });
 }
