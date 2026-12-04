@@ -635,7 +635,7 @@ function App() {
       } else if (course === 'spoko_story') {
         setActiveNode({ moduleId: 'spoko_story_day1', tabId: 'story_reading' });
       } else if (course === 'tally_prime') {
-        setActiveNode({ moduleId: 'before_tally_m1', tabId: 'bt_m1_l1' });
+        setActiveNode({ moduleId: 'before_tally_prereq', tabId: 'bt_t1' });
       } else if (course === 'web_design_20days') {
         setActiveNode({ moduleId: 'web_design_day1', tabId: 'intro' });
       } else if (course === 'html_css') {
