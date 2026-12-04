@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
-  BookOpen, CheckCircle, ArrowLeft, ArrowRight, Check,
-  Store, ClipboardCheck, Award, RotateCcw, Eye, Bot, List, BookmarkCheck, Languages
+  BookOpen, CheckCircle, ArrowLeft, ArrowRight,
+  Store, ClipboardCheck, Eye, Bot, List, BookmarkCheck, Languages
 } from 'lucide-react';
 import { BEFORE_TALLY_TOPICS, getBeforeTallyTopic } from './beforeTallyData';
 import BeforeTallyVisuals from './BeforeTallyVisuals';
@@ -21,8 +21,6 @@ export default function BeforeTallyModule({
   const [showTopicList, setShowTopicList] = useState(false);
   const [showTamil, setShowTamil] = useState(true);
   const [revealedPractice, setRevealedPractice] = useState({});
-  const [quizSelected, setQuizSelected] = useState({});
-  const [quizChecked, setQuizChecked] = useState({});
 
   const [localFallbackDone, setLocalFallbackDone] = useState(() => {
     try {
@@ -35,8 +33,6 @@ export default function BeforeTallyModule({
 
   useEffect(() => {
     setRevealedPractice({});
-    setQuizSelected({});
-    setQuizChecked({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [topic.id]);
 
@@ -73,36 +69,6 @@ export default function BeforeTallyModule({
       await onToggleComplete(lessonKey, nextState);
     }
   };
-
-  const handleSelectOption = (qIdx, optIdx) => {
-    if (quizChecked[qIdx]) return;
-    setQuizSelected(prev => ({ ...prev, [qIdx]: optIdx }));
-  };
-
-  const handleCheckQuestion = (qIdx) => {
-    if (quizSelected[qIdx] !== undefined) {
-      setQuizChecked(prev => ({ ...prev, [qIdx]: true }));
-    }
-  };
-
-  const handleCheckAll = () => {
-    const next = {};
-    (topic.quiz || []).forEach((_, idx) => {
-      if (quizSelected[idx] !== undefined) next[idx] = true;
-    });
-    setQuizChecked(next);
-  };
-
-  const handleResetQuiz = () => {
-    setQuizSelected({});
-    setQuizChecked({});
-  };
-
-  const checkedCount = Object.keys(quizChecked).length;
-  const totalQuizCount = (topic.quiz || []).length;
-  const quizScore = (topic.quiz || []).reduce((acc, q, idx) => (
-    quizChecked[idx] && quizSelected[idx] === q.ans ? acc + 1 : acc
-  ), 0);
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%', paddingBottom: '4rem' }}>
@@ -543,142 +509,6 @@ export default function BeforeTallyModule({
                       fontWeight: 600
                     }}>
                       ✅ {pq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* QUICK 5-QUESTION QUIZ */}
-      {Array.isArray(topic.quiz) && (
-        <div style={{
-          background: '#ffffff',
-          border: '1px solid #cbd5e1',
-          borderTop: '4px solid #059669',
-          borderRadius: '16px',
-          padding: '1.35rem',
-          marginBottom: '1.75rem'
-        }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid #e2e8f0' }}>
-            <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Award size={19} color="#059669" /> 📝 Quick Quiz ({totalQuizCount} Questions)
-            </h3>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ background: '#ecfdf5', border: '1px solid #86efac', color: '#065f46', fontWeight: 800, fontSize: '0.85rem', padding: '4px 12px', borderRadius: '18px' }}>
-                Score: {quizScore} / {totalQuizCount}
-              </span>
-              {Object.keys(quizSelected).length > 0 && checkedCount < totalQuizCount && (
-                <button
-                  type="button"
-                  onClick={handleCheckAll}
-                  style={{ background: '#059669', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '5px 12px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
-                >
-                  Check Selected
-                </button>
-              )}
-              {checkedCount > 0 && (
-                <button
-                  type="button"
-                  onClick={handleResetQuiz}
-                  style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '5px 10px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                >
-                  <RotateCcw size={13} /> Retry
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div style={{ display: 'grid', gap: '0.95rem' }}>
-            {topic.quiz.map((qItem, qIdx) => {
-              const chosen = quizSelected[qIdx];
-              const isSelected = chosen !== undefined;
-              const isChecked = !!quizChecked[qIdx];
-              const isCorrect = isChecked && chosen === qItem.ans;
-
-              return (
-                <div key={qIdx} style={{
-                  background: '#f8fafc',
-                  border: isChecked ? (isCorrect ? '1.5px solid #22c55e' : '1.5px solid #ef4444') : '1px solid #e2e8f0',
-                  borderRadius: '12px',
-                  padding: '1rem'
-                }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f172a', marginBottom: '0.7rem' }}>
-                    Q{qIdx + 1}. {qItem.q}
-                  </div>
-                  <div style={{ display: 'grid', gap: '0.45rem' }}>
-                    {(qItem.opts || []).map((opt, optIdx) => {
-                      const isThisChosen = chosen === optIdx;
-                      const isThisCorrect = optIdx === qItem.ans;
-                      let bg = '#ffffff';
-                      let border = '1px solid #cbd5e1';
-                      let color = '#1e293b';
-
-                      if (isChecked) {
-                        if (isThisCorrect) { bg = '#f0fdf4'; border = '2px solid #16a34a'; color = '#14532d'; }
-                        else if (isThisChosen) { bg = '#fef2f2'; border = '2px solid #dc2626'; color = '#7f1d1d'; }
-                      } else if (isThisChosen) {
-                        bg = '#eff6ff'; border = '2px solid #2563eb'; color = '#1e40af';
-                      }
-
-                      return (
-                        <button
-                          key={optIdx}
-                          type="button"
-                          onClick={() => handleSelectOption(qIdx, optIdx)}
-                          style={{
-                            textAlign: 'left',
-                            background: bg,
-                            border,
-                            color,
-                            borderRadius: '8px',
-                            padding: '0.55rem 0.8rem',
-                            fontSize: '0.86rem',
-                            fontWeight: isThisChosen || (isChecked && isThisCorrect) ? 700 : 500,
-                            cursor: isChecked ? 'default' : 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '8px'
-                          }}
-                        >
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span style={{
-                              width: '22px', height: '22px', borderRadius: '50%', display: 'inline-flex',
-                              alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800, flexShrink: 0,
-                              background: isThisChosen ? (isChecked ? (isThisCorrect ? '#16a34a' : '#dc2626') : '#2563eb') : '#e2e8f0',
-                              color: isThisChosen ? '#ffffff' : '#475569'
-                            }}>
-                              {String.fromCharCode(65 + optIdx)}
-                            </span>
-                            <span>{opt}</span>
-                          </span>
-                          {isChecked && isThisCorrect && <Check size={15} color="#16a34a" style={{ flexShrink: 0 }} />}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {!isChecked && isSelected && (
-                    <button
-                      type="button"
-                      onClick={() => handleCheckQuestion(qIdx)}
-                      style={{ marginTop: '0.6rem', background: '#059669', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '5px 12px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
-                    >
-                      Check Answer
-                    </button>
-                  )}
-
-                  {isChecked && (
-                    <div style={{ marginTop: '0.75rem', paddingTop: '0.6rem', borderTop: '1px solid #e2e8f0' }}>
-                      <div style={{ fontWeight: 800, fontSize: '0.86rem', color: isCorrect ? '#15803d' : '#dc2626', marginBottom: '0.25rem' }}>
-                        {isCorrect ? '✅ Correct!' : `❌ Answer: Option ${String.fromCharCode(65 + qItem.ans)} (${qItem.opts[qItem.ans]})`}
-                      </div>
-                      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.5rem 0.7rem', fontSize: '0.82rem', color: '#166534' }}>
-                        💡 {qItem.exp}
-                      </div>
                     </div>
                   )}
                 </div>
