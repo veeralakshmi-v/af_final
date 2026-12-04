@@ -1,4 +1,5 @@
 import React from 'react';
+import { BEFORE_TALLY_OUTLINE } from './pages/tally/beforeTallyData/syllabusOutline';
 import {
   BookOpen, LayoutTemplate, Type, Box, Image as ImageIcon, FileText,
   Code, CheckCircle, LayoutGrid, Layers, MonitorPlay, MousePointerClick,
@@ -660,8 +661,19 @@ export const agenticAiCourseData = [
 ];
 
 export const tallyCourseData = [
+  ...BEFORE_TALLY_OUTLINE.map((mod, idx) => ({
+    id: mod.id,
+    ...(idx === 0 ? { levelHeader: 'Before Tally – Accounting Fundamentals' } : {}),
+    title: mod.title,
+    items: mod.lessons.map((lesson) => ({
+      id: lesson.id,
+      label: `${lesson.lessonNumber}. ${lesson.title}`,
+      icon: <BookOpen size={18} />
+    }))
+  })),
   {
     id: 'tally_prime_module1',
+    levelHeader: 'Tally Prime Practical Modules',
     title: 'Day 1 - Accounting Foundations & Setup',
     items: [
       { id: 'overview', label: 'Overview & Concept', icon: <BookOpen size={18} /> },

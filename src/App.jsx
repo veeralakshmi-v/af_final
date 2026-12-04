@@ -271,6 +271,7 @@ const SpokoReasoningLevel3Day20 = lazy(() => import('./pages/spoko/SpokoReasonin
 const SpokoReasoningLevel3Day21 = lazy(() => import('./pages/spoko/SpokoReasoningLevel3Day21'));
 import { htmlCourseData, sqlCourseData, summerSqlCourseData, daSqlCourseData, powerBiCourseData, agenticAiCourseData, inductionCourseData, pythonFullStackCourseData, pythonCourseData, pythonDaCourseData, generativeAiCourseData, genaiAgenticAiCourseData, reactCourseData, gitCourseData, jsonCourseData, djangoCourseData, devopsCourseData, statsCourseData, numpyCourseData, coreJsCourseData, pandasCourseData, matplotlibCourseData, seabornCourseData, tallyCourseData, webDesignCourseData, spokoStoryCourseData, spokoProCourseData, spokoHrCourseData, spokoReasoningCourseData } from './courseData';
 const CertGenAIAgenticDay1 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay1'));
+const BeforeTallyModule = lazy(() => import('./pages/tally/BeforeTallyModule'));
 const TallyCourseDay = lazy(() => import('./pages/tally/TallyCourseDay'));
 const AssignmentSubmissionPage = lazy(() => import('./components/AssignmentSubmissionPage'));
 import { isModuleLocked, getLockReason } from './utils/htmlCssLocking';
@@ -387,6 +388,18 @@ function App() {
 
   const toggleLessonCompletion = async (lessonKey, completed) => {
     if (!session || session.role !== 'student') return;
+
+    // Optimistic update so UI & Progress % respond immediately
+    setCompletedLessons(prev => {
+      const next = completed
+        ? Array.from(new Set([...prev, lessonKey]))
+        : prev.filter(k => k !== lessonKey);
+      try {
+        localStorage.setItem('lms_student_completed_lessons', JSON.stringify(next));
+      } catch (e) {}
+      return next;
+    });
+
     try {
       const res = await fetch(`/api/students/${session.studentId}/progress`, {
         method: 'POST',
@@ -622,7 +635,7 @@ function App() {
       } else if (course === 'spoko_story') {
         setActiveNode({ moduleId: 'spoko_story_day1', tabId: 'story_reading' });
       } else if (course === 'tally_prime') {
-        setActiveNode({ moduleId: 'tally_prime_module1', tabId: 'day1' });
+        setActiveNode({ moduleId: 'before_tally_m1', tabId: 'bt_m1_l1' });
       } else if (course === 'web_design_20days') {
         setActiveNode({ moduleId: 'web_design_day1', tabId: 'intro' });
       } else if (course === 'html_css') {
@@ -954,6 +967,19 @@ function App() {
                 {activeNode.moduleId === 'powerbi_module7' && <PowerBIDay7 activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}
                 {activeNode.moduleId === 'powerbi_module8' && <PowerBIDay8 activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}
                 {activeNode.moduleId === 'powerbi_module9' && <PowerBIProjects activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}
+
+                {/* Before Tally – Accounting Fundamentals (Inside Tally Prime Course) */}
+                {activeNode.moduleId.startsWith('before_tally_') && (
+                  <BeforeTallyModule
+                    moduleId={activeNode.moduleId}
+                    lessonId={activeNode.tabId}
+                    onNavigate={handleNavClick}
+                    openAITutor={openAITutor}
+                    completedLessons={completedLessons}
+                    onToggleComplete={toggleLessonCompletion}
+                    session={session}
+                  />
+                )}
 
                 {/* Tally Prime Course Rendering */}
                 {activeNode.moduleId.startsWith('tally_') && (
@@ -1397,7 +1423,7 @@ function App() {
             )}
 
             {/* 🔽 TOPIC PROGRESS BAR AT BOTTOM OF EACH TOPIC */}
-            {session?.role === 'student' && activeCourse !== 'spoko_pro' && activeCourse !== 'spoko_hr' && activeCourse !== 'hr_interview_mastery' && activeCourse !== 'spoko_reasoning' && activeNode.tabId !== 'ai_workflow' && !['assignment', 'assignment_work', 'assessment', 'submission', 'js_assignment', 'assignment_day7', 'assignment_day8'].includes(activeNode.tabId) && (
+            {session?.role === 'student' && !activeNode?.moduleId?.startsWith('before_tally_') && activeCourse !== 'spoko_pro' && activeCourse !== 'spoko_hr' && activeCourse !== 'hr_interview_mastery' && activeCourse !== 'spoko_reasoning' && activeNode.tabId !== 'ai_workflow' && !['assignment', 'assignment_work', 'assessment', 'submission', 'js_assignment', 'assignment_day7', 'assignment_day8'].includes(activeNode.tabId) && (
               <div style={{
                 background: '#ffffff',
                 border: '1px solid var(--surface-border)',

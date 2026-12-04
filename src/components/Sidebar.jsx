@@ -32,16 +32,15 @@ export default function Sidebar({ courseStructure, activeNode, onNavClick, onBac
     }));
   };
 
-  const allItems = courseStructure ? courseStructure.flatMap(m => m.items || []) : [];
-  const activeIndex = allItems.findIndex(item => item.id === activeNode?.tabId);
-  const totalItems = allItems.length || 1;
+  const allModuleItems = courseStructure ? courseStructure.flatMap(m => (m.items || []).map(item => ({ moduleId: m.id, item }))) : [];
+  const totalItems = allModuleItems.length || 1;
 
-  // Calculate completed count for the current course
-  const completedInThisCourse = allItems.filter(item => {
-    const key = `${activeCourse}:${activeNode?.moduleId || ''}:${item.id}`;
-    // Support multiple matches (with course prepended or legacy module:tab format)
+  // Calculate completed count accurately across every module in the current course
+  const completedInThisCourse = allModuleItems.filter(({ moduleId, item }) => {
+    const key = `${activeCourse}:${moduleId}:${item.id}`;
     return completedLessons.includes(key) ||
-      completedLessons.includes(`${activeNode?.moduleId || ''}:${item.id}`);
+      completedLessons.includes(`${moduleId}:${item.id}`) ||
+      completedLessons.includes(item.id);
   }).length;
 
   const progressPercent = totalItems > 0 ? Math.min(100, Math.round((completedInThisCourse / totalItems) * 100)) : 0;
@@ -70,6 +69,7 @@ export default function Sidebar({ courseStructure, activeNode, onNavClick, onBac
     if (firstId.includes('pandas')) return 360; // 6h
     if (firstId.includes('matplotlib')) return 300; // 5h
     if (firstId.includes('seaborn')) return 240; // 4h
+    if (firstId.includes('before_tally') || firstId.includes('tally')) return 2700; // 45h
     return 765; // HTML, CSS & Bootstrap default
   };
 
@@ -158,10 +158,10 @@ export default function Sidebar({ courseStructure, activeNode, onNavClick, onBac
                   padding: '0.65rem 0.9rem',
                   background: module.levelHeader.includes('Level 3')
                     ? 'linear-gradient(135deg, #fdf4ff 0%, #ede9fe 100%)'
-                    : module.levelHeader.includes('Level 2')
-                    ? 'linear-gradient(135deg, #ecfdf5 0%, #e0e7ff 100%)'
+                    : module.levelHeader.includes('Level 2') || module.levelHeader.includes('Before Tally')
+                    ? 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)'
                     : 'linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%)',
-                  border: `1.5px solid ${module.levelHeader.includes('Level 3') ? '#d8b4fe' : module.levelHeader.includes('Level 2') ? '#86efac' : '#c7d2fe'}`,
+                  border: `1.5px solid ${module.levelHeader.includes('Level 3') ? '#d8b4fe' : (module.levelHeader.includes('Level 2') || module.levelHeader.includes('Before Tally')) ? '#6ee7b7' : '#c7d2fe'}`,
                   borderRadius: '10px',
                   display: 'flex',
                   alignItems: 'center',

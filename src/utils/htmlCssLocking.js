@@ -704,6 +704,11 @@ export function isModuleLocked(courseKeyOrModuleId, targetModuleIdOrValidations,
   // First module of any course is never locked for students
   if (index <= 0) return false;
 
+  // Before Tally – Accounting Fundamentals modules & Tally Prime Day 1 stay freely accessible to enrolled/verified students
+  if (targetModuleId && (targetModuleId.startsWith('before_tally_') || targetModuleId === 'tally_prime_module1')) {
+    return false;
+  }
+
   // If index is 1 and target module is Day 1 (e.g. react_module1 after react_js_essentials), it is open by default!
   const targetModuleObj = (COURSE_DATA_MAP[courseKey] || []).find(m => m.id === targetModuleId);
   if (index <= 1 && targetModuleObj) {
@@ -779,6 +784,10 @@ export function getLockReason(courseKeyOrModuleId, targetModuleIdOrValidations, 
   const order = getCourseModuleOrder(courseKey, targetModuleId);
   const index = order.indexOf(targetModuleId);
   if (index <= 0) return null;
+
+  if (targetModuleId && (targetModuleId.startsWith('before_tally_') || targetModuleId === 'tally_prime_module1')) {
+    return null;
+  }
 
   const targetModuleObj = (COURSE_DATA_MAP[courseKey] || []).find(m => m.id === targetModuleId);
   if (index <= 1 && targetModuleObj) {
