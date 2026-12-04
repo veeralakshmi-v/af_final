@@ -328,54 +328,6 @@ export default function BeforeTallyModule({
         </div>
       </div>
 
-      {/* TAMIL GLOSSARY SECTION */}
-      {showTamil && Array.isArray(topic.keyTermsTamil) && topic.keyTermsTamil.length > 0 && (
-        <div style={{
-          background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
-          border: '1px solid #fde68a',
-          borderRadius: '14px',
-          padding: '1rem 1.2rem',
-          marginBottom: '1.25rem'
-        }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontSize: '0.9rem',
-            fontWeight: 800,
-            color: '#92400e',
-            marginBottom: '0.75rem'
-          }}>
-            <Languages size={17} />
-            <span>தமிழ் கலைச்சொற்கள் (Accounting Terms in Tamil)</span>
-          </div>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '0.65rem'
-          }}>
-            {topic.keyTermsTamil.map((termObj, tIdx) => (
-              <div key={tIdx} style={{
-                background: '#ffffff',
-                border: '1px solid #fde68a',
-                borderRadius: '10px',
-                padding: '0.65rem 0.85rem'
-              }}>
-                <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a' }}>
-                  {termObj.english}
-                </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#b45309', margin: '0.15rem 0' }}>
-                  {termObj.tamil}
-                </div>
-                <div style={{ fontSize: '0.79rem', color: '#475569', lineHeight: 1.45 }}>
-                  {termObj.simpleMeaning}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* CONCISE "WHAT IS WHAT" CARDS */}
       <div style={{ display: 'grid', gap: '0.85rem', marginBottom: '1.65rem' }}>
         {(topic.whatIsWhat || []).map((item, idx) => (
