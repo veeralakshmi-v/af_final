@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   BookOpen, CheckCircle, ArrowLeft, ArrowRight, Check,
-  Store, ClipboardCheck, Award, RotateCcw, Eye, Bot, List, BookmarkCheck
+  Store, ClipboardCheck, Award, RotateCcw, Eye, Bot, List, BookmarkCheck, Languages
 } from 'lucide-react';
 import { BEFORE_TALLY_TOPICS, getBeforeTallyTopic } from './beforeTallyData';
 import BeforeTallyVisuals from './BeforeTallyVisuals';
@@ -19,6 +19,7 @@ export default function BeforeTallyModule({
   const { current: topic, prev: prevTopic, next: nextTopic, totalCount } = getBeforeTallyTopic(lessonId);
 
   const [showTopicList, setShowTopicList] = useState(false);
+  const [showTamil, setShowTamil] = useState(true);
   const [revealedPractice, setRevealedPractice] = useState({});
   const [quizSelected, setQuizSelected] = useState({});
   const [quizChecked, setQuizChecked] = useState({});
@@ -156,6 +157,11 @@ export default function BeforeTallyModule({
             <h1 style={{ margin: '0 0 0.4rem 0', fontSize: '1.75rem', fontWeight: 900 }}>
               {topic.topicNumber}. {topic.title}
             </h1>
+            {showTamil && topic.tamilTitle && (
+              <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#a7f3d0', marginBottom: '0.4rem' }}>
+                தமிழ்: {topic.tamilTitle}
+              </div>
+            )}
             <p style={{ margin: 0, fontSize: '0.95rem', color: '#ecfdf5', lineHeight: 1.55, maxWidth: '680px' }}>
               {topic.oneLineSummary}
             </p>
@@ -301,7 +307,7 @@ export default function BeforeTallyModule({
         </div>
       )}
 
-      {/* AI TUTOR SHORTCUT ROW */}
+      {/* AI TUTOR & TAMIL TOGGLE SHORTCUT ROW */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '1rem' }}>
         <span style={{
           background: '#dbeafe',
@@ -314,26 +320,95 @@ export default function BeforeTallyModule({
         }}>
           📖 What is What — Quick Concept Breakdown
         </span>
-        <button
-          type="button"
-          onClick={() => openAITutor && openAITutor(`Give me a 1-minute beginner summary of "${topic.title}" with a simple ₹ shop example.`)}
-          style={{
-            background: '#eff6ff',
-            border: '1px solid #bfdbfe',
-            color: '#1d4ed8',
-            borderRadius: '10px',
-            padding: '5px 12px',
-            fontSize: '0.82rem',
-            fontWeight: 700,
-            cursor: 'pointer',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px'
-          }}
-        >
-          <Bot size={15} /> Ask AI Tutor
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => setShowTamil((prev) => !prev)}
+            style={{
+              background: showTamil ? '#ecfdf5' : '#f8fafc',
+              border: `1px solid ${showTamil ? '#6ee7b7' : '#cbd5e1'}`,
+              color: showTamil ? '#065f46' : '#475569',
+              borderRadius: '10px',
+              padding: '5px 12px',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Languages size={15} /> தமிழ் Meanings: {showTamil ? 'ON' : 'OFF'}
+          </button>
+          <button
+            type="button"
+            onClick={() => openAITutor && openAITutor(`Give me a 1-minute beginner summary of "${topic.title}" with simple Tamil meanings and a ₹ shop example.`)}
+            style={{
+              background: '#eff6ff',
+              border: '1px solid #bfdbfe',
+              color: '#1d4ed8',
+              borderRadius: '10px',
+              padding: '5px 12px',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Bot size={15} /> Ask AI Tutor
+          </button>
+        </div>
       </div>
+
+      {/* TAMIL GLOSSARY SECTION */}
+      {showTamil && Array.isArray(topic.keyTermsTamil) && topic.keyTermsTamil.length > 0 && (
+        <div style={{
+          background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
+          border: '1px solid #fde68a',
+          borderRadius: '14px',
+          padding: '1rem 1.2rem',
+          marginBottom: '1.25rem'
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '0.9rem',
+            fontWeight: 800,
+            color: '#92400e',
+            marginBottom: '0.75rem'
+          }}>
+            <Languages size={17} />
+            <span>தமிழ் கலைச்சொற்கள் (Accounting Terms in Tamil)</span>
+          </div>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '0.65rem'
+          }}>
+            {topic.keyTermsTamil.map((termObj, tIdx) => (
+              <div key={tIdx} style={{
+                background: '#ffffff',
+                border: '1px solid #fde68a',
+                borderRadius: '10px',
+                padding: '0.65rem 0.85rem'
+              }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a' }}>
+                  {termObj.english}
+                </div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#b45309', margin: '0.15rem 0' }}>
+                  {termObj.tamil}
+                </div>
+                <div style={{ fontSize: '0.79rem', color: '#475569', lineHeight: 1.45 }}>
+                  {termObj.simpleMeaning}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* CONCISE "WHAT IS WHAT" CARDS */}
       <div style={{ display: 'grid', gap: '0.85rem', marginBottom: '1.65rem' }}>
@@ -346,12 +421,42 @@ export default function BeforeTallyModule({
             padding: '1.1rem 1.25rem',
             boxShadow: '0 2px 8px rgba(15,23,42,0.03)'
           }}>
-            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>
-              {item.term}
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.35rem' }}>
+              <span style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0f172a' }}>
+                {item.term}
+              </span>
+              {showTamil && item.tamilTerm && (
+                <span style={{
+                  background: '#fef3c7',
+                  color: '#92400e',
+                  border: '1px solid #fde68a',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  padding: '2px 9px',
+                  borderRadius: '999px'
+                }}>
+                  {item.tamilTerm}
+                </span>
+              )}
             </div>
             <p style={{ margin: '0 0 0.55rem 0', fontSize: '0.94rem', color: '#334155', lineHeight: 1.6 }}>
               {item.meaning}
             </p>
+            {showTamil && item.tamilMeaning && (
+              <div style={{
+                background: '#fffbeb',
+                border: '1px solid #fde68a',
+                borderRadius: '8px',
+                padding: '0.45rem 0.75rem',
+                fontSize: '0.86rem',
+                color: '#78350f',
+                fontWeight: 600,
+                lineHeight: 1.55,
+                marginBottom: '0.55rem'
+              }}>
+                <strong>தமிழ் விளக்கம்:</strong> {item.tamilMeaning}
+              </div>
+            )}
             <div style={{
               background: '#f8fafc',
               border: '1px solid #e2e8f0',
