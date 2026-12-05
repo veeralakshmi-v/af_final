@@ -146,7 +146,20 @@ export default function TallyCourseDay({
     }
   };
   
-  const [activeTab, setActiveTab] = useState(propActiveTab || 'overview');
+  const dayBadgeMap = {
+    day1: 'Day 3', day2: 'Day 4', day3: 'Day 5', day4: 'Day 6',
+    tally_project1: 'Mini Project',
+    day5: 'Day 7', day6: 'Day 8', day7: 'Day 9', day8: 'Day 10', day9: 'Day 11',
+    day10: 'Day 12', day11: 'Day 13', day12: 'Day 14', day13: 'Day 15', day14: 'Day 16',
+    day15: 'Day 17', day16: 'Day 18', day17: 'Day 19', day18: 'Day 20', day19: 'Day 21',
+    day20: 'Day 22', day21: 'Day 23', day22: 'Day 24', day23: 'Day 25', day24: 'Day 26',
+    day25: 'Day 27', day26: 'Day 28', day27: 'Day 29', day28: 'Day 30', day29: 'Day 31',
+    day30: 'Day 32', day31: 'Final Project & Assessment'
+  };
+  const displayDayBadge = dayBadgeMap[effectiveDayId] || effectiveDayId;
+
+  const normalizeTab = (t) => (!t || t === 'ai_activity' ? 'overview' : t);
+  const [activeTab, setActiveTab] = useState(normalizeTab(propActiveTab));
   
   // Interactive Quiz States
   const [quizSelected, setQuizSelected] = useState({});
@@ -156,13 +169,13 @@ export default function TallyCourseDay({
   // Sync tab with external prop
   useEffect(() => {
     if (propActiveTab) {
-      setActiveTab(propActiveTab);
+      setActiveTab(normalizeTab(propActiveTab));
     }
   }, [propActiveTab]);
 
   // Reset page states when effectiveDayId changes
   useEffect(() => {
-    setActiveTab(propActiveTab || 'overview');
+    setActiveTab(normalizeTab(propActiveTab));
     setQuizSelected({});
     setQuizChecked({});
     setReflectionChecks({});
@@ -272,7 +285,7 @@ export default function TallyCourseDay({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <span style={{ fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', background: 'rgba(255,255,255,0.15)', padding: '0.3rem 0.8rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-              📅 {dayId.replace('day', 'Day ').replace('tally_prime_module', 'Day ')} of Tally Prime
+              📅 {displayDayBadge} of Tally Prime
             </span>
             <h1 style={{ fontSize: '1.8rem', margin: 0, fontWeight: 800 }}>{dayData.title}</h1>
           </div>
@@ -435,59 +448,6 @@ export default function TallyCourseDay({
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
               <button className="btn btn-outline" onClick={() => handleTabChange('overview')}>Back</button>
-              <button className="btn btn-primary" onClick={() => handleTabChange('ai_activity')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                Proceed to AI Activity <ArrowRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {/* TAB 3: AI ACTIVITY */}
-        {activeTab === 'ai_activity' && (
-          <motion.div
-            key="ai_activity"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.2 }}
-            className="learning-card"
-          >
-            <div style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', color: 'white', padding: '1.8rem', borderRadius: '14px', marginBottom: '2rem', boxShadow: '0 6px 15px rgba(37,99,235,0.2)' }}>
-              <h3 style={{ margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.25rem' }}>
-                <Sparkles size={22} color="#93c5fd" /> AI Accounting Challenge & Assistant
-              </h3>
-              <p style={{ margin: 0, opacity: 0.9, fontSize: '0.95rem', lineHeight: 1.6 }}>
-                Copy the prompt below and paste it into your AI Tutor or ChatGPT to test your transaction classifications and get personalized tutor feedback.
-              </p>
-            </div>
-
-            <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '12px', border: '1px solid #cbd5e1', marginBottom: '2rem' }}>
-              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.8rem', fontSize: '1rem' }}>
-                📋 Copy-Paste Prompt Template:
-              </strong>
-              <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', padding: '1.2rem', borderRadius: '10px', color: '#334155', fontSize: '0.92rem', lineHeight: 1.7, whiteSpace: 'pre-wrap', fontFamily: 'monospace' }}>
-                {typeof dayData.aiActivity === 'object' && dayData.aiActivity !== null ? (
-                  <div>
-                    {dayData.aiActivity.title && <div style={{ fontWeight: 'bold', color: '#2563eb', marginBottom: '0.6rem' }}>{dayData.aiActivity.title}</div>}
-                    <div style={{ whiteSpace: 'pre-wrap' }}>{dayData.aiActivity.prompt || JSON.stringify(dayData.aiActivity, null, 2)}</div>
-                  </div>
-                ) : (
-                  dayData.aiActivity
-                )}
-              </div>
-              {openAITutor && (
-                <button
-                  onClick={() => openAITutor(typeof dayData.aiActivity === 'object' ? (dayData.aiActivity.prompt || JSON.stringify(dayData.aiActivity)) : dayData.aiActivity)}
-                  className="btn btn-primary"
-                  style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '6px', background: '#2563eb' }}
-                >
-                  <Bot size={16} /> Open Prompt in AI Tutor
-                </button>
-              )}
-            </div>
-
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
-              <button className="btn btn-outline" onClick={() => handleTabChange('practical')}>Back</button>
               <button className="btn btn-primary" onClick={() => handleTabChange('assignment')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 Proceed to Assignment <ArrowRight size={16} />
               </button>
@@ -619,7 +579,7 @@ export default function TallyCourseDay({
             </form>
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
-              <button className="btn btn-outline" onClick={() => handleTabChange('ai_activity')}>Back</button>
+              <button className="btn btn-outline" onClick={() => handleTabChange('practical')}>Back</button>
               <button className="btn btn-primary" onClick={() => handleTabChange('quiz')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 Take Quick Quiz <ArrowRight size={16} />
               </button>
@@ -806,7 +766,7 @@ export default function TallyCourseDay({
                 <CheckCircle size={22} color="#059669" /> Daily Student Self Check
               </h3>
               <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                Check each item you feel confident about. If you leave any item unchecked, we recommend reviewing that concept or asking the AI Tutor.
+                Check each item you feel confident about. If you leave any item unchecked, we recommend reviewing the lesson notes and practicing again in Tally Prime.
               </p>
 
               <div style={{ display: 'grid', gap: '0.8rem' }}>

@@ -470,6 +470,7 @@ function App() {
   };
 
   const openAITutor = (question) => {
+    if (activeCourse === 'tally_prime') return;
     setInitialQuestion(question);
     setTutorOpen(true);
   };
@@ -1490,13 +1491,15 @@ function App() {
             )}
             </Suspense>
           </div>
-          <FloatingAITutor
-            isOpen={tutorOpen}
-            onOpen={() => setTutorOpen(true)}
-            onClose={() => setTutorOpen(false)}
-            initialQuestion={initialQuestion}
-            activeCourse={activeCourse}
-          />
+          {activeCourse !== 'tally_prime' && (
+            <FloatingAITutor
+              isOpen={tutorOpen}
+              onOpen={() => setTutorOpen(true)}
+              onClose={() => setTutorOpen(false)}
+              initialQuestion={initialQuestion}
+              activeCourse={activeCourse}
+            />
+          )}
         </>
       )}
 

@@ -222,21 +222,21 @@ export const HTML_CSS_ASSIGNMENTS_CONFIG = {
 
 export const TALLY_ASSIGNMENTS_CONFIG = {
   tally_prime_module1: {
-    dayTitle: 'Day 1 - Accounting Foundations & Setup',
-    assignmentTitle: 'Day 1 Practical Assignment: Double Entry System & Tally Company Setup',
+    dayTitle: 'Day 3 - Intro to Tally, Setup & Company Creation',
+    assignmentTitle: 'Day 3 Practical Assignment: Organization Types, Tally Setup & Company Creation',
     tasks: [
-      'Install Tally Prime in free Educational Mode on your computer.',
-      'Create a company named "Alpha Fly Computer Education" with State set to Tamil Nadu.',
-      'Classify the 3 Golden Rules: Personal (Debit receiver, Credit giver), Real (Debit in, Credit out), Nominal (Debit expenses, Credit incomes).',
-      'Explain Modern Rules of Accounting for Assets, Liabilities, Capital, Expenses, and Incomes.',
-      'Document the shortcut key (Ctrl+A) used to save company profiles and forms in Tally.'
+      'Explain what Tally Prime is and list 4 key accounting & GST tasks it automates for Indian businesses.',
+      'Compare Types of Organizations (Sole Proprietorship, Partnership/LLP, Private Limited) and Business Models (Trading, Service, Manufacturing) with one example each.',
+      'Classify Real, Personal, and Nominal accounts and apply Golden/Modern Rules for 3 shop transactions.',
+      'Download & install Tally Prime from tallysolutions.com, open it in Educational Mode, and list the 3 allowed practice dates (1st, 2nd, 31st).',
+      'Create a Company named "Alpha Tech Computers" (or your practice company) with State set to Tamil Nadu, Financial Year 01-Apr-2026, save using Ctrl+A, and note the F11 Features shortcut.'
     ],
     nextModuleId: 'tally_prime_module2',
-    nextModuleTitle: 'Day 2 - Pre-defined & Custom Groups'
+    nextModuleTitle: 'Day 4 - Pre-defined & Custom Groups'
   },
   tally_prime_module2: {
-    dayTitle: 'Day 2 - Pre-defined & Custom Groups',
-    assignmentTitle: 'Day 2 Practical Assignment: 28 Pre-defined Groups & Custom Sub-Groups',
+    dayTitle: 'Day 4 - Pre-defined & Custom Groups',
+    assignmentTitle: 'Day 4 Practical Assignment: 28 Pre-defined Groups & Custom Sub-Groups',
     tasks: [
       'Identify the 15 Primary Groups (Fixed Assets, Current Assets, Capital, etc.) in Tally Prime.',
       'Identify the 13 Sub-Groups (Bank Accounts, Cash-in-hand, Sundry Debtors, Sundry Creditors, etc.).',
@@ -245,11 +245,11 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Submit your explanation of why groups act as organizational folders in Tally.'
     ],
     nextModuleId: 'tally_prime_module3',
-    nextModuleTitle: 'Day 3 - Ledgers Creation & Classification'
+    nextModuleTitle: 'Day 5 - Ledgers Creation & Classification'
   },
   tally_prime_module3: {
-    dayTitle: 'Day 3 - Ledgers Creation & Classification',
-    assignmentTitle: 'Day 3 Practical Assignment: 20 Ledgers Creation & Group Classification',
+    dayTitle: 'Day 5 - Ledgers Creation & Classification',
+    assignmentTitle: 'Day 5 Practical Assignment: 20 Ledgers Creation & Group Classification',
     tasks: [
       'Identify the 2 pre-defined default ledgers in Tally (Cash A/c and Profit & Loss A/c).',
       'Create and classify 20 distinct business ledgers under their correct parent groups.',
@@ -258,18 +258,17 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Submit the ledger mapping table showing Ledger Name and Assigned Parent Group.'
     ],
     nextModuleId: 'tally_prime_module4',
-    nextModuleTitle: 'Day 4 - Accounting Reports & Financial Statements'
+    nextModuleTitle: 'Day 6 - Accounting Reports & Financial Statements'
   },
   tally_prime_module4: {
-    dayTitle: 'Day 4 - Accounting Reports & Financial Statements',
-    assignmentTitle: 'Day 4 Assignment: Analyse a Company\'s Basic Financial Reports',
+    dayTitle: 'Day 6 - Accounting Reports & Financial Statements',
+    assignmentTitle: 'Day 6 Assignment: Analyse a Company\'s Basic Financial Reports',
     tasks: [
       'Inspect and audit transactions in the Day Book using F2 / Alt+F2 date range filters.',
       'Generate the Trial Balance from Display More Reports and verify arithmetical balance (Total Debits = Total Credits).',
       'Analyze the Profit & Loss Account to evaluate Gross Profit margin % and Net Profit margin %.',
       'Examine the Balance Sheet to verify the fundamental accounting equation (Capital + Liabilities = Assets).',
-      'Generate individual Ledger Reports under Account Books for Customer and Bank accounts.',
-      'Complete the AI Activity: Give an AI-generated explanation of a sample financial report.'
+      'Generate individual Ledger Reports under Account Books for Customer and Bank accounts.'
     ],
     nextModuleId: 'tally_prime_project1',
     nextModuleTitle: 'Mini Project: Small Trading Business'
@@ -285,11 +284,11 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Submit the verified Trial Balance total debits and credits with detailed transaction breakdown.'
     ],
     nextModuleId: 'tally_prime_module5',
-    nextModuleTitle: 'Day 5 - Complete Accounting Practice'
+    nextModuleTitle: 'Day 7 - Complete Accounting Practice'
   },
   tally_prime_module5: {
-    dayTitle: 'Day 5 - Complete Accounting Practice',
-    assignmentTitle: 'Day 5 Capstone Assignment: 20 Advanced Mixed Transactions & Year-End Adjustments',
+    dayTitle: 'Day 7 - Complete Accounting Practice',
+    assignmentTitle: 'Day 7 Capstone Assignment: 20 Advanced Mixed Transactions & Year-End Adjustments',
     tasks: [
       'Record Purchase & Sales Returns using Debit Note (Alt+F5) and Credit Note (Alt+F6).',
       'Record internal Bank-to-Bank and Petty Cash transfers using Contra (F4).',
@@ -298,37 +297,37 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Submit your final Balance Sheet and comprehensive learning reflection for staff evaluation.'
     ],
     nextModuleId: 'tally_prime_module6',
-    nextModuleTitle: 'Day 6 — Inventory Basics: Stock Groups & Items'
+    nextModuleTitle: 'Day 8 — Inventory Basics: Stock Groups & Items'
   },
   tally_prime_module6: {
-    dayTitle: 'Day 6 — Inventory Basics: Stock Groups & Items',
-    assignmentTitle: 'Day 6 Assignment: Inventory Basics & Master Creation Setup',
+    dayTitle: 'Day 8 — Inventory Basics: Stock Groups & Items',
+    assignmentTitle: 'Day 8 Assignment: Inventory Basics & Master Creation Setup',
     tasks: [
       'Create Simple Units (Pcs, Box, Strip, Kg, Bottle) and Compound Units (1 Box = 10 Strips).',
       'Create hierarchical Stock Groups and parallel Stock Categories.',
       'Configure 10 Stock Items with opening quantities, base units, and purchase rates.',
-      'Complete the AI Task: Classify products into appropriate stock groups.',
+      'Classify all 10 products into appropriate stock groups and categories.',
       'Verify the inventory balances and valuation in the Stock Summary report.'
     ],
     nextModuleId: 'tally_prime_module7',
-    nextModuleTitle: 'Day 7 — Godown & Batch Management'
+    nextModuleTitle: 'Day 9 — Godown & Batch Management'
   },
   tally_prime_module7: {
-    dayTitle: 'Day 7 — Godown & Batch Management',
-    assignmentTitle: 'Day 7 Assignment: Create a Multi-Location Inventory System',
+    dayTitle: 'Day 9 — Godown & Batch Management',
+    assignmentTitle: 'Day 9 Assignment: Create a Multi-Location Inventory System',
     tasks: [
       'Enable Godowns, Batches, and Expiry Dates in Company Features (F11).',
       'Set up a multi-location network (Central Warehouse, Town Retail Shop, Cold Storage).',
       'Configure batch-tracked medicines with Manufacturing and Expiry dates.',
       'Record inter-godown transfers using the Stock Journal Voucher (Alt + F7).',
-      'Complete AI Activity: Identify possible stock-management issues & vulnerabilities.'
+      'Review stock expiry alerts and batch-wise closing balances in Batch Summary.'
     ],
     nextModuleId: 'tally_prime_module8',
-    nextModuleTitle: 'Day 8 — Inventory Transactions'
+    nextModuleTitle: 'Day 10 — Inventory Transactions'
   },
   tally_prime_module8: {
-    dayTitle: 'Day 8 — Inventory Transactions',
-    assignmentTitle: 'Day 8 Assignment: Complete 20 Inventory Transactions',
+    dayTitle: 'Day 10 — Inventory Transactions',
+    assignmentTitle: 'Day 10 Assignment: Complete 20 Inventory Transactions',
     tasks: [
       'Master Item Invoice Mode (Ctrl + H) for Purchases (F9) and Sales (F8).',
       'Record 8 Purchase invoices allocating stock to designated godowns and batches.',
@@ -337,50 +336,50 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Audit stock movements in the Stock Summary and Movement Analysis reports.'
     ],
     nextModuleId: 'tally_prime_module9',
-    nextModuleTitle: 'Day 9 — Inventory Analysis & Stock Summary'
+    nextModuleTitle: 'Day 11 — Inventory Analysis & Stock Summary'
   },
   tally_prime_module9: {
-    dayTitle: 'Day 9 — Inventory Analysis & Stock Summary',
-    assignmentTitle: 'Day 9 Assignment: Identify 5 Key Inventory Insights',
+    dayTitle: 'Day 11 — Inventory Analysis & Stock Summary',
+    assignmentTitle: 'Day 11 Assignment: Identify 5 Key Inventory Insights',
     tasks: [
       'Navigate and customize the Stock Summary report using F12 configuration.',
       'Analyze Closing Stock valuation across Average Cost, FIFO, and Last Purchase methods.',
       'Categorize stock into Fast-Moving, Slow-Moving, and Dead-Stock lines.',
-      'Complete AI Activity: Give a stock report to AI and ask for business insights.',
+      'Check stock ageing and movement summaries in Statement of Inventory.',
       'Submit 5 structured inventory insights covering velocity, reorder levels, and profit margins.'
     ],
     nextModuleId: 'tally_prime_project2',
-    nextModuleTitle: 'Day 10 — 🟦 Mini Project: Medical Store Inventory'
+    nextModuleTitle: 'Day 12 — 🟦 Mini Project: Medical Store Inventory'
   },
   tally_prime_project2: {
-    dayTitle: 'Day 10 — 🟦 Mini Project: Medical Store Inventory',
+    dayTitle: 'Day 12 — 🟦 Mini Project: Medical Store Inventory',
     assignmentTitle: 'Mini Project: Health Medical Store Complete Inventory System Submission',
     tasks: [
       'Set up the complete pharmaceutical company "Health Medical Store" in Tally Prime.',
       'Configure 3 specialized storage godowns (Central AC Godown, Cold Storage, Counter Shelf).',
       'Setup 8 medicine stock items with strict batch numbers, manufacturing, and expiry tracking.',
       'Record the complete 10-transaction lifecycle: purchases, cold-chain transfers, and counter sales.',
-      'Complete AI Challenge: Analyze stock and identify Low-Stock items, Slow-Moving items, and Expiry risks.'
+      'Analyze Stock Summary to identify Low-Stock items, Slow-Moving items, and Expiry risks.'
     ],
     nextModuleId: 'tally_prime_module11',
-    nextModuleTitle: 'Day 11 — Purchase & Sales Orders'
+    nextModuleTitle: 'Day 13 — Purchase & Sales Orders'
   },
   tally_prime_module11: {
-    dayTitle: 'Day 11 — Purchase & Sales Orders',
-    assignmentTitle: 'Day 11 Assignment: Purchase & Sales Order Processing & Reporting',
+    dayTitle: 'Day 13 — Purchase & Sales Orders',
+    assignmentTitle: 'Day 13 Assignment: Purchase & Sales Order Processing & Reporting',
     tasks: [
       'Enable Purchase & Sales Order processing in Tally Prime (F11).',
       'Record Purchase Orders (Ctrl+F9) with supplier terms and item specifications.',
       'Record Sales Orders (Ctrl+F8) capturing customer commitments and delivery dates.',
-      'Complete AI Task: Convert a customer requirement email into a structured sales order.',
+      'Convert a customer requirement into a structured Sales Order with due dates.',
       'Extract and audit Pending Orders backlog reports under Statement of Inventory.'
     ],
     nextModuleId: 'tally_prime_module12',
-    nextModuleTitle: 'Day 12 — Delivery & Receipt Notes'
+    nextModuleTitle: 'Day 14 — Delivery & Receipt Notes'
   },
   tally_prime_module12: {
-    dayTitle: 'Day 12 — Delivery & Receipt Notes',
-    assignmentTitle: 'Day 12 Assignment: Complete 10 Order & Delivery Transactions',
+    dayTitle: 'Day 14 — Delivery & Receipt Notes',
+    assignmentTitle: 'Day 14 Assignment: Complete 10 Order & Delivery Transactions',
     tasks: [
       'Record Receipt Notes (Alt+F9) with Tracking Numbers against Purchase Orders.',
       'Record Delivery Notes (Alt+F8) with Tracking Numbers against Sales Orders.',
@@ -389,60 +388,60 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Link tracking numbers into final Purchase (F9) and Sales (F8) tax invoices.'
     ],
     nextModuleId: 'tally_prime_module13',
-    nextModuleTitle: 'Day 13 — Debit & Credit Notes'
+    nextModuleTitle: 'Day 15 — Debit & Credit Notes'
   },
   tally_prime_module13: {
-    dayTitle: 'Day 13 — Debit & Credit Notes',
-    assignmentTitle: 'Day 13 Assignment: Debit & Credit Note Operations & Auditing',
+    dayTitle: 'Day 15 — Debit & Credit Notes',
+    assignmentTitle: 'Day 15 Assignment: Debit & Credit Note Operations & Auditing',
     tasks: [
       'Record Purchase Returns to suppliers using Debit Notes (Alt+F5) in Item Invoice mode.',
       'Record Sales Returns from customers using Credit Notes (Alt+F6) in Item Invoice mode.',
       'Record accounting price difference adjustments and volume rebate credit notes.',
-      'Complete AI Task: Determine which note should be used for 6 commercial scenarios.',
+      'Identify whether Debit Note or Credit Note applies across 6 return/adjustment scenarios.',
       'Verify updated customer/supplier ledger balances and inventory count.'
     ],
     nextModuleId: 'tally_prime_module14',
-    nextModuleTitle: 'Day 14 — Bill of Materials (BoM)'
+    nextModuleTitle: 'Day 16 — Bill of Materials (BoM)'
   },
   tally_prime_module14: {
-    dayTitle: 'Day 14 — Bill of Materials (BoM)',
-    assignmentTitle: 'Day 14 Assignment: Bill of Materials Setup & Production Run Execution',
+    dayTitle: 'Day 16 — Bill of Materials (BoM)',
+    assignmentTitle: 'Day 16 Assignment: Bill of Materials Setup & Production Run Execution',
     tasks: [
       'Create Raw Material stock items and Finished Goods in Tally Prime.',
       'Configure Bill of Materials (BoM) component recipes inside finished items.',
       'Create and configure a dedicated Manufacturing Journal voucher type.',
-      'Complete AI Activity: Create a simple product manufacturing plan using AI.',
+      'Prepare a Bill of Materials production plan with component quantities and costs.',
       'Record batch production runs allocating technician wages and factory overheads.'
     ],
     nextModuleId: 'tally_prime_project3',
-    nextModuleTitle: 'Day 15 — 🟦 Mini Project 5: Manufacturing Business'
+    nextModuleTitle: 'Day 17 — 🟦 Mini Project 5: Manufacturing Business'
   },
   tally_prime_project3: {
-    dayTitle: 'Day 15 — 🟦 Mini Project 5: Manufacturing Business',
+    dayTitle: 'Day 17 — 🟦 Mini Project 5: Manufacturing Business',
     assignmentTitle: 'Mini Project 5: ABC Computer World Complete Submission',
     tasks: [
       'Set up the complete manufacturing enterprise "ABC Computer World" in Tally Prime.',
       'Configure 3 Godowns: Raw Materials Store, Assembly Line, Finished Goods Showroom.',
       'Configure multi-level BoM recipes for "ABC Pro Office PC" and "ABC Apex Gaming Beast".',
       'Record component purchases, inter-godown transfers, and Manufacturing Journal runs.',
-      'Record commercial sales, returns, and execute AI material consumption audit.'
+      'Record commercial sales, returns, and verify raw material consumption in Stock Summary.'
     ],
     nextModuleId: null,
     nextModuleTitle: null
   },
   // Aliases for alternate module references
   tally_prime_module16: {
-    dayTitle: 'Day 6 — Inventory Basics: Stock Groups & Items',
-    assignmentTitle: 'Day 6 Assignment: Inventory Basics & Master Creation Setup',
+    dayTitle: 'Day 8 — Inventory Basics: Stock Groups & Items',
+    assignmentTitle: 'Day 8 Assignment: Inventory Basics & Master Creation Setup',
     tasks: [
       'Create Simple Units and Compound Units in Tally Prime.',
       'Configure 10 Stock Items with opening quantities and rates.'
     ],
     nextModuleId: 'tally_prime_module7',
-    nextModuleTitle: 'Day 7 — Godown & Batch Management'
+    nextModuleTitle: 'Day 9 — Godown & Batch Management'
   },
   tally_prime_project4: {
-    dayTitle: 'Day 10 — 🟦 Mini Project: Medical Store Inventory',
+    dayTitle: 'Day 12 — 🟦 Mini Project: Medical Store Inventory',
     assignmentTitle: 'Mini Project: Health Medical Store Complete Inventory System Submission',
     tasks: [
       'Set up the complete pharmaceutical company "Health Medical Store" in Tally Prime.'

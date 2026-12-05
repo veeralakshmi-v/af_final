@@ -1,121 +1,129 @@
 // Detailed 41-day course database for the Complete Accounting Practice course
 export const tallyDaysData = {
   day1: {
-    title: "Accounting Foundations & Tally Prime Setup",
+    title: "Intro to Tally, Organization Types, Setup & Company Creation",
     objectives: [
-      "Understand what is accounting and bookkeeping in simple terms.",
-      "Learn the difference between Debit (Dr.) and Credit (Cr.).",
-      "Apply the basic Golden Rules and Modern Rules of accounting.",
-      "Install Tally Prime software in free Educational Mode.",
-      "Learn how to create a company profile in Tally Prime step-by-step."
+      "Understand what Tally Prime is, its history, and why businesses use it.",
+      "Differentiate Types of Organizations (Sole Proprietorship, Partnership, Pvt Ltd) and Business Models (Trading, Service, Manufacturing).",
+      "Recap Accounting Fundamentals: Bookkeeping, Double Entry, Debit/Credit, Golden Rules & Modern Rules.",
+      "Download and set up Tally Prime on Windows in free Educational Mode.",
+      "Create, save, and manage a Company profile in Tally Prime step-by-step."
     ],
-    explanation: `Accounting is just recording, sorting, and summarizing business money transactions to see if you made a profit or a loss.`,
+    explanation: `Before creating ledgers or recording vouchers in Tally Prime, you must understand what Tally is, what type of business organization you are setting up, the core accounting rules behind every entry, how to install Tally Prime, and how to create your first Company.`,
     explanationSections: [
       {
         type: 'intro',
-        title: '1. What is Accounting & Bookkeeping?',
-        content: '• Bookkeeping: Simply writing down daily money transactions (like a list of sales and purchases).\n• Accounting: Summarizing those daily records to make financial reports (like Profit & Loss and Balance Sheets).\n• Single Entry System: Writing details in a simple notebook. It is incomplete and has no checks.\n• Double Entry System: The standard scientific method. Every transaction has two sides: a Debit (Dr. - receiving side) and a Credit (Cr. - giving side). Both sides must always balance.',
+        title: '1. Intro to Tally Prime (What is Tally?)',
+        content: '• What is Tally Prime? Tally Prime is India’s most widely used business management & accounting software, built to handle daily bookkeeping, GST billing, inventory, banking, payroll, and instant financial statements.\n• Background: Originally started in 1986 as Peutronics Financial Accountant by Shyam Sunder Goenka and Bharat Goenka (Tally Solutions, Bengaluru).\n• Why Businesses Use Tally: Fast keyboard-driven voucher entry, real-time Balance Sheet & Profit & Loss updates (no waiting until month-end), built-in CGST/SGST/IGST compliance, and multi-company support.',
         icon: 'BookOpen',
         color: '#059669',
         bgColor: 'rgba(5, 150, 105, 0.03)'
       },
       {
-        type: 'card',
-        title: '2. What is Debit and Credit?',
-        content: '• Debit (Dr.): Simply means entering a transaction on the LEFT side of an account page.\n• Credit (Cr.): Simply means entering a transaction on the RIGHT side of an account page.\n• Remember: Debit does not mean "plus" and Credit does not mean "minus". Their effect depends on the type of account.',
-        icon: 'ClipboardList',
-        color: '#3b82f6',
-        bgColor: 'rgba(59, 130, 246, 0.03)'
+        type: 'comparison',
+        title: '2. Types of Organizations & Business Models',
+        leftTitle: 'By Ownership Structure (Legal Type)',
+        leftDesc: '• Sole Proprietorship: Owned & run by 1 person (e.g., Alpha Tech Computers). Uses a single Capital Account and Proprietor Drawings.\n• Partnership Firm / LLP: 2 or more partners share capital, profits & losses as per a Partnership Deed (separate Capital A/c per partner).\n• Private Limited / Public Limited Company: Separate legal entity registered under the Companies Act; uses Share Capital, Directors, and stricter statutory audit.',
+        rightTitle: 'By Business Activity (How Tally Is Configured)',
+        rightDesc: '• Trading Business: Buys finished products and sells them for profit (e.g., Laptop Showroom, Medical Shop) → Uses Accounting + Inventory + HSN.\n• Service Business: Sells expertise/labour without stock (e.g., Computer Repair Center, Coaching Institute) → Uses Accounts Only + SAC codes.\n• Manufacturing Business: Buys raw materials and builds finished goods → Uses Godowns + Bill of Materials (BoM).',
+        icon: 'Briefcase',
+        color: '#0ea5e9',
+        bgColor: 'rgba(14, 165, 233, 0.03)'
       },
       {
         type: 'comparison',
-        title: '3. Golden Rules vs. Modern Rules of Accounting',
-        leftTitle: 'Golden Rules (Traditional Method)',
-        leftDesc: 'Rules based on 3 types of accounts:\n• Personal Accounts (People/Companies):\n  → Debit the Receiver, Credit the Giver.\n• Real Accounts (Tangible things like Cash, Machinery):\n  → Debit what comes in, Credit what goes out.\n• Nominal Accounts (Expenses, Incomes):\n  → Debit all expenses & losses, Credit all incomes & gains.',
+        title: '3. Accounting Fundamentals (Tally Ready Recap)',
+        leftTitle: 'Bookkeeping, Double Entry & Golden Rules',
+        leftDesc: '• Bookkeeping vs Accounting: Bookkeeping writes daily bills; Accounting summarizes them into Profit & Loss and Balance Sheet.\n• Double Entry System: Every transaction affects 2 sides — Debit (Dr.) and Credit (Cr.) — and Total Dr. must always equal Total Cr.\n• 3 Golden Rules:\n  1. Personal A/c (People/Firms): Debit Receiver, Credit Giver.\n  2. Real A/c (Assets like Cash, Stock): Debit What Comes In, Credit What Goes Out.\n  3. Nominal A/c (Expenses/Incomes): Debit Expenses & Losses, Credit Incomes & Gains.',
         rightTitle: 'Modern Rules (Accounting Equation)',
-        rightDesc: 'Rules based on 5 classifications:\n• Assets (Cash, Property) & Expenses (Rent, Salary):\n  → Increase is Debited (+)\n  → Decrease is Credited (-)\n• Liabilities (Loans), Capital (Owner investment), & Incomes:\n  → Increase is Credited (+)\n  → Decrease is Debited (-)',
+        rightDesc: 'Assets = Liabilities + Capital\n• Assets (Cash, Bank, Furniture) & Expenses (Rent, Salary):\n  → Increase = Debit (Dr.) | Decrease = Credit (Cr.)\n• Liabilities (Bank Loan, Suppliers), Capital (Owner Money) & Revenue (Sales):\n  → Increase = Credit (Cr.) | Decrease = Debit (Dr.)\n• In Tally Prime: Whenever you enter a Payment (F5), Receipt (F6), or Sales (F8) voucher, Tally automatically applies Double Entry!',
         icon: 'RefreshCw',
         color: '#8b5cf6',
         bgColor: 'rgba(139, 92, 246, 0.03)'
       },
       {
         type: 'card',
-        title: '4. What is Tally Prime & How to Install it?',
-        content: 'Tally Prime is a popular software used by businesses to record accounts, manage stock, and print GST bills. It was started in 1986 by Shyam Sunder Goenka and Bharat Goenka.\nHow to Install:\n1. Download the setup file from www.tallysolutions.com.\n2. Double-click setup.exe and click "Install".\n3. Open Tally Prime and select "Continue in Educational Mode" (this free version allows you to practice using dates 1st, 2nd, and 31st of any month).',
-        icon: 'Briefcase',
+        title: '4. How to Download & Setup Tally Prime',
+        content: 'Follow these steps to install Tally Prime for free practice:\n1. Download: Visit www.tallysolutions.com → click "Download" → download TallyPrime (setup.exe).\n2. Install: Double-click setup.exe → verify the application path (e.g. C:\\Program Files\\TallyPrime) → click "Install".\n3. Launch & License Screen: Open Tally Prime from your Desktop and select "T: Continue in Educational Mode" (completely free for learning; allows voucher dates 1st, 2nd, and 31st of any month).\n4. Key Navigation Shortcuts to Remember:\n   • Alt + K → Company Menu (Create, Alter, Select, Shut)\n   • F11 → Company Features (Enable GST, Inventory, Cost Centers)\n   • F12 → Screen Configuration\n   • Ctrl + A → Accept & Save any screen instantly | Esc → Go Back',
+        icon: 'ClipboardList',
         color: '#f59e0b',
         bgColor: 'rgba(245, 158, 11, 0.03)'
       },
       {
         type: 'card',
-        title: '5. Step-by-Step Company Creation in Tally',
-        content: 'To start using Tally, you must create a company file:\n1. Open Tally -> select "Create Company" (or press Alt+K -> Create).\n2. Company Name: Enter "Alpha Fly Computer Education".\n3. Address: Enter "Theni, Tamil Nadu".\n4. State: Select "Tamil Nadu" (very important to calculate local GST correctly).\n5. Financial Year: Enter "01-Apr-2026".\n6. Save: Press Ctrl+A to save and create your company profile.',
-        icon: 'Bot',
+        title: '5. Step-by-Step Company Creation in Tally Prime',
+        content: 'Every business maintains its books inside a Company folder in Tally:\n1. From Gateway of Tally / Select Company screen, click "Create Company" (or press Alt + K → Create).\n2. Company Data Path: Keep default data folder (or pick your practice folder).\n3. Company Name & Mailing Name: Enter "Alpha Tech Computers" (Proprietorship).\n4. Address & State: Enter "12, Periyakulam Road, Theni" and set State = "Tamil Nadu", Country = "India" (critical so Tally applies CGST + SGST for intra-state bills and IGST for inter-state bills!).\n5. Financial Year & Books Beginning From: Enter "01-Apr-2026" and Base Currency "₹ (INR)".\n6. Save & Features: Press Ctrl + A to create the company. Tally automatically opens F11 Company Features — keep "Maintain Accounts" = Yes and configure GST/Inventory based on whether the business is Trading, Service, or Manufacturing, then press Ctrl + A again.',
+        icon: 'BookOpen',
         color: '#ec4899',
         bgColor: 'rgba(236, 72, 153, 0.03)'
       }
     ],
-    demonstration: `Follow these simple steps:
-1. Open Tally Prime on your computer.
-2. Click on 'Create Company'.
-3. Type Company Name: 'Alpha Fly Theni Education'.
-4. Select State: 'Tamil Nadu'.
-5. Press Ctrl+A on your keyboard to save.`,
-    realWorldExample: `A shopkeeper opens Tally and creates a company called 'Alpha Fly Traders'. By choosing 'Tamil Nadu' as the state, Tally automatically configures local SGST and CGST tax calculation rules for all bills.`,
-    aiActivity: `Double Entry & Setup Validation:
-Copy and paste this simple prompt into your AI Assistant:
----
-"Act as a friendly Tally tutor. I have created a company in Tally Prime named 'Alpha Fly Theni Education' with State as 'Tamil Nadu'.
-Please explain:
-1. Under Golden Rules, what is the debit/credit rule for paying rent?
-2. Under Modern Rules, what happens when cash increases?"
----`,
-    handsOnTask: "Start Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' with State set as Tamil Nadu, and look at the screen.",
-    assignment: `Please complete the following 5 simple tasks:
-1. Write down if the following are Personal, Real, or Nominal accounts: (a) Rent Paid, (b) Cash, (c) Customer Ramesh.
-2. According to Modern Rules, do you Debit or Credit when:
-   - Cash asset increases.
-   - Salary expense increases.
-3. In your own simple words, explain the difference between Single Entry and Double Entry systems.
-4. List the 3 dates you are allowed to use in Tally Prime's free Educational Mode.
-5. Create a company named 'Tally Prime Practice' in Tally Prime, select state 'Tamil Nadu', and write down the shortcut key you used to save it.`,
+    demonstration: `Step-by-Step Practice — Setup & Create Your First Company:
+1. Launch Tally Prime → choose "T: Continue in Educational Mode".
+2. Press Alt + K → select "Create" (Company Creation screen opens).
+3. Company Name: Alpha Tech Computers
+4. Address: Theni, Tamil Nadu | State: Tamil Nadu | Country: India
+5. Financial year begins from: 01-Apr-2026 | Books beginning from: 01-Apr-2026
+6. Press Ctrl + A to Save Company.
+7. In the F11 Company Features screen that opens:
+   - Maintain Accounts: Yes
+   - Maintain Inventory: Yes (since Alpha Tech is a Trading + Service shop)
+   - Press Ctrl + A to save features → You land on Gateway of Tally!
+8. Practice Alt + K → Alter (to edit details), Alt + K → Shut (to close company), and F3 (to switch company).`,
+    realWorldExample: `A new entrepreneur in Theni opens "Alpha Tech Computers" as a Sole Proprietorship doing both laptop sales (Trading) and repair (Service). During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
+    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Tech Computers' (Sole Proprietorship, State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
+    assignment: `Complete all 5 practical tasks in your notes & Tally Prime:
+1. Intro to Tally & Organization Types:
+   - Write 3 reasons why businesses use Tally Prime over manual notebooks.
+   - Identify the Organization Type (Sole Proprietorship / Partnership / Pvt Ltd) and Business Model (Trading / Service / Manufacturing) for: (a) A single-owner mobile shop, (b) A 2-partner CA audit firm, (c) A registered biscuit factory.
+2. Accounting Fundamentals:
+   - Classify each as Personal, Real, or Nominal A/c: (a) Cash A/c, (b) Shop Rent Paid, (c) Customer Kumar, (d) Computer Stock.
+   - Using Modern Rules, state whether Debit or Credit applies when: Cash increases, Bank Loan increases, and Salary expense increases.
+3. Download & Educational Mode Setup:
+   - Install Tally Prime from tallysolutions.com and write down the 3 valid practice dates permitted in Educational Mode.
+4. Practical Company Creation:
+   - Create a Company named "Alpha Tech Computers" (or your practice shop name) with State set to "Tamil Nadu" and Financial Year "01-Apr-2026".
+   - Configure F11 Company Features for Accounts & Inventory and save using Ctrl + A.
+5. Shortcuts & Submission:
+   - List the purpose of Alt+K, F11, F12, and Ctrl+A, and submit your answers & company creation confirmation/screenshot link.`,
     quiz: [
       {
-        q: "What is the shortcut key to save any page instantly in Tally Prime?",
+        q: "What is the shortcut key to accept and save any company, ledger, or voucher screen in Tally Prime?",
         opts: ["Ctrl + S", "Ctrl + A", "Alt + C", "F11"],
         ans: 1,
-        exp: "Ctrl + A is the universal shortcut in Tally Prime to instantly accept and save any company profile, ledger, or voucher entry."
+        exp: "Ctrl + A is the universal shortcut in Tally Prime to accept and save any screen instantly."
       },
       {
-        q: "Under Golden Rules, what is the rule for Real Accounts (like Cash or Furniture)?",
-        opts: ["Debit the receiver, Credit the giver", "Debit what comes in, Credit what goes out", "Debit all expenses, Credit all incomes", "Debit increase, Credit decrease"],
-        ans: 1,
-        exp: "Real accounts deal with tangible assets: you Debit what comes into the business and Credit what goes out."
-      },
-      {
-        q: "Which state must be selected during company creation for businesses operating in Theni?",
-        opts: ["Kerala", "Karnataka", "Tamil Nadu", "Delhi"],
+        q: "Which organization type has ONE owner using a single Capital Account and Drawings?",
+        opts: ["Private Limited Company", "Partnership Firm", "Sole Proprietorship", "Public Limited Company"],
         ans: 2,
-        exp: "Selecting Tamil Nadu is critical because Tally automatically configures local SGST and CGST tax calculation rules."
+        exp: "A Sole Proprietorship is owned and controlled by one individual with a single Capital Account and personal Drawings."
       },
       {
-        q: "Which dates are permitted for recording practice transactions in Tally Prime Educational Mode?",
-        opts: ["Any day of the month", "1st, 2nd, and 31st of any month", "Only the 1st of every month", "Mondays and Fridays only"],
+        q: "Which State setting during Company Creation determines whether CGST+SGST or IGST applies in Tamil Nadu?",
+        opts: ["Selecting India only", "Setting State = Tamil Nadu", "Setting Currency = USD", "Enabling Payroll"],
         ans: 1,
-        exp: "Tally Prime's free Educational Mode allows entering transactions on the 1st, 2nd, and 31st of any valid calendar month."
+        exp: "Setting the accurate State (e.g., Tamil Nadu) lets Tally Prime determine intra-state (CGST + SGST) vs inter-state (IGST) taxes."
       },
       {
-        q: "According to Modern Rules of Accounting, what happens when an Asset (like Bank Balance) increases?",
-        opts: ["It is Credited", "It is Debited", "It is entered in Journal F7 only", "It has no effect"],
+        q: "Which dates can be used for voucher entries in Tally Prime's free Educational Mode?",
+        opts: ["Any day of the month", "1st, 2nd, and 31st of any month", "Only the 1st of every month", "Weekends only"],
         ans: 1,
-        exp: "Under Modern Rules (Accounting Equation), increases in Assets and Expenses are always Debited (+), while decreases are Credited (-)."
+        exp: "Tally Prime Educational Mode lets students practice all features free using the 1st, 2nd, and 31st of any month."
+      },
+      {
+        q: "Which shortcut opens Company Features (to enable GST, Inventory, or Cost Centers) after creating a company?",
+        opts: ["Alt + F4", "F11", "Ctrl + Q", "Alt + D"],
+        ans: 1,
+        exp: "F11 opens Company Features where you toggle Accounting, Inventory, and Taxation (GST/TDS) features."
       }
     ],
     reflection: [
-      "I can explain bookkeeping and accounting in simple words.",
-      "I know the basic Golden Rules and Modern Rules.",
-      "I successfully installed Tally Prime on my system.",
-      "I know how to create a company profile in Tally."
+      "I understand what Tally Prime is and why Indian businesses use it.",
+      "I can distinguish Sole Proprietorship, Partnership, Pvt Ltd, and Trading/Service/Manufacturing businesses.",
+      "I know the Double Entry, Golden Rules, and Modern Accounting Equation rules.",
+      "I downloaded Tally Prime and launched it in Educational Mode.",
+      "I created and saved a Company profile with State and F11 Features in Tally Prime."
     ]
   },
   day2: {
@@ -704,7 +712,7 @@ Submit a table showing: Transaction No., Voucher Type, Debit Ledger, Credit Ledg
     ]
   },
   day6: {
-    title: "Day 6 — Inventory Basics: Stock Groups, Categories, Items & Units",
+    title: "Day 8 — Inventory Basics: Stock Groups, Categories, Items & Units",
     objectives: [
       "Understand the fundamentals of inventory tracking in Tally Prime.",
       "Create and organize Stock Groups for top-level inventory classification.",
@@ -865,7 +873,7 @@ Please complete the following inventory master setup tasks in Tally Prime:
     ]
   },
   day7: {
-    title: "Day 7 — Godown & Batch Management: Multi-Location, Batches & Expiry",
+    title: "Day 9 — Godown & Batch Management: Multi-Location, Batches & Expiry",
     objectives: [
       "Enable and manage multi-location Godowns/Warehouses in Tally Prime.",
       "Configure Batch-wise details with Manufacturing (Mfg) and Expiry (Exp) dates.",
@@ -1011,7 +1019,7 @@ Please complete the following multi-location inventory setup and transfer workfl
     ]
   },
   day8: {
-    title: "Day 8 — Inventory Transactions: Purchases, Sales & Stock Movement",
+    title: "Day 10 — Inventory Transactions: Purchases, Sales & Stock Movement",
     objectives: [
       "Switch between Accounting Invoice, Item Invoice, and As Voucher modes using Ctrl+H.",
       "Record inventory purchase vouchers (F9) with item name, godowns, batches, and rates.",
@@ -1152,7 +1160,7 @@ Submit your final Stock Summary table showing Closing Quantity, Value, and Profi
     ]
   },
   day9: {
-    title: "Day 9 — Inventory Analysis: Stock Summary, Movement & Velocity",
+    title: "Day 11 — Inventory Analysis: Stock Summary, Movement & Velocity",
     objectives: [
       "Navigate and interpret the Stock Summary report (`GOT -> Stock Summary`).",
       "Analyze Closing Stock valuation and evaluate different costing methods.",
@@ -1291,7 +1299,7 @@ Based on your practice company's Stock Summary and Movement Analysis reports in 
     ]
   },
   day10: {
-    title: "Day 10 — 🟦 Mini Project: Medical Store Inventory",
+    title: "Day 12 — 🟦 Mini Project: Medical Store Inventory",
     objectives: [
       "Create and configure a complete pharmaceutical inventory company: 'Health Medical Store'.",
       "Setup pharmaceutical Stock Groups, Categories, Units, Batches, and Expiry Tracking.",
@@ -1431,7 +1439,7 @@ Part C: Risk Audit & Reporting Deliverables:
     ]
   },
   day11: {
-    title: "Day 11 — Purchase & Sales Orders",
+    title: "Day 13 — Purchase & Sales Orders",
     objectives: [
       "Understand the purpose and commercial workflow of Purchase Orders (PO) and Sales Orders (SO).",
       "Enable Order Processing features in Tally Prime (F11).",
@@ -1578,7 +1586,7 @@ Please complete the following 5 tasks in Tally Prime:
     ]
   },
   day12: {
-    title: "Day 12 — Delivery & Receipt Notes",
+    title: "Day 14 — Delivery & Receipt Notes",
     objectives: [
       "Understand the role of Delivery Notes (Challans) and Receipt Notes (Goods Receipt Notes / GRN).",
       "Learn how Tracking Numbers link physical inventory movements to financial invoices.",
@@ -1706,7 +1714,7 @@ Submit: (a) Day Book screenshot/table, (b) Sales Order Outstanding report showin
     ]
   },
   day13: {
-    title: "Day 13 — Debit & Credit Notes",
+    title: "Day 15 — Debit & Credit Notes",
     objectives: [
       "Master the accounting and commercial purpose of Debit Notes and Credit Notes.",
       "Record Purchase Returns to suppliers using Debit Notes (Alt + F5).",
@@ -1848,7 +1856,7 @@ Please execute the following tasks in Tally Prime:
     ]
   },
   day14: {
-    title: "Day 14 — Bill of Materials (BoM)",
+    title: "Day 16 — Bill of Materials (BoM)",
     objectives: [
       "Understand the principles of assembly and manufacturing accounting in Tally Prime.",
       "Identify the difference between Raw Materials, Finished Goods, and Scrap / By-products.",
@@ -2002,7 +2010,7 @@ Please complete the following manufacturing accounting project in Tally Prime:
     ]
   },
   day15: {
-    title: "Day 15 — 🟦 Mini Project 5: Manufacturing Business",
+    title: "Day 17 — 🟦 Mini Project 5: Manufacturing Business",
     objectives: [
       "Set up a complete computer assembling and manufacturing business: 'ABC Computer World'.",
       "Create raw material masters, finished product lines, and multi-level BoM recipes.",
@@ -2162,7 +2170,7 @@ Part 3: Project Submission Deliverables:
     ]
   },
   day16: {
-    title: "Day 16 — Multi-Level Pricing: Price Levels, Customer Tiers & Quantity Slabs",
+    title: "Day 18 — Multi-Level Pricing: Price Levels, Customer Tiers & Quantity Slabs",
     objectives: [
       "Understand the business rationale for Multi-Level Pricing (Retail, Wholesale, Dealer).",
       "Enable and configure Multiple Price Levels in Tally Prime.",
@@ -2292,7 +2300,7 @@ Generate a complete Multi-Level Pricing Policy for Tally Prime with:
     ]
   },
   day17: {
-    title: "Day 17 — Pricing Practical: Business Simulation 'Raju Traders'",
+    title: "Day 19 — Pricing Practical: Business Simulation 'Raju Traders'",
     objectives: [
       "Set up a complete commercial trading enterprise 'Raju Traders' in Tally Prime.",
       "Configure multi-tier price levels and quantity-based price lists for fast-moving goods.",
@@ -2420,7 +2428,7 @@ Provide a comprehensive analysis:
     ]
   },
   day18: {
-    title: "Day 18 — Cost Center & Cost Category: Department & Project Tracking",
+    title: "Day 20 — Cost Center & Cost Category: Department & Project Tracking",
     objectives: [
       "Understand the concepts of Cost Centers and Cost Categories in managerial accounting.",
       "Enable and configure Cost Categories and Cost Centers in Tally Prime.",
@@ -2548,7 +2556,7 @@ Task:
     ]
   },
   day19: {
-    title: "Day 19 — Cost Analysis: Reports, Salary Allocation & Department Profitability",
+    title: "Day 21 — Cost Analysis: Reports, Salary Allocation & Department Profitability",
     objectives: [
       "Master Tally Prime Cost Center reporting tools (Category Summary, Cost Centre Break-up, Ledger Break-up).",
       "Execute complex Salary and Overhead allocations across organizational departments.",
@@ -2695,7 +2703,7 @@ Analyze this cost report and deliver:
     ]
   },
   day20: {
-    title: "Day 20 — 🟦 Mini Project 6: Business Cost & Pricing Simulation",
+    title: "Day 22 — 🟦 Mini Project 6: Business Cost & Pricing Simulation",
     objectives: [
       "Synthesize all concepts of Multi-Level Pricing, Price Levels, Cost Centers, and Cost Categories into an end-to-end enterprise simulation.",
       "Build a complete multi-tier commercial distribution business with multiple customer categories (Retail, Wholesale, Dealer).",
@@ -2832,7 +2840,7 @@ Part 3: Financial & Managerial Deliverables
     ]
   },
   day21: {
-    title: "Day 21 — GST Fundamentals: CGST, SGST, IGST, UTGST & HSN/SAC",
+    title: "Day 23 — GST Fundamentals: CGST, SGST, IGST, UTGST & HSN/SAC",
     objectives: [
       "Understand the constitutional and economic foundation of Goods and Services Tax (GST) in India.",
       "Differentiate between Intra-State supply (CGST + SGST/UTGST) and Inter-State supply (IGST).",
@@ -2966,7 +2974,7 @@ Please provide a detailed classification table:
     ]
   },
   day22: {
-    title: "Day 22 — GST Setup in Tally Prime: Features, Registration, Ledgers & Item Masters",
+    title: "Day 24 — GST Setup in Tally Prime: Features, Registration, Ledgers & Item Masters",
     objectives: [
       "Enable and configure Goods and Services Tax in Tally Prime (F11 Features).",
       "Configure Company GST Registration details (State, Registration Type, GSTIN, Return Periodicity).",
@@ -3099,7 +3107,7 @@ Please create a complete GST Master Setup Blueprint containing:
     ]
   },
   day23: {
-    title: "Day 23 — GST Purchase & Sales: Local vs Interstate Invoicing & Tax Computation",
+    title: "Day 25 — GST Purchase & Sales: Local vs Interstate Invoicing & Tax Computation",
     objectives: [
       "Record Local Intra-State Purchases (F9) with automatic Input CGST + SGST computation.",
       "Record Interstate Purchases (F9) with automatic Input IGST computation.",
@@ -3237,7 +3245,7 @@ Please provide:
     ]
   },
   day24: {
-    title: "Day 24 — GST Reports: GSTR-1, GSTR-3B, ITC Set-off & Tax Payment",
+    title: "Day 26 — GST Reports: GSTR-1, GSTR-3B, ITC Set-off & Tax Payment",
     objectives: [
       "Navigate and interpret core GST statutory reports in Tally Prime (GSTR-1, GSTR-3B, GSTR-2B reconciliation).",
       "Identify and resolve 'Uncertain Transactions (Corrections Needed)' to ensure clean return filing.",
@@ -3388,7 +3396,7 @@ Please deliver:
     ]
   },
   day25: {
-    title: "Day 25 — 🟦 Mini Project 7: GST Trading Company Simulation",
+    title: "Day 27 — 🟦 Mini Project 7: GST Trading Company Simulation",
     objectives: [
       "Synthesize all GST concepts into an end-to-end commercial trading enterprise simulation ('Bharat ElectroWorld Pvt Ltd').",
       "Configure company GST registration, statutory tax ledgers, and multi-state customer/supplier masters.",
@@ -3536,7 +3544,7 @@ Part 3: Return Filing & Statutory Settlement
     ]
   },
   day26: {
-    title: "Day 26 — TDS (Tax Deducted at Source): Nature of Payment, Entries, Challans & 26Q",
+    title: "Day 28 — TDS (Tax Deducted at Source): Nature of Payment, Entries, Challans & 26Q",
     objectives: [
       "Understand the statutory framework of Tax Deducted at Source (TDS) under the Indian Income Tax Act 1961.",
       "Master key TDS sections and threshold limits (Sec 194C, 194J, 194I, 194H).",
@@ -3671,7 +3679,7 @@ For each scenario, provide:
     ]
   },
   day27: {
-    title: "Day 27 — TCS (Tax Collected at Source): Applicability, Sales Invoicing & Compliance",
+    title: "Day 29 — TCS (Tax Collected at Source): Applicability, Sales Invoicing & Compliance",
     objectives: [
       "Understand the statutory framework of Tax Collected at Source (TCS) under Section 206C of the Income Tax Act.",
       "Learn key TCS categories (Scrap sales, Minerals, Timber, and High-value sales Sec 206C(1H)).",
@@ -3801,7 +3809,7 @@ For each transaction, provide:
     ]
   },
   day28: {
-    title: "Day 28 — Payroll & Statutory Compliance: Employee Masters, Attendance, Pay Heads & Salary",
+    title: "Day 30 — Payroll & Statutory Compliance: Employee Masters, Attendance, Pay Heads & Salary",
     objectives: [
       "Understand the architecture of automated Payroll management in Tally Prime.",
       "Create Employee Groups (Departments) and Employee Masters with PAN, Bank, PF, and ESI details.",
@@ -3941,7 +3949,7 @@ Please formulate a fully compliant Indian Salary Structure with:
     ]
   },
   day29: {
-    title: "Day 29 — BRS + AI Financial Analysis",
+    title: "Day 31 — BRS & Financial Analysis",
     objectives: [
       "Understand the mechanics of Bank Ledger configuration, Cheque Books, and e-Banking in Tally Prime.",
       "Record various bank transactions including Cheque deposits, NEFT/RTGS payments, Bank charges, and Interest.",
@@ -4095,7 +4103,7 @@ Please perform a comprehensive Bank Reconciliation analysis:
     ]
   },
   day30: {
-    title: "Day 30 — 🚀 Final Project 1: AI-Powered End-to-End Business Accounting",
+    title: "Day 32 — 🚀 Final Project 1: End-to-End Business Accounting",
     objectives: [
       "Execute the entire commercial accounting lifecycle for a full-scale corporate enterprise: 'Apex Global Technologies & Hardware Solutions Pvt Ltd'.",
       "Configure company features (F11) covering Multi-Godown, Order Processing, GST, TDS, and Payroll.",

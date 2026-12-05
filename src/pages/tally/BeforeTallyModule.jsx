@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   BookOpen, CheckCircle, ArrowLeft, ArrowRight,
-  Store, ClipboardCheck, Eye, Bot, List, BookmarkCheck, Languages
+  Store, ClipboardCheck, Eye, List, BookmarkCheck, Languages
 } from 'lucide-react';
 import {
   BEFORE_TALLY_TOPICS,
@@ -251,7 +251,7 @@ export default function BeforeTallyModule({
                 cursor: 'pointer'
               }}
             >
-              Skip to Tally Prime Day 1 →
+              Skip to Tally Prime Day 3 →
             </button>
           </div>
 
@@ -302,7 +302,7 @@ export default function BeforeTallyModule({
         </div>
       )}
 
-      {/* AI TUTOR & TAMIL TOGGLE SHORTCUT ROW */}
+      {/* TAMIL TOGGLE SHORTCUT ROW */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '1rem' }}>
         <span style={{
           background: '#dbeafe',
@@ -334,25 +334,6 @@ export default function BeforeTallyModule({
             }}
           >
             <Languages size={15} /> தமிழ் Meanings: {showTamil ? 'ON' : 'OFF'}
-          </button>
-          <button
-            type="button"
-            onClick={() => openAITutor && openAITutor(`Give me a 1-minute beginner summary of "${topic.title}" with simple Tamil meanings and a ₹ shop example.`)}
-            style={{
-              background: '#eff6ff',
-              border: '1px solid #bfdbfe',
-              color: '#1d4ed8',
-              borderRadius: '10px',
-              padding: '5px 12px',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            <Bot size={15} /> Ask AI Tutor
           </button>
         </div>
       </div>
@@ -581,7 +562,7 @@ export default function BeforeTallyModule({
                 display: 'inline-flex', alignItems: 'center', gap: '6px'
               }}
             >
-              Start Tally Prime Day 1 <ArrowRight size={15} />
+              Start Tally Prime Day 3 <ArrowRight size={15} />
             </button>
           )}
         </div>
