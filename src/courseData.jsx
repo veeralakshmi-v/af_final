@@ -1,5 +1,5 @@
 import React from 'react';
-import { BEFORE_TALLY_OUTLINE } from './pages/tally/beforeTallyData/syllabusOutline';
+import { BEFORE_TALLY_DAY1_OUTLINE, BEFORE_TALLY_DAY2_OUTLINE } from './pages/tally/beforeTallyData/syllabusOutline';
 import {
   BookOpen, LayoutTemplate, Type, Box, Image as ImageIcon, FileText,
   Code, CheckCircle, LayoutGrid, Layers, MonitorPlay, MousePointerClick,
@@ -662,10 +662,19 @@ export const agenticAiCourseData = [
 
 export const tallyCourseData = [
   {
-        id: 'before_tally_prereq',
+        id: 'before_tally_day1',
         levelHeader: 'Before Tally – Accounting Fundamentals',
-        title: 'Prerequisite: Accounting Basics',
-        items: BEFORE_TALLY_OUTLINE.map((topic) => ({
+        title: 'Prerequisite Day 1: Accounting Basics & Rules',
+        items: BEFORE_TALLY_DAY1_OUTLINE.map((topic) => ({
+          id: topic.id,
+          label: topic.title,
+          icon: <BookOpen size={18} />
+        }))
+  },
+  {
+        id: 'before_tally_day2',
+        title: 'Prerequisite Day 2: Books, Reports & GST',
+        items: BEFORE_TALLY_DAY2_OUTLINE.map((topic) => ({
           id: topic.id,
           label: topic.title,
           icon: <BookOpen size={18} />

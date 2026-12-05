@@ -3,20 +3,34 @@ import {
   BookOpen, CheckCircle, ArrowLeft, ArrowRight,
   Store, ClipboardCheck, Eye, Bot, List, BookmarkCheck, Languages
 } from 'lucide-react';
-import { BEFORE_TALLY_TOPICS, getBeforeTallyTopic } from './beforeTallyData';
+import {
+  BEFORE_TALLY_TOPICS,
+  BEFORE_TALLY_DAY1_TOPICS,
+  BEFORE_TALLY_DAY2_TOPICS,
+  getBeforeTallyTopic
+} from './beforeTallyData';
 import BeforeTallyVisuals from './BeforeTallyVisuals';
 
-const PREREQ_MODULE_ID = 'before_tally_prereq';
+const DEFAULT_DAY1_MODULE_ID = 'before_tally_day1';
 
 export default function BeforeTallyModule({
-  moduleId = PREREQ_MODULE_ID,
+  moduleId = DEFAULT_DAY1_MODULE_ID,
   lessonId,
   onNavigate,
   openAITutor,
   completedLessons = [],
   onToggleComplete
 }) {
-  const { current: topic, prev: prevTopic, next: nextTopic, totalCount } = getBeforeTallyTopic(lessonId);
+  const {
+    current: topic,
+    prev: prevTopic,
+    next: nextTopic,
+    totalCount,
+    dayTopics,
+    dayTotalCount
+  } = getBeforeTallyTopic(lessonId, moduleId);
+
+  const activeDayModuleId = topic.dayModuleId || moduleId || DEFAULT_DAY1_MODULE_ID;
 
   const [showTopicList, setShowTopicList] = useState(false);
   const [showTamil, setShowTamil] = useState(true);
@@ -36,26 +50,31 @@ export default function BeforeTallyModule({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [topic.id]);
 
-  const checkTopicDone = (tId) => {
-    const fullKey = `tally_prime:${PREREQ_MODULE_ID}:${tId}`;
-    const midKey = `${PREREQ_MODULE_ID}:${tId}`;
+  const checkTopicDone = (tId, tModuleId = activeDayModuleId) => {
+    const fullKey = `tally_prime:${tModuleId}:${tId}`;
+    const midKey = `${tModuleId}:${tId}`;
+    const legacyFullKey = `tally_prime:before_tally_prereq:${tId}`;
+    const legacyMidKey = `before_tally_prereq:${tId}`;
     return (
       completedLessons.includes(fullKey) ||
       completedLessons.includes(midKey) ||
+      completedLessons.includes(legacyFullKey) ||
+      completedLessons.includes(legacyMidKey) ||
       completedLessons.includes(tId) ||
       completedLessons.some(c => typeof c === 'string' && c.endsWith(`:${tId}`)) ||
       localFallbackDone.includes(tId)
     );
   };
 
-  const isCurrentCompleted = checkTopicDone(topic.id);
-  const completedCount = BEFORE_TALLY_TOPICS.filter(t => checkTopicDone(t.id)).length;
-  const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
-  const firstIncompleteTopic = BEFORE_TALLY_TOPICS.find(t => !checkTopicDone(t.id)) || BEFORE_TALLY_TOPICS[0];
+  const isCurrentCompleted = checkTopicDone(topic.id, activeDayModuleId);
+  const completedCount = BEFORE_TALLY_TOPICS.filter(t => checkTopicDone(t.id, t.dayModuleId)).length;
+  const dayCompletedCount = dayTopics.filter(t => checkTopicDone(t.id, t.dayModuleId)).length;
+  const progressPercent = dayTotalCount > 0 ? Math.round((dayCompletedCount / dayTotalCount) * 100) : 0;
+  const firstIncompleteTopic = BEFORE_TALLY_TOPICS.find(t => !checkTopicDone(t.id, t.dayModuleId)) || BEFORE_TALLY_TOPICS[0];
 
   const handleToggleCompleted = async () => {
     const nextState = !isCurrentCompleted;
-    const lessonKey = `tally_prime:${PREREQ_MODULE_ID}:${topic.id}`;
+    const lessonKey = `tally_prime:${activeDayModuleId}:${topic.id}`;
 
     setLocalFallbackDone(prev => {
       const updated = nextState
@@ -92,7 +111,7 @@ export default function BeforeTallyModule({
                 fontSize: '0.76rem',
                 fontWeight: 800
               }}>
-                📘 BEFORE TALLY – ACCOUNTING FUNDAMENTALS (1-DAY PREREQUISITE)
+                📘 BEFORE TALLY – DAY {topic.prereqDay} CLASS (OF 2)
               </span>
               <span style={{
                 background: 'rgba(255,255,255,0.14)',
@@ -101,7 +120,7 @@ export default function BeforeTallyModule({
                 fontSize: '0.75rem',
                 fontWeight: 700
               }}>
-                Topic {topic.topicNumber} of {totalCount}
+                Day {topic.prereqDay} • Topic {topic.dayTopicNumber} of {dayTotalCount}
               </span>
               {isCurrentCompleted && (
                 <span style={{
@@ -143,14 +162,14 @@ export default function BeforeTallyModule({
             flex: '0 1 260px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.4rem' }}>
-              <span>Prerequisite Progress</span>
+              <span>Day {topic.prereqDay} Progress</span>
               <span style={{ color: '#a7f3d0', fontWeight: 900 }}>{progressPercent}%</span>
             </div>
             <div style={{ background: 'rgba(0,0,0,0.22)', height: '7px', borderRadius: '6px', overflow: 'hidden', marginBottom: '0.4rem' }}>
               <div style={{ background: '#6ee7b7', width: `${progressPercent}%`, height: '100%', transition: 'width 0.3s ease' }} />
             </div>
             <div style={{ fontSize: '0.76rem', color: '#d1fae5', marginBottom: '0.65rem' }}>
-              {completedCount} / {totalCount} prerequisite topics completed
+              Day {topic.prereqDay}: {dayCompletedCount}/{dayTotalCount} • Total: {completedCount}/{totalCount}
             </div>
 
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -173,13 +192,13 @@ export default function BeforeTallyModule({
                   gap: '5px'
                 }}
               >
-                <List size={14} /> {showTopicList ? 'Hide Topics' : 'All 11 Topics'}
+                <List size={14} /> {showTopicList ? 'Hide Topics' : '2-Day Topics'}
               </button>
 
               {firstIncompleteTopic && firstIncompleteTopic.id !== topic.id && (
                 <button
                   type="button"
-                  onClick={() => onNavigate(PREREQ_MODULE_ID, firstIncompleteTopic.id)}
+                  onClick={() => onNavigate(firstIncompleteTopic.dayModuleId, firstIncompleteTopic.id)}
                   style={{
                     flex: 1,
                     background: '#10b981',
@@ -204,7 +223,7 @@ export default function BeforeTallyModule({
         </div>
       </div>
 
-      {/* EXPANDABLE 11-TOPIC QUICK NAVIGATOR */}
+      {/* EXPANDABLE 2-DAY TOPIC QUICK NAVIGATOR */}
       {showTopicList && (
         <div style={{
           background: '#ffffff',
@@ -216,7 +235,7 @@ export default function BeforeTallyModule({
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '8px' }}>
             <strong style={{ color: '#0f172a', fontSize: '0.96rem' }}>
-              Day 0 Prerequisites — All 11 "What is What" Topics
+              Before Tally Prerequisites — 2-Day Class Schedule (11 Topics)
             </strong>
             <button
               type="button"
@@ -236,40 +255,50 @@ export default function BeforeTallyModule({
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(235px, 1fr))', gap: '0.5rem' }}>
-            {BEFORE_TALLY_TOPICS.map(t => {
-              const done = checkTopicDone(t.id);
-              const act = t.id === topic.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    onNavigate(PREREQ_MODULE_ID, t.id);
-                    setShowTopicList(false);
-                  }}
-                  style={{
-                    textAlign: 'left',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '8px',
-                    padding: '0.6rem 0.8rem',
-                    borderRadius: '10px',
-                    border: act ? '1.5px solid #059669' : '1px solid #e2e8f0',
-                    background: act ? '#d1fae5' : '#f8fafc',
-                    color: act ? '#065f46' : '#334155',
-                    fontWeight: act ? 800 : 600,
-                    fontSize: '0.84rem',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span>{t.topicNumber}. {t.title}</span>
-                  {done && <CheckCircle size={15} color="#10b981" style={{ flexShrink: 0 }} />}
-                </button>
-              );
-            })}
-          </div>
+          {[
+            { label: 'Day 1 Class — Accounting Basics & Golden Rules (Topics 1–5)', list: BEFORE_TALLY_DAY1_TOPICS },
+            { label: 'Day 2 Class — Books, Statements & GST (Topics 6–11)', list: BEFORE_TALLY_DAY2_TOPICS }
+          ].map((group, gIdx) => (
+            <div key={group.label} style={{ marginTop: gIdx > 0 ? '1rem' : 0 }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#065f46', marginBottom: '0.45rem', textTransform: 'uppercase' }}>
+                {group.label}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(235px, 1fr))', gap: '0.5rem' }}>
+                {group.list.map(t => {
+                  const done = checkTopicDone(t.id, t.dayModuleId);
+                  const act = t.id === topic.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        onNavigate(t.dayModuleId, t.id);
+                        setShowTopicList(false);
+                      }}
+                      style={{
+                        textAlign: 'left',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        padding: '0.6rem 0.8rem',
+                        borderRadius: '10px',
+                        border: act ? '1.5px solid #059669' : '1px solid #e2e8f0',
+                        background: act ? '#d1fae5' : '#f8fafc',
+                        color: act ? '#065f46' : '#334155',
+                        fontWeight: act ? 800 : 600,
+                        fontSize: '0.84rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <span>{t.topicNumber}. {t.title}</span>
+                      {done && <CheckCircle size={15} color="#10b981" style={{ flexShrink: 0 }} />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
@@ -486,7 +515,7 @@ export default function BeforeTallyModule({
           {prevTopic ? (
             <button
               type="button"
-              onClick={() => onNavigate(PREREQ_MODULE_ID, prevTopic.id)}
+              onClick={() => onNavigate(prevTopic.dayModuleId, prevTopic.id)}
               style={{
                 background: '#f8fafc', border: '1px solid #cbd5e1', color: '#334155',
                 borderRadius: '10px', padding: '0.6rem 0.95rem', fontSize: '0.86rem', fontWeight: 700,
@@ -529,7 +558,7 @@ export default function BeforeTallyModule({
           {nextTopic ? (
             <button
               type="button"
-              onClick={() => onNavigate(PREREQ_MODULE_ID, nextTopic.id)}
+              onClick={() => onNavigate(nextTopic.dayModuleId, nextTopic.id)}
               style={{
                 background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                 border: 'none', color: '#ffffff', borderRadius: '10px', padding: '0.6rem 1.1rem',
@@ -537,7 +566,9 @@ export default function BeforeTallyModule({
                 display: 'inline-flex', alignItems: 'center', gap: '6px'
               }}
             >
-              Next: {nextTopic.topicNumber}. {nextTopic.title} <ArrowRight size={15} />
+              {nextTopic.prereqDay !== topic.prereqDay
+                ? `Continue to Day ${nextTopic.prereqDay}: ${nextTopic.topicNumber}. ${nextTopic.title}`
+                : `Next: ${nextTopic.topicNumber}. ${nextTopic.title}`} <ArrowRight size={15} />
             </button>
           ) : (
             <button
