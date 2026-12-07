@@ -322,11 +322,11 @@ export const PREREQ_TOPICS = [
         example: 'Rent A/c Dr. ₹15,000 | To Cash A/c ₹15,000 | (Being April shop rent paid).'
       },
       {
-        term: 'How to Spot Cash vs Credit & Asset vs Expense',
-        tamilTerm: 'ரொக்கம் vs கடன் கண்டுபிடிக்கும் விதி',
-        meaning: 'Person name WITH "Cash/UPI/Cheque" → Use Cash/Bank! Person name ALONE → Credit transaction! Expenses (Rent/Salary) → Always Debit Expense name, never landlord/staff name!',
-        tamilMeaning: 'பெயருடன் "Cash/Bank" இருந்தால் ரொக்கம்/வங்கி கணக்கையும், பெயர் மட்டும் இருந்தால் நபர் கணக்கையும் பயன்படுத்தவும். செலவுகளுக்கு (வாடகை, சம்பளம்) செலவுப் பெயரையே பற்று செய்யவும்!',
-        example: '"Paid salary ₹12,000 to Ajay in cash" → Salary A/c Dr | To Cash (NOT Ajay!).'
+        term: 'How to Spot Cash vs Credit & Expenses Easily',
+        tamilTerm: 'ரொக்கம், கடன் மற்றும் செலவுகளை எளிதாகக் கண்டுபிடிக்கும் முறை',
+        meaning: '1) If "Cash", "UPI", or "Cheque" is mentioned (even with a person\'s name), money is paid or received right now — so use Cash or Bank A/c. 2) If ONLY a person or shop name is given (no Cash/Bank), it is a Credit transaction — so use that Person\'s name. 3) For expenses like Rent or Salary, always Debit the Expense name (Salary A/c or Rent A/c), never the staff or landlord\'s personal name.',
+        tamilMeaning: '1) "Cash / UPI / Cheque" என இருந்தால் பணம் உடனே கொடுக்கப்பட்டது/பெறப்பட்டது — எனவே Cash அல்லது Bank கணக்கைப் பயன்படுத்தவும். 2) நபர் அல்லது கடையின் பெயர் மட்டும் இருந்தால் (Cash இல்லாமல்), அது கடன் பரிவர்த்தனை — அந்த நபரின் பெயரைப் பயன்படுத்தவும். 3) வாடகை, சம்பளம் போன்ற செலவுகளுக்கு எப்போதும் செலவின் பெயரையே (Salary / Rent A/c) பற்று செய்யவும்; ஆளின் பெயரை எழுத வேண்டாம்.',
+        example: 'Sold to Kumar for Cash → Cash A/c | Sold to Kumar (no cash mentioned) → Kumar A/c (Credit) | Paid ₹12,000 salary to Ajay in cash → Salary A/c Dr, Cash A/c Cr (NOT Ajay!).'
       },
       {
         term: 'Simple vs Compound Journal Entry',
