@@ -464,76 +464,92 @@ export const PREREQ_TOPICS = [
     title: 'Subsidiary Books',
     tamilTitle: 'துணை ஏடுகள் (Thunai Edugal)',
     readTime: '6 min • What is What',
-    oneLineSummary: 'Busy shops split one giant Journal into specialized registers—Cash Book, Purchase Book, Sales Book, Return Books, and Journal Proper—just like Tally’s Voucher Registers!',
+    oneLineSummary: 'Busy shops split one giant Journal into 8 specialized Subsidiary Books—Cash, Purchase, Sales, Purchase Returns, Sales Returns, Bills Receivable, Bills Payable, and Journal Proper!',
     keyTermsTamil: [
-      { english: 'Subsidiary Books', tamil: 'துணை ஏடுகள் (Thunai Edugal)', simpleMeaning: 'Specialized sub-journals dividing high-volume daily recording' },
-      { english: 'Cash Book', tamil: 'ரொக்க ஏடு (Rokka Edu)', simpleMeaning: 'Records all Cash & Bank Receipts and Payments' },
-      { english: 'Petty Cash Book', tamil: 'சில்லறை ரொக்க ஏடு (Sillarai Rokka Edu)', simpleMeaning: 'Tracks small daily cash expenses like tea, courier, auto' },
-      { english: 'Purchase Book', tamil: 'கொள்முதல் ஏடு (Kolmuthal Edu)', simpleMeaning: 'Records ONLY Credit Purchases of goods meant for resale' },
-      { english: 'Sales Book', tamil: 'விற்பனை ஏடு (Virpanai Edu)', simpleMeaning: 'Records ONLY Credit Sales of regular shop stock' },
-      { english: 'Purchase Return Book (Debit Note)', tamil: 'கொள்முதல் திருப்ப ஏடு (பற்றுக் குறிப்பு)', simpleMeaning: 'Defective credit goods returned TO suppliers (Alt+F5)' },
-      { english: 'Sales Return Book (Credit Note)', tamil: 'விற்பனைத் திருப்ப ஏடு (வரவுக் குறிப்பு)', simpleMeaning: 'Credit goods returned back BY customers (Alt+F6)' },
-      { english: 'Journal Proper', tamil: 'உரிய குறிப்பேடு (Uriya Kurippedu)', simpleMeaning: 'Residual book for Credit Fixed Assets, Depreciation & Adjustments' }
+      { english: 'Subsidiary Books', tamil: 'துணை ஏடுகள் (Thunai Edugal)', simpleMeaning: '8 specialized sub-journals dividing high-volume daily recording' },
+      { english: 'Cash Book', tamil: 'ரொக்க ஏடு (Rokka Edu)', simpleMeaning: 'Records all cash and bank receipts and payments (Single, Double, Triple column & Petty Cash)' },
+      { english: 'Purchase Book', tamil: 'கொள்முதல் ஏடு (Kolmuthal Edu)', simpleMeaning: 'Records ONLY credit purchases of goods meant for resale' },
+      { english: 'Sales Book', tamil: 'விற்பனை ஏடு (Virpanai Edu)', simpleMeaning: 'Records ONLY credit sales of goods' },
+      { english: 'Purchase Returns (Return Outward) Book', tamil: 'கொள்முதல் திருப்ப ஏடு (பற்றுக் குறிப்பு)', simpleMeaning: 'Tracks goods sent back to suppliers, usually supported by a Debit Note (Alt+F5)' },
+      { english: 'Sales Returns (Return Inward) Book', tamil: 'விற்பனைத் திருப்ப ஏடு (வரவுக் குறிப்பு)', simpleMeaning: 'Tracks goods returned by customers, usually supported by a Credit Note (Alt+F6)' },
+      { english: 'Bills Receivable Book', tamil: 'பெறத்தக்க மாற்றுச்சீட்டு ஏடு', simpleMeaning: 'Records bills of exchange or promissory notes drawn in the business’s favor' },
+      { english: 'Bills Payable Book', tamil: 'செலுத்தத்தக்க மாற்றுச்சீட்டு ஏடு', simpleMeaning: 'Records bills of exchange or promissory notes the business accepts to pay later' },
+      { english: 'Journal Proper', tamil: 'உரிய குறிப்பேடு (Uriya Kurippedu)', simpleMeaning: 'Catch-all book for asset credit buy/sell, opening/closing entries, depreciation & bad debts' }
     ],
     whatIsWhat: [
       {
-        term: '1. Cash Book (Cash + Bank)',
+        term: '1. Cash Book',
         tamilTerm: 'ரொக்க ஏடு (Cash Book)',
-        meaning: 'Records ALL Cash, UPI, NEFT & Cheque receipts (Left/Dr) and payments (Right/Cr). Internal Cash↔Bank moves are Contra Entries ("C" / F4 in Tally). Petty Cash handles small tea/courier expenses.',
-        tamilMeaning: 'அனைத்து ரொக்க மற்றும் வங்கி (UPI/NEFT) வரவு-செலவுகளைப் பதியும் முக்கிய ஏடு. ரொக்கம் ↔ வங்கி பரிமாற்றம் "எதிர் பதிவு (Contra)" ஆகும்.',
-        example: 'Depositing ₹15,000 shop cash in SBI Bank = Contra Entry inside Double-Column Cash Book.'
+        meaning: 'Records all cash and bank receipts and payments (available in single, double, triple column, and petty cash formats). Internal Cash↔Bank transfers are Contra Entries (F4 in Tally).',
+        tamilMeaning: 'அனைத்து ரொக்க மற்றும் வங்கி வரவு-செலவுகளைப் பதியும் முக்கிய ஏடு (ஒற்றை, இரட்டை, மூன்று நிரல் மற்றும் சில்லறை ரொக்க ஏடு வடிவங்களில் இருக்கும்).',
+        example: 'Depositing ₹15,000 cash into SBI Bank (Contra) or paying ₹150 courier charges (Petty Cash).'
       },
       {
-        term: '2. Purchase Book (F9 Register)',
+        term: '2. Purchase Book',
         tamilTerm: 'கொள்முதல் ஏடு (Purchase Book)',
-        meaning: 'Records ONLY CREDIT purchases of goods meant for resale (deduct Trade Discount first!). Cash purchases go to Cash Book; Furniture on credit goes to Journal Proper.',
-        tamilMeaning: 'விற்பனைக்காகக் "கடனுக்கு" வாங்கும் சரக்குகளை மட்டும் பதியும் ஏடு (ரொக்கக் கொள்முதல் & கடை சொத்துக்கள் இதில் வராது).',
-        example: 'Bought 3 Lenovo laptops ₹96,000 on credit from Lenovo India → Purchase Book!'
+        meaning: 'Records only credit purchases of goods meant for resale (not cash purchases or fixed assets).',
+        tamilMeaning: 'விற்பனைக்காகக் "கடனுக்கு" வாங்கும் சரக்குகளை மட்டும் பதியும் ஏடு (ரொக்கக் கொள்முதல் மற்றும் நிலையான சொத்துக்கள் இதில் வராது).',
+        example: 'Bought 3 Lenovo laptops ₹96,000 on credit for resale → Purchase Book (F9 in Tally).'
       },
       {
-        term: '3. Sales Book (F8 Register)',
+        term: '3. Sales Book',
         tamilTerm: 'விற்பனை ஏடு (Sales Book)',
-        meaning: 'Records ONLY CREDIT sales of regular trading inventory. Cash/UPI sales go to Cash Book; selling old shop chairs on credit goes to Journal Proper.',
-        tamilMeaning: 'வாடிக்கையாளர்களுக்குக் "கடனுக்கு" விற்கும் சரக்குகளை மட்டும் பதியும் ஏடு (ரொக்க/UPI விற்பனை ரொக்க ஏட்டில் போகும்).',
-        example: 'Sold 5 monitors ₹47,500 to Vetri School on 15-day credit → Sales Book!'
+        meaning: 'Records only credit sales of goods (not cash sales or asset sales).',
+        tamilMeaning: 'வாடிக்கையாளர்களுக்குக் "கடனுக்கு" விற்கும் சரக்குகளை மட்டும் பதியும் ஏடு (ரொக்க விற்பனை மற்றும் சொத்து விற்பனை இதில் வராது).',
+        example: 'Sold 5 monitors ₹47,500 to Vetri School on 15-day credit → Sales Book (F8 Party in Tally).'
       },
       {
-        term: '4. Purchase Return Book (Debit Note Alt+F5)',
+        term: '4. Purchase Returns (Return Outward) Book',
         tamilTerm: 'கொள்முதல் திருப்ப ஏடு (பற்றுக் குறிப்பு)',
-        meaning: 'Also called Returns Outward Book — records defective credit stock sent BACK TO suppliers using a Debit Note.',
-        tamilMeaning: 'கடனுக்கு வாங்கிய பழுதான சரக்கை சப்ளையருக்குத் திருப்பி அனுப்பும்போது பற்றுக் குறிப்பு (Debit Note) மூலம் பதியும் ஏடு.',
-        example: 'Returned 2 broken SSDs worth ₹5,000 to Southern IT → Debit Note.'
+        meaning: 'Tracks goods sent back to suppliers, usually supported by a debit note (Alt+F5 in Tally).',
+        tamilMeaning: 'சப்ளையருக்குத் திருப்பி அனுப்பப்படும் சரக்குகளைப் பதியும் ஏடு; இதற்குப் பற்றுக் குறிப்பு (Debit Note) ஆதாரமாக இருக்கும்.',
+        example: 'Returned 2 defective SSDs worth ₹5,000 back to supplier → Purchase Returns Book (Debit Note).'
       },
       {
-        term: '5. Sales Return Book (Credit Note Alt+F6)',
+        term: '5. Sales Returns (Return Inward) Book',
         tamilTerm: 'விற்பனைத் திருப்ப ஏடு (வரவுக் குறிப்பு)',
-        meaning: 'Also called Returns Inward Book — records credit goods sent BACK BY customers using a Credit Note.',
-        tamilMeaning: 'கடனுக்கு விற்ற சரக்கை வாடிக்கையாளர் திருப்பிக் கொடுக்கும்போது வரவுக் குறிப்பு (Credit Note) மூலம் பதியும் ஏடு.',
-        example: 'Vetri School returned 1 flickering monitor worth ₹9,500 → Credit Note.'
+        meaning: 'Tracks goods returned by customers, usually supported by a credit note (Alt+F6 in Tally).',
+        tamilMeaning: 'வாடிக்கையாளர்கள் திருப்பிக் கொடுக்கும் சரக்குகளைப் பதியும் ஏடு; இதற்கு வரவுக் குறிப்பு (Credit Note) ஆதாரமாக இருக்கும்.',
+        example: 'Vetri School returned 1 damaged monitor worth ₹9,500 → Sales Returns Book (Credit Note).'
       },
       {
-        term: '6. Journal Proper (F7 Journal)',
+        term: '6. Bills Receivable Book',
+        tamilTerm: 'பெறத்தக்க மாற்றுச்சீட்டு ஏடு (Bills Receivable)',
+        meaning: 'Records bills of exchange or promissory notes drawn in the business’s favor (written promises from customers to pay on a future due date).',
+        tamilMeaning: 'வியாபாரத்திற்குப் பணம் வரவேண்டிய மாற்றுச்சீட்டுகள் (Bills of Exchange) மற்றும் கடன் உறுதிப் பத்திரங்களைப் (Promissory Notes) பதியும் ஏடு.',
+        example: 'Received a 60-day Bills Receivable signed by Vetri School for ₹40,000 laptop order.'
+      },
+      {
+        term: '7. Bills Payable Book',
+        tamilTerm: 'செலுத்தத்தக்க மாற்றுச்சீட்டு ஏடு (Bills Payable)',
+        meaning: 'Records bills of exchange or promissory notes the business accepts to pay later (written promises given to suppliers for future payment).',
+        tamilMeaning: 'வியாபாரம் பிறருக்கு (சப்ளையர்களுக்கு) பின்னாளில் பணம் செலுத்த ஒப்புக்கொண்ட மாற்றுச்சீட்டுகள் மற்றும் உறுதிப் பத்திரங்களைப் பதியும் ஏடு.',
+        example: 'Accepted a 45-day Bills Payable for ₹80,000 owed to Redington Distributors.'
+      },
+      {
+        term: '8. Journal Proper',
         tamilTerm: 'உரிய குறிப்பேடு (Journal Proper)',
-        meaning: 'Catches everything leftover that doesn’t involve Cash/Bank or Inventory Credit Trade: Fixed Assets bought on credit, Depreciation, Owner Drawings in goods, Bad Debts, and Error fixes!',
-        tamilMeaning: 'மேற்கண்ட ஏடுகளில் வராத சிறப்புப் பதிவுகள் (கடனுக்கு சொத்து வாங்குதல், தேய்மானம், வாராக்கடன்) பதியப்படும் ஏடு (Tally-ல் F7).',
-        example: 'Bought ₹35,000 glass counter on credit OR charged ₹4,000 Depreciation → Journal Proper!'
+        meaning: 'A catch-all book for transactions that do not fit elsewhere, such as credit purchase/sale of assets, opening/closing entries, depreciation, and bad debts (F7 Journal in Tally).',
+        tamilMeaning: 'மேற்கண்ட ஏடுகளில் பொருந்தாத பதிவுகள்—கடனுக்கு சொத்து வாங்குதல்/விற்றல், தொடக்க/இறுதிப் பதிவுகள், தேய்மானம் மற்றும் வாராக்கடன் போன்றவற்றைப் பதியும் ஏடு.',
+        example: 'Bought ₹35,000 shop counter on credit, passed opening entry, or recorded ₹4,000 depreciation → Journal Proper.'
       }
     ],
     diagram: {
-      title: 'Quick Routing Table: Which Book Gets Which Transaction?',
+      title: 'Quick Routing Table: All 8 Subsidiary Books (துணை ஏடுகள்)',
       type: 'table',
       headers: ['Shop Transaction', 'Subsidiary Book (துணை ஏடு)', 'Tally Equivalent'],
       rows: [
-        ['Cash / UPI Sales or Rent Paid', 'Cash Book (ரொக்க ஏடு)', 'F8 (Cash) / F5 Payment / F6 Receipt'],
-        ['Depositing / Withdrawing Cash at Bank', 'Cash Book (Contra "C")', 'F4 Contra'],
-        ['Bought Laptops on Credit (for resale)', 'Purchase Book (கொள்முதல் ஏடு)', 'F9 Purchase'],
-        ['Sold Monitors on Credit (to school)', 'Sales Book (விற்பனை ஏடு)', 'F8 Sales (Party)'],
-        ['Returned faulty goods TO supplier', 'Purchase Return Book (பற்றுக் குறிப்பு)', 'Alt+F5 Debit Note'],
-        ['Customer returned goods TO us', 'Sales Return Book (வரவுக் குறிப்பு)', 'Alt+F6 Credit Note'],
-        ['Bought Shop AC on credit / Depreciation', 'Journal Proper (உரிய குறிப்பேடு)', 'F7 Journal']
+        ['Cash / UPI Sales or Rent Paid (Single/Double/Triple/Petty)', '1. Cash Book (ரொக்க ஏடு)', 'F8 (Cash) / F5 Payment / F6 Receipt / F4 Contra'],
+        ['Bought Laptops on Credit (for resale)', '2. Purchase Book (கொள்முதல் ஏடு)', 'F9 Purchase'],
+        ['Sold Monitors on Credit (to school)', '3. Sales Book (விற்பனை ஏடு)', 'F8 Sales (Party)'],
+        ['Returned faulty goods TO supplier (Debit Note)', '4. Purchase Returns Book (Return Outward)', 'Alt+F5 Debit Note'],
+        ['Customer returned goods TO us (Credit Note)', '5. Sales Returns Book (Return Inward)', 'Alt+F6 Credit Note'],
+        ['Bill of exchange / promissory note in our favor', '6. Bills Receivable Book (பெறத்தக்க மாற்றுச்சீட்டு)', 'Bill-wise Receivables / F7 Journal'],
+        ['Bill of exchange / promissory note accepted to pay later', '7. Bills Payable Book (செலுத்தத்தக்க மாற்றுச்சீட்டு)', 'Bill-wise Payables / F7 Journal'],
+        ['Credit buy/sell of assets, Opening/Closing, Depreciation, Bad Debts', '8. Journal Proper (உரிய குறிப்பேடு)', 'F7 Journal']
       ]
     },
-    shopStory: 'Think of Subsidiary Books as dedicated shop desks: Cash Book is the Cashier Desk, Purchase Book is the Stock-In Desk, Sales Book is the Credit-Billing Desk, Return Books use Debit/Credit Notes, and Journal Proper handles special non-cash adjustments!',
+    shopStory: 'Think of the 8 Subsidiary Books at Alpha Fly Computer Education as specialized registers: Cash Book tracks all cash/bank moves, Purchase & Sales Books track credit stock trade, Return Books handle Debit/Credit Notes, Bills Receivable & Bills Payable track written payment promises, and Journal Proper handles assets on credit, opening/closing entries, depreciation, and bad debts!',
     quickPractice: [
       { q: '1. Bought ₹20,000 of keyboards by immediate SBI UPI transfer. Purchase Book or Cash Book?', a: 'Cash Book (ரொக்க ஏடு — immediate Bank payment never enters the Credit Purchase Book!).' },
       { q: '2. Bought a ₹30,000 shop AC on 30-day credit. Purchase Book or Journal Proper?', a: 'Journal Proper (உரிய குறிப்பேடு — AC is a Fixed Asset, not stock bought for resale!).' }
