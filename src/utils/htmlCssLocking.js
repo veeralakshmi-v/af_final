@@ -229,7 +229,7 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
       'Compare Types of Organizations (Sole Proprietorship, Partnership/LLP, Private Limited) and Business Models (Trading, Service, Manufacturing) with one example each.',
       'Classify Real, Personal, and Nominal accounts and apply Golden/Modern Rules for 3 shop transactions.',
       'Download & install Tally Prime from tallysolutions.com, open it in Educational Mode, and list the 3 allowed practice dates (1st, 2nd, 31st).',
-      'Create a Company named "Alpha Tech Computers" (or your practice company) with State set to Tamil Nadu, Financial Year 01-Apr-2026, save using Ctrl+A, and note the F11 Features shortcut.'
+      'Create a Company named "Alpha Fly Computer Education" (or your practice company) with State set to Tamil Nadu, Financial Year 01-Apr-2026, save using Ctrl+A, and note the F11 Features shortcut.'
     ],
     nextModuleId: 'tally_prime_module2',
     nextModuleTitle: 'Day 4 - Pre-defined & Custom Groups'

@@ -1,6 +1,6 @@
 // One-Day Prerequisite Curriculum: "Before Tally – Accounting Fundamentals"
 // Bilingual English + Tamil Meanings (தமிழ் பொருள்) across all 11 core "What is What" topics
-// Continuous shop example: Alpha Tech Computers (Computer Sales & Service Shop in Tamil Nadu, India)
+// Continuous shop example: Alpha Fly Computer Education (Computer Sales & Service Shop in Tamil Nadu, India)
 
 export const PREREQ_TOPICS = [
   {
@@ -63,7 +63,7 @@ export const PREREQ_TOPICS = [
       rightTitle: '📊 Accounting (கணக்கியல் — Analysis & Reports)',
       rightItems: ['Summarizes records into P&L & Balance Sheet', 'Shows Profit/Loss & GST tax payable', 'Guides owner decisions & bank loans']
     },
-    shopStory: 'At Alpha Tech Computers (Ramesh’s computer shop in Tamil Nadu), ₹42,000 cash in the drawer felt great—until a supplier asked for ₹60,000 owed on credit! Accounting tracks BOTH cash in hand and pending dues so you never mistake cash for profit.',
+    shopStory: 'At Alpha Fly Computer Education (Ramesh’s computer shop in Tamil Nadu), ₹42,000 cash in the drawer felt great—until a supplier asked for ₹60,000 owed on credit! Accounting tracks BOTH cash in hand and pending dues so you never mistake cash for profit.',
     quickPractice: [
       { q: '1. A student asks the price of an SSD (₹2,800) and walks out without buying. Should you record it?', a: 'No — price inquiries do not exchange money or goods, so they are NOT business transactions.' },
       { q: '2. Entering 15 daily mouse & keyboard bills into Tally is Bookkeeping or Accounting?', a: 'Bookkeeping (Stage 1 daily recording — ஏடு பராமரிப்பு).' }
@@ -73,7 +73,7 @@ export const PREREQ_TOPICS = [
       { q: 'What is the main difference between Bookkeeping and Accounting?', opts: ['Bookkeeping prepares Tax audits', 'Bookkeeping is daily transaction recording; Accounting summarizes and prepares P&L & Balance Sheet', 'They are opposite languages', 'Bookkeeping ignores cash'], ans: 1, exp: 'Bookkeeping is daily data recording; Accounting analyzes and produces financial statements.' },
       { q: 'Selling a printer for ₹14,000 where the school promises to pay next week is called:', opts: ['Not a transaction', 'A Credit Transaction (கடன் பரிவர்த்தனை — recorded today!)', 'Personal hobby', 'Loss'], ans: 1, exp: 'Credit transactions create a right to receive money later and are recorded on the invoice date.' },
       { q: 'Which benefit explains why banks ask for Accounting reports before approving a ₹5,00,000 loan?', opts: ['To check shop wallpaper', 'To verify business Profit, Revenue, and Repayment capacity', 'To count shop chairs', 'To advertise phones'], ans: 1, exp: 'Financial reports give banks reliable proof of business stability.' },
-      { q: 'If Alpha Tech earns ₹1,50,000 and spends ₹1,10,000, what is its Profit (லாபம்)?', opts: ['₹2,60,000', '₹40,000', '₹1,10,000', '₹1,50,000'], ans: 1, exp: 'Profit = Total Income (₹1,50,000) minus Total Expenses (₹1,10,000) = ₹40,000.' }
+      { q: 'If Alpha Fly Computer Education earns ₹1,50,000 and spends ₹1,10,000, what is its Profit (லாபம்)?', opts: ['₹2,60,000', '₹40,000', '₹1,10,000', '₹1,50,000'], ans: 1, exp: 'Profit = Total Income (₹1,50,000) minus Total Expenses (₹1,10,000) = ₹40,000.' }
     ]
   },
   {
@@ -152,7 +152,7 @@ export const PREREQ_TOPICS = [
       rightA: { label: 'LIABILITIES / பொறுப்புகள்', items: ['Creditors: ₹1,00,000'], total: '₹1,00,000' },
       rightB: { label: 'CAPITAL / முதல்', items: ['Ramesh Capital: ₹5,00,000'], total: '₹5,00,000' }
     },
-    shopStory: 'Remember one trick inside Alpha Tech Computers: 5 laptops in sealed boxes for resale = Current Asset (Stock / சரக்கு இருப்பு), while 1 laptop sitting permanently on the reception desk for Tally billing = Fixed Asset (நிலையான சொத்து)! And a rented shop building belongs to the landlord—so it is NOT an Asset (rent paid is an Expense).',
+    shopStory: 'Remember one trick inside Alpha Fly Computer Education: 5 laptops in sealed boxes for resale = Current Asset (Stock / சரக்கு இருப்பு), while 1 laptop sitting permanently on the reception desk for Tally billing = Fixed Asset (நிலையான சொத்து)! And a rented shop building belongs to the landlord—so it is NOT an Asset (rent paid is an Expense).',
     quickPractice: [
       { q: '1. Shop Assets = ₹8,00,000 and Bank Loan + Creditors = ₹2,50,000. What is Owner’s Capital (முதல்)?', a: 'Capital = ₹8,00,000 − ₹2,50,000 = ₹5,50,000.' },
       { q: '2. Ramesh takes ₹5,000 from shop cash drawer for personal family groceries. Expense (செலவு) or Drawings (எடுப்புகள்)?', a: 'Drawings (எடுப்புகள் — reduces Capital; never counted as a shop expense).' }
@@ -212,7 +212,7 @@ export const PREREQ_TOPICS = [
         { type: 'Nominal (பெயரளவு கணக்கு)', focus: 'Expenses, Purchases, Sales & Incomes', dr: 'செலவு/நஷ்டத்தைப் பற்று (Debit Expenses)', cr: 'வருமானம்/லாபத்தை வரவு (Credit Incomes)', color: '#7c3aed' }
       ]
     },
-    shopStory: 'Quick check at Alpha Tech Computers: Depositing ₹20,000 cash into SBI Bank affects SBI Bank (Personal: Receiver → Dr) and Cash (Real: Goes out → Cr). Paying ₹15,000 Rent in cash affects Rent (Nominal: Expense → Dr) and Cash (Real: Goes out → Cr)!',
+    shopStory: 'Quick check at Alpha Fly Computer Education: Depositing ₹20,000 cash into SBI Bank affects SBI Bank (Personal: Receiver → Dr) and Cash (Real: Goes out → Cr). Paying ₹15,000 Rent in cash affects Rent (Nominal: Expense → Dr) and Cash (Real: Goes out → Cr)!',
     quickPractice: [
       { q: '1. Classify into Personal (ஆள்சார்), Real (சொத்து), or Nominal (பெயரளவு): (a) HDFC Bank A/c, (b) Cash A/c, (c) Staff Salary A/c.', a: '(a) Personal / ஆள்சார், (b) Real / சொத்து, (c) Nominal / பெயரளவு.' },
       { q: '2. Received ₹3,000 cash for laptop repair. Apply Golden Rules to pick Dr and Cr.', a: 'Cash (Real, உள்வருவது) = Dr ₹3,000 | Service Income (Nominal, வருமானம்) = Cr ₹3,000.' }
@@ -221,7 +221,7 @@ export const PREREQ_TOPICS = [
       { q: 'What is the Golden Rule for Real Accounts (சொத்துக் கணக்கு)?', opts: ['Debit Receiver, Credit Giver', 'Debit What Comes In, Credit What Goes Out (உள்வருவதைப் பற்று, வெளிச்செல்வதை வரவு)', 'Debit Expenses, Credit Incomes', 'Debit Liabilities'], ans: 1, exp: 'Real Accounts Debit assets coming into the business and Credit assets going out.' },
       { q: 'Which type of account is "HDFC Bank Account"?', opts: ['Real Account', 'Personal Account / ஆள்சார் கணக்கு (Artificial Person)', 'Nominal Account', 'Expense Account'], ans: 1, exp: 'Banks and registered companies are Artificial Personal Accounts.' },
       { q: 'What is the Golden Rule for Nominal Accounts (பெயரளவு கணக்கு)?', opts: ['Debit What Comes In, Credit What Goes Out', 'Debit Expenses & Losses, Credit Incomes & Gains', 'Debit Receiver, Credit Giver', 'None'], ans: 1, exp: 'Nominal Accounts record all Expenses/Losses on Debit and Incomes/Gains on Credit.' },
-      { q: 'If Alpha Tech pays ₹12,000 shop rent in cash, why is "Shop Rent A/c" Debited?', opts: ['Rent is a Real Asset', 'Rent is an Expense (Nominal Rule: Debit all expenses)', 'Rent is a Receiver person', 'Rent is Capital'], ans: 1, exp: 'Expenses belong to Nominal Accounts and are always Debited.' },
+      { q: 'If Alpha Fly Computer Education pays ₹12,000 shop rent in cash, why is "Shop Rent A/c" Debited?', opts: ['Rent is a Real Asset', 'Rent is an Expense (Nominal Rule: Debit all expenses)', 'Rent is a Receiver person', 'Rent is Capital'], ans: 1, exp: 'Expenses belong to Nominal Accounts and are always Debited.' },
       { q: 'Which account is an Intangible Real Account?', opts: ['Shop Desk', 'Cash in Hand', 'Brand Goodwill / Trademark (நற்பெயர்)', 'Customer Kiran'], ans: 2, exp: 'Goodwill and Trademarks are non-physical valuable assets (Intangible Real).' }
     ]
   },
@@ -277,7 +277,7 @@ export const PREREQ_TOPICS = [
         ['LIC', 'Liabilities (கடன்), Incomes (வருமானம்), Capital (முதல்)', 'CREDIT (வரவு - Cr)', 'DEBIT (பற்று - Dr)']
       ]
     },
-    shopStory: 'Notice the difference at Alpha Tech Computers: If Ramesh transfers ₹10,000 from SBI Bank into the shop’s cash drawer, money stayed inside the shop (`Cash Dr, SBI Bank Cr` — Contra Entry). If he takes ₹10,000 home for personal festival shopping, it is `Drawings Dr, SBI Bank Cr`!',
+    shopStory: 'Notice the difference at Alpha Fly Computer Education: If Ramesh transfers ₹10,000 from SBI Bank into the shop’s cash drawer, money stayed inside the shop (`Cash Dr, SBI Bank Cr` — Contra Entry). If he takes ₹10,000 home for personal festival shopping, it is `Drawings Dr, SBI Bank Cr`!',
     quickPractice: [
       { q: '1. Repaying ₹20,000 towards Canara Bank Loan via SBI Bank — what goes up/down?', a: 'Bank Loan Liability goes DOWN → DEBIT Loan ₹20,000 | SBI Bank Asset goes DOWN → CREDIT SBI Bank ₹20,000.' },
       { q: '2. Sold keyboards for ₹2,400 via UPI. Which account is Debited (பற்று) and which is Credited (வரவு)?', a: 'Bank A/c Dr ₹2,400 (Asset +) | To Sales A/c ₹2,400 (Income +).' }
@@ -432,7 +432,7 @@ export const PREREQ_TOPICS = [
     diagram: {
       title: 'Standard Ledger Balancing / பேரேடு இருப்பு கட்டுதல் (Cash Account)',
       type: 'ledger',
-      accountName: 'Cash Account (ரொக்கக் கணக்கு) — Alpha Tech Computers',
+      accountName: 'Cash Account (ரொக்கக் கணக்கு) — Alpha Fly Computer Education',
       drRows: [
         { date: '01-Apr', particulars: 'To Capital A/c (முதல்)', jf: 'J1', amt: '₹1,00,000' },
         { date: '04-Apr', particulars: 'To Sales A/c (விற்பனை)', jf: 'J1', amt: '₹38,000' },
@@ -454,7 +454,7 @@ export const PREREQ_TOPICS = [
       { q: 'Which book is called the "King of Books" (பேரேடு)?', opts: ['Journal', 'Ledger', 'Receipt Pad', 'Catalogue'], ans: 1, exp: 'The Ledger organizes every account’s history and balances in one place.' },
       { q: 'On the Left (Debit) side of a Ledger, particulars traditionally start with:', opts: ['"By"', '"To"', '"From"', '"Paid"'], ans: 1, exp: 'Debit lines start with "To", and Credit lines start with "By".' },
       { q: 'What do "c/d" and "b/d" mean when balancing a Ledger?', opts: ['Cash Deposit / Bank Deposit', 'Carried Down (month-end plug) / Brought Down (next-month opening)', 'Credit / Debit only', 'Cost / Discount'], ans: 1, exp: 'Balance c/d closes the period; Balance b/d brings it forward to the next period on the heavier side.' },
-      { q: 'If Supplier Redington’s Credit side is ₹1,20,000 and Debit side is ₹80,000, what does the ₹40,000 Credit Balance mean?', opts: ['Redington owes us ₹40,000', 'Alpha Tech still owes Redington ₹40,000 (நாம் தரவேண்டிய பாக்கி)', 'We made ₹40,000 profit', 'Cash box has ₹40,000'], ans: 1, exp: 'A supplier Credit Balance shows the remaining unpaid liability owed to them.' },
+      { q: 'If Supplier Redington’s Credit side is ₹1,20,000 and Debit side is ₹80,000, what does the ₹40,000 Credit Balance mean?', opts: ['Redington owes us ₹40,000', 'Alpha Fly Computer Education still owes Redington ₹40,000 (நாம் தரவேண்டிய பாக்கி)', 'We made ₹40,000 profit', 'Cash box has ₹40,000'], ans: 1, exp: 'A supplier Credit Balance shows the remaining unpaid liability owed to them.' },
       { q: 'Which two Ledgers are automatically pre-created inside every new Tally Prime company?', opts: ['Rent & Salary', 'Cash & Profit and Loss A/c', 'Sales & Purchases', 'SBI Bank & Capital'], ans: 1, exp: 'Tally Prime creates Cash and Profit & Loss A/c automatically out of the box.' }
     ]
   },
@@ -583,7 +583,7 @@ export const PREREQ_TOPICS = [
       }
     ],
     diagram: {
-      title: 'Sample Balanced Trial Balance / இருப்பாய்வு (Alpha Tech Computers)',
+      title: 'Sample Balanced Trial Balance / இருப்பாய்வு (Alpha Fly Computer Education)',
       type: 'table',
       headers: ['Ledger Account', 'Category', 'Debit / பற்று (₹)', 'Credit / வரவு (₹)'],
       rows: [
@@ -673,10 +673,10 @@ export const PREREQ_TOPICS = [
         { label: '4. Cash Flow (ரொக்க ஓட்டம்)', sub: 'Real Cash In vs Cash Out', color: '#d97706' }
       ]
     },
-    shopStory: 'Think of P&L as a 12-month MOVIE ("For the year ended 31-Mar") showing how hard Alpha Tech worked all year, and the Balance Sheet as a PHOTOGRAPH ("As on 31-Mar") showing exact Cash, Stock, Debtors, and Loans standing on closing night!',
+    shopStory: 'Think of P&L as a 12-month MOVIE ("For the year ended 31-Mar") showing how hard Alpha Fly Computer Education worked all year, and the Balance Sheet as a PHOTOGRAPH ("As on 31-Mar") showing exact Cash, Stock, Debtors, and Loans standing on closing night!',
     quickPractice: [
       { q: '1. Does "Shop Rent ₹15,000" go in the Trading Account or Profit & Loss Account?', a: 'Profit & Loss Account (லாப நஷ்டக் கணக்கு Debit side — Rent is an Indirect Expense).' },
-      { q: '2. Alpha Tech sold ₹80,000 laptops on 60-day credit (cost ₹60,000). How much Profit vs Cash today?', a: 'Profit rises +₹20,000 immediately; Cash today = ₹0 until the customer pays!' }
+      { q: '2. Alpha Fly Computer Education sold ₹80,000 laptops on 60-day credit (cost ₹60,000). How much Profit vs Cash today?', a: 'Profit rises +₹20,000 immediately; Cash today = ₹0 until the customer pays!' }
     ],
     quiz: [
       { q: 'Which profit is calculated at the end of the Trading Account (வியாபாரக் கணக்கு)?', opts: ['Net Profit', 'Gross Profit (மொத்த லாபம்)', 'Cash Balance', 'GST Credit'], ans: 1, exp: 'The Trading Account calculates Gross Profit from direct buying and selling of stock.' },
@@ -692,7 +692,7 @@ export const PREREQ_TOPICS = [
     title: 'Basic Business Transactions',
     tamilTitle: 'அடிப்படை வணிகப் பரிவர்த்தனைகள்',
     readTime: '6 min • What is What',
-    oneLineSummary: 'Master the 9 daily business transactions at Alpha Tech Computers so every voucher in Tally (F4, F5, F6, F7, F8, F9, Alt+F5, Alt+F6) feels completely natural.',
+    oneLineSummary: 'Master the 9 daily business transactions at Alpha Fly Computer Education so every voucher in Tally (F4, F5, F6, F7, F8, F9, Alt+F5, Alt+F6) feels completely natural.',
     keyTermsTamil: [
       { english: 'Cash Sales / Credit Sales', tamil: 'ரொக்க விற்பனை / கடன் விற்பனை', simpleMeaning: 'Selling for instant Cash/UPI vs selling for later collection' },
       { english: 'Cash Purchases / Credit Purchases', tamil: 'ரொக்கக் கொள்முதல் / கடன் கொள்முதல்', simpleMeaning: 'Buying stock with instant payment vs supplier credit' },
@@ -755,7 +755,7 @@ export const PREREQ_TOPICS = [
         ['Purchase Return / Sales Return (திருப்பம்)', 'Alt+F5 / Alt+F6', 'Debit Note (Supplier) / Credit Note (Customer)']
       ]
     },
-    shopStory: 'Notice how ALL 9 transaction types happen every week at Alpha Tech Computers—selling laptops by UPI (F8), buying distributors’ stock on credit (F9), depositing evening cash in SBI (F4), paying rent (F5), collecting school cheques (F6), returning 1 faulty RAM stick (Alt+F5), and splitting monthly Mudra loan EMI into Principal + Interest!',
+    shopStory: 'Notice how ALL 9 transaction types happen every week at Alpha Fly Computer Education—selling laptops by UPI (F8), buying distributors’ stock on credit (F9), depositing evening cash in SBI (F4), paying rent (F5), collecting school cheques (F6), returning 1 faulty RAM stick (Alt+F5), and splitting monthly Mudra loan EMI into Principal + Interest!',
     quickPractice: [
       { q: '1. A customer’s ₹8,000 cheque bounced at SBI Bank. What reversal entry do you pass?', a: 'Customer A/c Dr. ₹8,000 | To SBI Bank A/c ₹8,000 (restoring the customer’s pending balance).' },
       { q: '2. On March 31, unsold laptops cost ₹32,000 each, but new market price dropped to ₹28,000. Which value enters Closing Stock?', a: '₹28,000 each (Cost or Market Price, whichever is LOWER).' }
@@ -828,14 +828,14 @@ export const PREREQ_TOPICS = [
       baseAmount: '₹40,000 Laptop (18% GST = ₹7,200)',
       intra: {
         title: '🏠 Same State (ஒரே மாநிலம்: TN → TN)',
-        subtitle: 'Alpha Tech sells in Madurai, TN',
+        subtitle: 'Alpha Fly Computer Education sells in Madurai, TN',
         taxes: ['CGST @ 9%: ₹3,600', 'SGST @ 9%: ₹3,600'],
         totalTax: 'Total Output GST: ₹7,200',
         grandTotal: 'Tax Invoice Total: ₹47,200'
       },
       inter: {
         title: '🚚 Cross-State (வேறு மாநிலம்: KA → TN)',
-        subtitle: 'Alpha Tech buys from Bengaluru, KA',
+        subtitle: 'Alpha Fly Computer Education buys from Bengaluru, KA',
         taxes: ['IGST @ 18%: ₹7,200', 'Zero CGST / SGST'],
         totalTax: 'Claimed as Input Tax Credit (ITC): ₹7,200',
         grandTotal: 'Offsets future Output GST rupee-for-rupee!'
@@ -843,11 +843,11 @@ export const PREREQ_TOPICS = [
     },
     shopStory: 'With GST & ITC clear, Ramesh’s foundation is 100% complete! When he now steps into Day 1 of Tally Prime, setting up Company GSTIN (`33...`), `Duties & Taxes` ledgers (`Input/Output CGST, SGST, IGST`), and F8/F9 Tax Invoices will feel completely effortless.',
     quickPractice: [
-      { q: '1. Alpha Tech (33-TN) buys ₹50,000 monitors from Mumbai (27-MH) at 18% GST. Which GST appears on the purchase bill?', a: '18% IGST = ₹9,000 (Total ₹59,000) — Inter-State supply because 33 ≠ 27!' },
+      { q: '1. Alpha Fly Computer Education (33-TN) buys ₹50,000 monitors from Mumbai (27-MH) at 18% GST. Which GST appears on the purchase bill?', a: '18% IGST = ₹9,000 (Total ₹59,000) — Inter-State supply because 33 ≠ 27!' },
       { q: '2. Month Output GST collected = ₹14,000; Valid Input GST paid = ₹10,500. How much cash GST is payable?', a: '₹14,000 − ₹10,500 = ₹3,500 Net GST Payable!' }
     ],
     quiz: [
-      { q: 'Alpha Tech (Tamil Nadu) sells an 18% GST printer to a buyer in Chennai (Tamil Nadu). Which taxes apply?', opts: ['18% IGST', '9% CGST + 9% SGST', '18% CGST + 18% SGST', 'Zero tax'], ans: 1, exp: 'Intra-state supplies split the GST rate 50/50 into CGST and SGST.' },
+      { q: 'Alpha Fly Computer Education (Tamil Nadu) sells an 18% GST printer to a buyer in Chennai (Tamil Nadu). Which taxes apply?', opts: ['18% IGST', '9% CGST + 9% SGST', '18% CGST + 18% SGST', 'Zero tax'], ans: 1, exp: 'Intra-state supplies split the GST rate 50/50 into CGST and SGST.' },
       { q: 'What do the FIRST TWO digits of a 15-character GSTIN (like "33") tell you?', opts: ['The tax rate', 'The State Code (e.g., 33 = Tamil Nadu)', 'Shop year', 'Invoice count'], ans: 1, exp: 'Digits 1–2 identify the state; digits 3–12 hold the business PAN.' },
       { q: 'How does a registered business calculate Net GST Payable to the government?', opts: ['Output GST + Input GST', 'Output GST Collected − Eligible Input GST Paid (ITC)', 'Sales × 28%', 'Purchase Cost only'], ans: 1, exp: 'Input Tax Credit (ITC) subtracts GST already paid on purchases from Output GST collected on sales.' },
       { q: 'Which GST slab applies to most laptops, desktops, peripherals, and PC repair services?', opts: ['0%', '5%', '18% (9% CGST + 9% SGST)', '28%'], ans: 2, exp: 'Most IT hardware and computer services sit in the 18% GST slab.' },

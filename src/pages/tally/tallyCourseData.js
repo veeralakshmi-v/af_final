@@ -23,7 +23,7 @@ export const tallyDaysData = {
         type: 'comparison',
         title: '2. Types of Organizations & Business Models',
         leftTitle: 'By Ownership Structure (Legal Type)',
-        leftDesc: '• Sole Proprietorship: Owned & run by 1 person (e.g., Alpha Tech Computers). Uses a single Capital Account and Proprietor Drawings.\n• Partnership Firm / LLP: 2 or more partners share capital, profits & losses as per a Partnership Deed (separate Capital A/c per partner).\n• Private Limited / Public Limited Company: Separate legal entity registered under the Companies Act; uses Share Capital, Directors, and stricter statutory audit.',
+        leftDesc: '• Sole Proprietorship: Owned & run by 1 person (e.g., Alpha Fly Computer Education). Uses a single Capital Account and Proprietor Drawings.\n• Partnership Firm / LLP: 2 or more partners share capital, profits & losses as per a Partnership Deed (separate Capital A/c per partner).\n• Private Limited / Public Limited Company: Separate legal entity registered under the Companies Act; uses Share Capital, Directors, and stricter statutory audit.',
         rightTitle: 'By Business Activity (How Tally Is Configured)',
         rightDesc: '• Trading Business: Buys finished products and sells them for profit (e.g., Laptop Showroom, Medical Shop) → Uses Accounting + Inventory + HSN.\n• Service Business: Sells expertise/labour without stock (e.g., Computer Repair Center, Coaching Institute) → Uses Accounts Only + SAC codes.\n• Manufacturing Business: Buys raw materials and builds finished goods → Uses Godowns + Bill of Materials (BoM).',
         icon: 'Briefcase',
@@ -52,7 +52,7 @@ export const tallyDaysData = {
       {
         type: 'card',
         title: '5. Step-by-Step Company Creation in Tally Prime',
-        content: 'Every business maintains its books inside a Company folder in Tally:\n1. From Gateway of Tally / Select Company screen, click "Create Company" (or press Alt + K → Create).\n2. Company Data Path: Keep default data folder (or pick your practice folder).\n3. Company Name & Mailing Name: Enter "Alpha Tech Computers" (Proprietorship).\n4. Address & State: Enter "12, Periyakulam Road, Theni" and set State = "Tamil Nadu", Country = "India" (critical so Tally applies CGST + SGST for intra-state bills and IGST for inter-state bills!).\n5. Financial Year & Books Beginning From: Enter "01-Apr-2026" and Base Currency "₹ (INR)".\n6. Save & Features: Press Ctrl + A to create the company. Tally automatically opens F11 Company Features — keep "Maintain Accounts" = Yes and configure GST/Inventory based on whether the business is Trading, Service, or Manufacturing, then press Ctrl + A again.',
+        content: 'Every business maintains its books inside a Company folder in Tally:\n1. From Gateway of Tally / Select Company screen, click "Create Company" (or press Alt + K → Create).\n2. Company Data Path: Keep default data folder (or pick your practice folder).\n3. Company Name & Mailing Name: Enter "Alpha Fly Computer Education" (Proprietorship).\n4. Address & State: Enter "12, Periyakulam Road, Theni" and set State = "Tamil Nadu", Country = "India" (critical so Tally applies CGST + SGST for intra-state bills and IGST for inter-state bills!).\n5. Financial Year & Books Beginning From: Enter "01-Apr-2026" and Base Currency "₹ (INR)".\n6. Save & Features: Press Ctrl + A to create the company. Tally automatically opens F11 Company Features — keep "Maintain Accounts" = Yes and configure GST/Inventory based on whether the business is Trading, Service, or Manufacturing, then press Ctrl + A again.',
         icon: 'BookOpen',
         color: '#ec4899',
         bgColor: 'rgba(236, 72, 153, 0.03)'
@@ -61,17 +61,17 @@ export const tallyDaysData = {
     demonstration: `Step-by-Step Practice — Setup & Create Your First Company:
 1. Launch Tally Prime → choose "T: Continue in Educational Mode".
 2. Press Alt + K → select "Create" (Company Creation screen opens).
-3. Company Name: Alpha Tech Computers
+3. Company Name: Alpha Fly Computer Education
 4. Address: Theni, Tamil Nadu | State: Tamil Nadu | Country: India
 5. Financial year begins from: 01-Apr-2026 | Books beginning from: 01-Apr-2026
 6. Press Ctrl + A to Save Company.
 7. In the F11 Company Features screen that opens:
    - Maintain Accounts: Yes
-   - Maintain Inventory: Yes (since Alpha Tech is a Trading + Service shop)
+   - Maintain Inventory: Yes (since Alpha Fly Computer Education is a Trading + Service shop)
    - Press Ctrl + A to save features → You land on Gateway of Tally!
 8. Practice Alt + K → Alter (to edit details), Alt + K → Shut (to close company), and F3 (to switch company).`,
-    realWorldExample: `A new entrepreneur in Theni opens "Alpha Tech Computers" as a Sole Proprietorship doing both laptop sales (Trading) and repair (Service). During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
-    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Tech Computers' (Sole Proprietorship, State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
+    realWorldExample: `A new entrepreneur in Theni opens "Alpha Fly Computer Education" as a Sole Proprietorship doing both laptop sales (Trading) and repair (Service). During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
+    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' (Sole Proprietorship, State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
     assignment: `Complete all 5 practical tasks in your notes & Tally Prime:
 1. Intro to Tally & Organization Types:
    - Write 3 reasons why businesses use Tally Prime over manual notebooks.
@@ -82,7 +82,7 @@ export const tallyDaysData = {
 3. Download & Educational Mode Setup:
    - Install Tally Prime from tallysolutions.com and write down the 3 valid practice dates permitted in Educational Mode.
 4. Practical Company Creation:
-   - Create a Company named "Alpha Tech Computers" (or your practice shop name) with State set to "Tamil Nadu" and Financial Year "01-Apr-2026".
+   - Create a Company named "Alpha Fly Computer Education" (or your practice shop name) with State set to "Tamil Nadu" and Financial Year "01-Apr-2026".
    - Configure F11 Company Features for Accounts & Inventory and save using Ctrl + A.
 5. Shortcuts & Submission:
    - List the purpose of Alt+K, F11, F12, and Ctrl+A, and submit your answers & company creation confirmation/screenshot link.`,

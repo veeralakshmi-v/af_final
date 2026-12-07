@@ -413,7 +413,7 @@ export default function BeforeTallyModule({
           marginBottom: '1.65rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, color: '#92400e', fontSize: '0.96rem', marginBottom: '0.4rem' }}>
-            <Store size={18} color="#d97706" /> Alpha Tech Computers (Shop Scenario)
+            <Store size={18} color="#d97706" /> Alpha Fly Computer Education (Shop Scenario)
           </div>
           <p style={{ margin: 0, color: '#78350f', fontSize: '0.92rem', lineHeight: 1.65 }}>
             {topic.shopStory}
