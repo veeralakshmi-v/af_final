@@ -100,20 +100,528 @@ export const tallyDaysData = {
    - Press Ctrl + A to save features → You land on Gateway of Tally!
 8. Practice Alt + K → Alter (to edit details), Alt + K → Shut (to close company), and F3 (to switch company).`,
     realWorldExample: `A new entrepreneur in Theni opens "Alpha Fly Computer Education" as a computer sales and service center. During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
-    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' (State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
-    assignment: `Complete all 5 practical tasks in your notes & Tally Prime:
-1. Tally History:
-   - Write 2 milestones from Tally’s history (1986 Peutronics & 2020 TallyPrime) and why codeless accounting helps beginners.
-2. Accounting Fundamentals:
-   - Classify each as Personal, Real, or Nominal A/c: (a) Cash A/c, (b) Shop Rent Paid, (c) Customer Kumar, (d) Computer Stock.
-   - Using Modern Rules (DEA vs LIC), state whether Debit or Credit applies when: Cash increases, Bank Loan increases, and Salary expense increases.
-3. Download & Educational Mode Setup:
-   - Install Tally Prime from tallysolutions.com and write down the 3 valid practice dates permitted in Educational Mode.
-4. Practical Company Creation:
-   - Create a Company named "Alpha Fly Computer Education" (or your practice shop name) with State set to "Tamil Nadu" and Financial Year "01-Apr-2026".
-   - Configure F11 Company Features for Accounts & Inventory and save using Ctrl + A.
-5. Shortcuts & Submission:
-   - List the purpose of Alt+K, F11, F12, and Ctrl+A, and submit your answers & company creation confirmation/screenshot link.`,
+    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' (State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and solve all 30 Journal Entry Assignment Questions below.",
+    journalQuestions: [
+      {
+        "date": "01-Apr",
+        "q": "Started business with cash ₹2,00,000.",
+        "drLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹2,00,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Capital A/c",
+            "amt": "₹2,00,000"
+          }
+        ],
+        "narration": "(Being business commenced with cash)"
+      },
+      {
+        "date": "02-Apr",
+        "q": "Opened a bank account in SBI and deposited ₹80,000.",
+        "drLines": [
+          {
+            "acc": "SBI Bank A/c",
+            "amt": "₹80,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹80,000"
+          }
+        ],
+        "narration": "(Being cash deposited into SBI Bank)"
+      },
+      {
+        "date": "03-Apr",
+        "q": "Purchased shop furniture for cash ₹25,000.",
+        "drLines": [
+          {
+            "acc": "Furniture A/c",
+            "amt": "₹25,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹25,000"
+          }
+        ],
+        "narration": "(Being shop furniture bought for cash)"
+      },
+      {
+        "date": "04-Apr",
+        "q": "Purchased goods for cash ₹30,000.",
+        "drLines": [
+          {
+            "acc": "Purchases A/c",
+            "amt": "₹30,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹30,000"
+          }
+        ],
+        "narration": "(Being goods purchased for cash)"
+      },
+      {
+        "date": "05-Apr",
+        "q": "Purchased goods on credit from Ramesh Traders ₹45,000.",
+        "drLines": [
+          {
+            "acc": "Purchases A/c",
+            "amt": "₹45,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Ramesh Traders A/c",
+            "amt": "₹45,000"
+          }
+        ],
+        "narration": "(Being credit purchase of goods from Ramesh Traders)"
+      },
+      {
+        "date": "06-Apr",
+        "q": "Sold goods for cash ₹35,000.",
+        "drLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹35,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Sales A/c",
+            "amt": "₹35,000"
+          }
+        ],
+        "narration": "(Being goods sold for cash)"
+      },
+      {
+        "date": "07-Apr",
+        "q": "Sold goods to Kavitha on credit ₹28,000.",
+        "drLines": [
+          {
+            "acc": "Kavitha A/c",
+            "amt": "₹28,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Sales A/c",
+            "amt": "₹28,000"
+          }
+        ],
+        "narration": "(Being credit sale of goods to Kavitha)"
+      },
+      {
+        "date": "08-Apr",
+        "q": "Paid office rent by cheque ₹12,000.",
+        "drLines": [
+          {
+            "acc": "Rent A/c",
+            "amt": "₹12,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹12,000"
+          }
+        ],
+        "narration": "(Being office rent paid by cheque)"
+      },
+      {
+        "date": "09-Apr",
+        "q": "Paid staff salary in cash ₹18,000.",
+        "drLines": [
+          {
+            "acc": "Salary A/c",
+            "amt": "₹18,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹18,000"
+          }
+        ],
+        "narration": "(Being staff salary paid in cash)"
+      },
+      {
+        "date": "10-Apr",
+        "q": "Bought a computer for office use by bank transfer ₹40,000.",
+        "drLines": [
+          {
+            "acc": "Computer / Office Equipment A/c",
+            "amt": "₹40,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹40,000"
+          }
+        ],
+        "narration": "(Being office computer purchased via bank)"
+      },
+      {
+        "date": "11-Apr",
+        "q": "Withdrew cash from bank for office use ₹15,000.",
+        "drLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹15,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹15,000"
+          }
+        ],
+        "narration": "(Being cash withdrawn from bank for office use)"
+      },
+      {
+        "date": "12-Apr",
+        "q": "Owner withdrew cash from shop for personal use ₹6,000.",
+        "drLines": [
+          {
+            "acc": "Drawings A/c",
+            "amt": "₹6,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹6,000"
+          }
+        ],
+        "narration": "(Being cash withdrawn for personal use)"
+      },
+      {
+        "date": "13-Apr",
+        "q": "Received cash from Kavitha on account ₹20,000.",
+        "drLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹20,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Kavitha A/c",
+            "amt": "₹20,000"
+          }
+        ],
+        "narration": "(Being cash received from Kavitha)"
+      },
+      {
+        "date": "14-Apr",
+        "q": "Paid cash to Ramesh Traders on account ₹30,000.",
+        "drLines": [
+          {
+            "acc": "Ramesh Traders A/c",
+            "amt": "₹30,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹30,000"
+          }
+        ],
+        "narration": "(Being cash paid to Ramesh Traders)"
+      },
+      {
+        "date": "15-Apr",
+        "q": "Paid electricity bill in cash ₹3,200.",
+        "drLines": [
+          {
+            "acc": "Electricity Charges A/c",
+            "amt": "₹3,200"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹3,200"
+          }
+        ],
+        "narration": "(Being electricity bill paid in cash)"
+      },
+      {
+        "date": "16-Apr",
+        "q": "Paid wages to helper in cash ₹2,500.",
+        "drLines": [
+          {
+            "acc": "Wages A/c",
+            "amt": "₹2,500"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹2,500"
+          }
+        ],
+        "narration": "(Being wages paid in cash)"
+      },
+      {
+        "date": "17-Apr",
+        "q": "Received commission in cash ₹4,500.",
+        "drLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹4,500"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Commission Received A/c",
+            "amt": "₹4,500"
+          }
+        ],
+        "narration": "(Being commission received in cash)"
+      },
+      {
+        "date": "18-Apr",
+        "q": "Purchased stationery for office in cash ₹1,800.",
+        "drLines": [
+          {
+            "acc": "Printing & Stationery A/c",
+            "amt": "₹1,800"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹1,800"
+          }
+        ],
+        "narration": "(Being office stationery purchased for cash)"
+      },
+      {
+        "date": "19-Apr",
+        "q": "Paid telephone and internet bill via UPI ₹1,500.",
+        "drLines": [
+          {
+            "acc": "Telephone & Internet A/c",
+            "amt": "₹1,500"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹1,500"
+          }
+        ],
+        "narration": "(Being telephone/internet bill paid via UPI)"
+      },
+      {
+        "date": "20-Apr",
+        "q": "Returned defective goods to Ramesh Traders ₹5,000.",
+        "drLines": [
+          {
+            "acc": "Ramesh Traders A/c",
+            "amt": "₹5,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Purchase Returns A/c",
+            "amt": "₹5,000"
+          }
+        ],
+        "narration": "(Being goods returned to Ramesh Traders)"
+      },
+      {
+        "date": "21-Apr",
+        "q": "Kavitha returned damaged goods to us ₹3,000.",
+        "drLines": [
+          {
+            "acc": "Sales Returns A/c",
+            "amt": "₹3,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Kavitha A/c",
+            "amt": "₹3,000"
+          }
+        ],
+        "narration": "(Being goods returned by Kavitha)"
+      },
+      {
+        "date": "22-Apr",
+        "q": "Paid ₹14,500 cash to Suresh in full settlement of ₹15,000 (Discount ₹500).",
+        "drLines": [
+          {
+            "acc": "Suresh A/c",
+            "amt": "₹15,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹14,500"
+          },
+          {
+            "acc": "Discount Received A/c",
+            "amt": "₹500"
+          }
+        ],
+        "narration": "(Being cash paid to Suresh & discount received)"
+      },
+      {
+        "date": "23-Apr",
+        "q": "Received ₹9,600 by cheque from Mohan in full settlement of ₹10,000 (Discount ₹400).",
+        "drLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹9,600"
+          },
+          {
+            "acc": "Discount Allowed A/c",
+            "amt": "₹400"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Mohan A/c",
+            "amt": "₹10,000"
+          }
+        ],
+        "narration": "(Being cheque received from Mohan & discount allowed)"
+      },
+      {
+        "date": "24-Apr",
+        "q": "Sold old office table for cash ₹4,000.",
+        "drLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹4,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Furniture A/c",
+            "amt": "₹4,000"
+          }
+        ],
+        "narration": "(Being old office table sold for cash)"
+      },
+      {
+        "date": "25-Apr",
+        "q": "Paid advertisement charges by cheque ₹7,500.",
+        "drLines": [
+          {
+            "acc": "Advertisement A/c",
+            "amt": "₹7,500"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹7,500"
+          }
+        ],
+        "narration": "(Being advertisement expense paid by cheque)"
+      },
+      {
+        "date": "26-Apr",
+        "q": "Received bank interest credited by SBI ₹2,200.",
+        "drLines": [
+          {
+            "acc": "Bank A/c",
+            "amt": "₹2,200"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Interest Received A/c",
+            "amt": "₹2,200"
+          }
+        ],
+        "narration": "(Being interest credited by bank)"
+      },
+      {
+        "date": "27-Apr",
+        "q": "Paid carriage inward on goods purchased in cash ₹1,200.",
+        "drLines": [
+          {
+            "acc": "Carriage Inward A/c",
+            "amt": "₹1,200"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Cash A/c",
+            "amt": "₹1,200"
+          }
+        ],
+        "narration": "(Being carriage inward paid in cash)"
+      },
+      {
+        "date": "28-Apr",
+        "q": "Goods worth ₹2,000 taken by owner for personal use.",
+        "drLines": [
+          {
+            "acc": "Drawings A/c",
+            "amt": "₹2,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Purchases A/c",
+            "amt": "₹2,000"
+          }
+        ],
+        "narration": "(Being goods taken by proprietor for personal use)"
+      },
+      {
+        "date": "29-Apr",
+        "q": "Charged depreciation on shop furniture ₹2,500.",
+        "drLines": [
+          {
+            "acc": "Depreciation A/c",
+            "amt": "₹2,500"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Furniture A/c",
+            "amt": "₹2,500"
+          }
+        ],
+        "narration": "(Being depreciation charged on furniture)"
+      },
+      {
+        "date": "30-Apr",
+        "q": "Customer Kumar became insolvent; ₹4,000 written off as Bad Debts.",
+        "drLines": [
+          {
+            "acc": "Bad Debts A/c",
+            "amt": "₹4,000"
+          }
+        ],
+        "crLines": [
+          {
+            "acc": "Kumar A/c",
+            "amt": "₹4,000"
+          }
+        ],
+        "narration": "(Being irrecoverable amount written off as bad debts)"
+      }
+    ],
+    assignment: `Complete the Company Creation setup in Tally Prime AND write the Journal Entries (Date, Debit A/c Dr., Credit A/c, Amount ₹ & Narration) for all 30 business transactions listed in the Tally Practical worksheet.`,
     quiz: [
       {
         q: "In which year was Tally originally started as 'Peutronics Financial Accountant' by Shyam Sunder & Bharat Goenka?",

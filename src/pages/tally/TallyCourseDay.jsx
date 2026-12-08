@@ -166,6 +166,7 @@ export default function TallyCourseDay({
   const [quizChecked, setQuizChecked] = useState({});
   const [reflectionChecks, setReflectionChecks] = useState({});
   const [f11Toggles, setF11Toggles] = useState({ 0: true, 1: true, 2: true });
+  const [revealedJournals, setRevealedJournals] = useState({});
 
   // Sync tab with external prop
   useEffect(() => {
@@ -665,6 +666,124 @@ export default function TallyCourseDay({
                 )}
               </p>
             </div>
+
+            {/* 30 Journal Entry Assignment Questions (Shown on Day 3) */}
+            {Array.isArray(dayData.journalQuestions) && dayData.journalQuestions.length > 0 && (
+              <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #059669', borderRadius: '16px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem', paddingBottom: '0.85rem', borderBottom: '1px solid #e2e8f0' }}>
+                  <div>
+                    <h3 style={{ margin: 0, color: '#0f172a', fontSize: '1.15rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <ClipboardList size={20} color="#059669" /> Journal Entry Assignment Questions ({dayData.journalQuestions.length} Transactions)
+                    </h3>
+                    <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.86rem' }}>
+                      Journalize the following {dayData.journalQuestions.length} business transactions (identify Debit &amp; Credit accounts in ₹). Click &ldquo;Show Entry&rdquo; to verify your answer.
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const allOpen = dayData.journalQuestions.every((_, i) => revealedJournals[i]);
+                        if (allOpen) {
+                          setRevealedJournals({});
+                        } else {
+                          const next = {};
+                          dayData.journalQuestions.forEach((_, i) => { next[i] = true; });
+                          setRevealedJournals(next);
+                        }
+                      }}
+                      style={{
+                        background: '#ecfdf5',
+                        border: '1px solid #6ee7b7',
+                        color: '#065f46',
+                        borderRadius: '8px',
+                        padding: '6px 12px',
+                        fontSize: '0.8rem',
+                        fontWeight: 800,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {dayData.journalQuestions.every((_, i) => revealedJournals[i]) ? 'Hide All Answers' : 'Show All Answers'}
+                    </button>
+                  </div>
+                </div>
+
+                <div style={{ display: 'grid', gap: '0.7rem' }}>
+                  {dayData.journalQuestions.map((item, jIdx) => {
+                    const isShown = !!revealedJournals[jIdx];
+                    return (
+                      <div key={jIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem 1rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: '1 1 320px' }}>
+                            <span style={{ background: '#059669', color: '#ffffff', fontSize: '0.75rem', fontWeight: 800, padding: '2px 8px', borderRadius: '6px', flexShrink: 0, marginTop: '2px' }}>
+                              Q{jIdx + 1}
+                            </span>
+                            <div>
+                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#0f172a', lineHeight: 1.45 }}>
+                                {item.q}
+                              </div>
+                              {item.date && (
+                                <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>
+                                  Date: {item.date}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setRevealedJournals(prev => ({ ...prev, [jIdx]: !prev[jIdx] }))}
+                            style={{
+                              background: isShown ? '#e2e8f0' : '#0f172a',
+                              color: isShown ? '#334155' : '#ffffff',
+                              border: 'none',
+                              borderRadius: '7px',
+                              padding: '5px 11px',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              flexShrink: 0
+                            }}
+                          >
+                            {isShown ? 'Hide Entry' : 'Show Entry'}
+                          </button>
+                        </div>
+
+                        {isShown && (
+                          <div style={{ marginTop: '0.65rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '8px', overflow: 'hidden' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '8px', background: '#f1f5f9', padding: '5px 10px', fontSize: '0.73rem', fontWeight: 800, color: '#475569', borderBottom: '1px solid #e2e8f0' }}>
+                              <span>Particulars</span>
+                              <span style={{ minWidth: '80px', textAlign: 'right' }}>Debit (₹)</span>
+                              <span style={{ minWidth: '80px', textAlign: 'right' }}>Credit (₹)</span>
+                            </div>
+                            <div style={{ padding: '7px 10px', fontFamily: 'monospace', fontSize: '0.82rem', display: 'grid', gap: '4px' }}>
+                              {(item.drLines || []).map((dl, di) => (
+                                <div key={di} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '8px', color: '#1d4ed8', fontWeight: 700 }}>
+                                  <span>{dl.acc} &nbsp;Dr.</span>
+                                  <span style={{ minWidth: '80px', textAlign: 'right' }}>{dl.amt}</span>
+                                  <span style={{ minWidth: '80px', textAlign: 'right', color: '#94a3b8' }}>—</span>
+                                </div>
+                              ))}
+                              {(item.crLines || []).map((cl, ci) => (
+                                <div key={ci} style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: '8px', color: '#047857', fontWeight: 700, paddingLeft: '14px' }}>
+                                  <span>To {cl.acc}</span>
+                                  <span style={{ minWidth: '80px', textAlign: 'right', color: '#94a3b8' }}>—</span>
+                                  <span style={{ minWidth: '80px', textAlign: 'right' }}>{cl.amt}</span>
+                                </div>
+                              ))}
+                              {item.narration && (
+                                <div style={{ fontSize: '0.76rem', color: '#64748b', fontStyle: 'italic', marginTop: '2px', fontFamily: 'system-ui' }}>
+                                  {item.narration}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
               <button className="btn btn-outline" onClick={() => handleTabChange('overview')}>Back</button>
