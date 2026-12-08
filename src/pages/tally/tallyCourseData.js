@@ -1,15 +1,14 @@
 // Detailed 41-day course database for the Complete Accounting Practice course
 export const tallyDaysData = {
   day1: {
-    title: "Intro to Tally & History, Organization Types, Setup & Company Creation",
+    title: "Intro to Tally & History, Setup & Company Creation",
     objectives: [
       "Explore Tally Prime & Tally History (1986 Peutronics to TallyPrime).",
-      "Compare Types of Organizations (Sole Proprietorship, Partnership, Pvt Ltd) & Business Models.",
       "Quick-recap Accounting Fundamentals (Double Entry, Golden Rules & DEA/LIC).",
       "Download & setup Tally Prime in free Educational Mode with key shortcuts.",
       "Create and configure a Company profile step-by-step in Tally Prime."
     ],
-    explanation: `Get hands-on with Tally Prime: learn how Tally evolved since 1986, how business type shapes your setup, core accounting rules, installing TallyPrime, and creating your first Company.`,
+    explanation: `Get hands-on with Tally Prime: learn how Tally evolved since 1986, core accounting rules, installing TallyPrime, and creating your first Company.`,
     explanationSections: [
       {
         type: 'timeline',
@@ -30,33 +29,8 @@ export const tallyDaysData = {
         ]
       },
       {
-        type: 'org_cards',
-        title: '2. Types of Organizations & How Tally Sets Them Up',
-        color: '#0ea5e9',
-        groups: [
-          {
-            heading: 'By Ownership (Legal Structure)',
-            accent: '#0284c7',
-            items: [
-              { title: 'Sole Proprietorship', badge: '1 Owner', desc: 'Single owner (e.g. Alpha Fly Computer Education). Uses 1 Capital A/c + Drawings.' },
-              { title: 'Partnership Firm / LLP', badge: '2+ Partners', desc: 'Separate Capital A/c for each partner & agreed profit-sharing ratio.' },
-              { title: 'Pvt Ltd / Public Ltd', badge: 'Company Act', desc: 'Separate legal entity with Share Capital, Directors & statutory audit.' }
-            ]
-          },
-          {
-            heading: 'By Activity (Tally Configuration)',
-            accent: '#059669',
-            items: [
-              { title: 'Trading Business', badge: 'Accounts + Inventory', desc: 'Buys & sells stock (Laptop shop, Medical store) → Uses Stock Items & HSN.' },
-              { title: 'Service Business', badge: 'Accounts Only', desc: 'Sells repairs or training → Uses Service ledgers & SAC codes (no stock).' },
-              { title: 'Manufacturing', badge: 'Godowns + BoM', desc: 'Converts raw materials into finished goods → Uses Manufacturing Journal.' }
-            ]
-          }
-        ]
-      },
-      {
         type: 'rules_visual',
-        title: '3. Accounting Fundamentals Recap (Tally Ready)',
+        title: '2. Accounting Fundamentals Recap (Tally Ready)',
         color: '#8b5cf6',
         corePill: 'Bookkeeping writes daily bills → Accounting finds Profit & Balance | Every entry has equal Debit (Dr.) = Credit (Cr.)',
         goldenRules: [
@@ -71,7 +45,7 @@ export const tallyDaysData = {
       },
       {
         type: 'setup_steps',
-        title: '4. How to Download, Setup TallyPrime & Key Shortcuts',
+        title: '3. How to Download, Setup TallyPrime & Key Shortcuts',
         color: '#f59e0b',
         steps: [
           { num: '1', title: 'Download Setup', desc: 'Visit www.tallysolutions.com → click Download → get TallyPrime setup.exe.' },
@@ -89,7 +63,7 @@ export const tallyDaysData = {
       },
       {
         type: 'company_screen',
-        title: '5. Interactive Look: Creating a Company in TallyPrime',
+        title: '4. Interactive Look: Creating a Company in TallyPrime',
         color: '#ec4899',
         screenFields: [
           { label: 'Company Data Path', value: 'C:\\Users\\Public\\TallyPrime\\Data' },
@@ -125,12 +99,11 @@ export const tallyDaysData = {
    - Maintain Inventory: Yes (since Alpha Fly Computer Education is a Trading + Service shop)
    - Press Ctrl + A to save features → You land on Gateway of Tally!
 8. Practice Alt + K → Alter (to edit details), Alt + K → Shut (to close company), and F3 (to switch company).`,
-    realWorldExample: `A new entrepreneur in Theni opens "Alpha Fly Computer Education" as a Sole Proprietorship doing both laptop sales (Trading) and repair (Service). During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
-    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' (Sole Proprietorship, State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
+    realWorldExample: `A new entrepreneur in Theni opens "Alpha Fly Computer Education" as a computer sales and service center. During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
+    handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' (State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
     assignment: `Complete all 5 practical tasks in your notes & Tally Prime:
-1. Tally History & Organization Types:
+1. Tally History:
    - Write 2 milestones from Tally’s history (1986 Peutronics & 2020 TallyPrime) and why codeless accounting helps beginners.
-   - Identify the Organization Type (Sole Proprietorship / Partnership / Pvt Ltd) and Business Model (Trading / Service / Manufacturing) for: (a) A single-owner mobile shop, (b) A 2-partner CA audit firm, (c) A registered biscuit factory.
 2. Accounting Fundamentals:
    - Classify each as Personal, Real, or Nominal A/c: (a) Cash A/c, (b) Shop Rent Paid, (c) Customer Kumar, (d) Computer Stock.
    - Using Modern Rules (DEA vs LIC), state whether Debit or Credit applies when: Cash increases, Bank Loan increases, and Salary expense increases.
@@ -149,10 +122,10 @@ export const tallyDaysData = {
         exp: "Tally began in 1986 in Bengaluru as Peutronics Financial Accountant before being renamed Tally."
       },
       {
-        q: "Which organization type has ONE owner using a single Capital Account and Drawings?",
-        opts: ["Private Limited Company", "Partnership Firm", "Sole Proprietorship", "Public Limited Company"],
-        ans: 2,
-        exp: "A Sole Proprietorship is owned and controlled by one individual with a single Capital Account and personal Drawings."
+        q: "Which shortcut opens Company Features (to enable GST, Accounts, or Inventory) in Tally Prime?",
+        opts: ["Alt + F4", "F11", "Ctrl + Q", "Alt + D"],
+        ans: 1,
+        exp: "F11 opens Company Features where you toggle Accounting, Inventory, and GST settings for your company."
       },
       {
         q: "Which State setting during Company Creation determines whether CGST+SGST or IGST applies in Tamil Nadu?",
@@ -175,7 +148,6 @@ export const tallyDaysData = {
     ],
     reflection: [
       "I know Tally's history from 1986 Peutronics to TallyPrime.",
-      "I can distinguish Sole Proprietorship, Partnership, Pvt Ltd, and Trading/Service/Manufacturing businesses.",
       "I know the Double Entry, Golden Rules, and DEA/LIC rules.",
       "I downloaded Tally Prime and launched it in Educational Mode.",
       "I created and saved a Company profile with State and F11 Features in Tally Prime."
