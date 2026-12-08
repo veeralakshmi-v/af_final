@@ -1,61 +1,116 @@
 // Detailed 41-day course database for the Complete Accounting Practice course
 export const tallyDaysData = {
   day1: {
-    title: "Intro to Tally, Organization Types, Setup & Company Creation",
+    title: "Intro to Tally & History, Organization Types, Setup & Company Creation",
     objectives: [
-      "Understand what Tally Prime is, its history, and why businesses use it.",
-      "Differentiate Types of Organizations (Sole Proprietorship, Partnership, Pvt Ltd) and Business Models (Trading, Service, Manufacturing).",
-      "Recap Accounting Fundamentals: Bookkeeping, Double Entry, Debit/Credit, Golden Rules & Modern Rules.",
-      "Download and set up Tally Prime on Windows in free Educational Mode.",
-      "Create, save, and manage a Company profile in Tally Prime step-by-step."
+      "Explore Tally Prime & Tally History (1986 Peutronics to TallyPrime).",
+      "Compare Types of Organizations (Sole Proprietorship, Partnership, Pvt Ltd) & Business Models.",
+      "Quick-recap Accounting Fundamentals (Double Entry, Golden Rules & DEA/LIC).",
+      "Download & setup Tally Prime in free Educational Mode with key shortcuts.",
+      "Create and configure a Company profile step-by-step in Tally Prime."
     ],
-    explanation: `Before creating ledgers or recording vouchers in Tally Prime, you must understand what Tally is, what type of business organization you are setting up, the core accounting rules behind every entry, how to install Tally Prime, and how to create your first Company.`,
+    explanation: `Get hands-on with Tally Prime: learn how Tally evolved since 1986, how business type shapes your setup, core accounting rules, installing TallyPrime, and creating your first Company.`,
     explanationSections: [
       {
-        type: 'intro',
-        title: '1. Intro to Tally Prime (What is Tally?)',
-        content: '• What is Tally Prime? Tally Prime is India’s most widely used business management & accounting software, built to handle daily bookkeeping, GST billing, inventory, banking, payroll, and instant financial statements.\n• Background: Originally started in 1986 as Peutronics Financial Accountant by Shyam Sunder Goenka and Bharat Goenka (Tally Solutions, Bengaluru).\n• Why Businesses Use Tally: Fast keyboard-driven voucher entry, real-time Balance Sheet & Profit & Loss updates (no waiting until month-end), built-in CGST/SGST/IGST compliance, and multi-company support.',
-        icon: 'BookOpen',
+        type: 'timeline',
+        title: '1. Intro to Tally Prime & Tally History (1986 → Present)',
         color: '#059669',
-        bgColor: 'rgba(5, 150, 105, 0.03)'
+        summary: 'Tally Prime is India’s #1 business accounting, GST, inventory & payroll software — built around codeless, keyboard-fast voucher entry and real-time reports.',
+        highlights: [
+          { label: 'Founders (1986)', value: 'Shyam Sunder & Bharat Goenka' },
+          { label: 'Headquarters', value: 'Tally Solutions, Bengaluru' },
+          { label: 'Big Breakthrough', value: 'Codeless Accounting (no account codes!)' }
+        ],
+        milestones: [
+          { year: '1986', name: 'Peutronics Financial Accountant', desc: 'Created to manage the Goenka family’s textile business books.' },
+          { year: '1988', name: 'Tally 3.0 & 4.0 (DOS)', desc: 'Renamed to Tally; pioneered famous codeless accounting.' },
+          { year: '1999', name: 'Tally 5.4 & 6.3 (Windows)', desc: 'Added graphical Windows UI, invoice printing & VAT compliance.' },
+          { year: '2009–17', name: 'Tally.ERP 9 + GST', desc: 'Added Payroll, TDS, Remote Access & full Indian GST billing (2017).' },
+          { year: '2020+', name: 'TallyPrime', desc: 'Redesigned UI with Go To (Alt+G), Alt+K Company menu & e-Invoicing.' }
+        ]
       },
       {
-        type: 'comparison',
-        title: '2. Types of Organizations & Business Models',
-        leftTitle: 'By Ownership Structure (Legal Type)',
-        leftDesc: '• Sole Proprietorship: Owned & run by 1 person (e.g., Alpha Fly Computer Education). Uses a single Capital Account and Proprietor Drawings.\n• Partnership Firm / LLP: 2 or more partners share capital, profits & losses as per a Partnership Deed (separate Capital A/c per partner).\n• Private Limited / Public Limited Company: Separate legal entity registered under the Companies Act; uses Share Capital, Directors, and stricter statutory audit.',
-        rightTitle: 'By Business Activity (How Tally Is Configured)',
-        rightDesc: '• Trading Business: Buys finished products and sells them for profit (e.g., Laptop Showroom, Medical Shop) → Uses Accounting + Inventory + HSN.\n• Service Business: Sells expertise/labour without stock (e.g., Computer Repair Center, Coaching Institute) → Uses Accounts Only + SAC codes.\n• Manufacturing Business: Buys raw materials and builds finished goods → Uses Godowns + Bill of Materials (BoM).',
-        icon: 'Briefcase',
+        type: 'org_cards',
+        title: '2. Types of Organizations & How Tally Sets Them Up',
         color: '#0ea5e9',
-        bgColor: 'rgba(14, 165, 233, 0.03)'
+        groups: [
+          {
+            heading: 'By Ownership (Legal Structure)',
+            accent: '#0284c7',
+            items: [
+              { title: 'Sole Proprietorship', badge: '1 Owner', desc: 'Single owner (e.g. Alpha Fly Computer Education). Uses 1 Capital A/c + Drawings.' },
+              { title: 'Partnership Firm / LLP', badge: '2+ Partners', desc: 'Separate Capital A/c for each partner & agreed profit-sharing ratio.' },
+              { title: 'Pvt Ltd / Public Ltd', badge: 'Company Act', desc: 'Separate legal entity with Share Capital, Directors & statutory audit.' }
+            ]
+          },
+          {
+            heading: 'By Activity (Tally Configuration)',
+            accent: '#059669',
+            items: [
+              { title: 'Trading Business', badge: 'Accounts + Inventory', desc: 'Buys & sells stock (Laptop shop, Medical store) → Uses Stock Items & HSN.' },
+              { title: 'Service Business', badge: 'Accounts Only', desc: 'Sells repairs or training → Uses Service ledgers & SAC codes (no stock).' },
+              { title: 'Manufacturing', badge: 'Godowns + BoM', desc: 'Converts raw materials into finished goods → Uses Manufacturing Journal.' }
+            ]
+          }
+        ]
       },
       {
-        type: 'comparison',
-        title: '3. Accounting Fundamentals (Tally Ready Recap)',
-        leftTitle: 'Bookkeeping, Double Entry & Golden Rules',
-        leftDesc: '• Bookkeeping vs Accounting: Bookkeeping writes daily bills; Accounting summarizes them into Profit & Loss and Balance Sheet.\n• Double Entry System: Every transaction affects 2 sides — Debit (Dr.) and Credit (Cr.) — and Total Dr. must always equal Total Cr.\n• 3 Golden Rules:\n  1. Personal A/c (People/Firms): Debit Receiver, Credit Giver.\n  2. Real A/c (Assets like Cash, Stock): Debit What Comes In, Credit What Goes Out.\n  3. Nominal A/c (Expenses/Incomes): Debit Expenses & Losses, Credit Incomes & Gains.',
-        rightTitle: 'Modern Rules (Accounting Equation)',
-        rightDesc: 'Assets = Liabilities + Capital\n• Assets (Cash, Bank, Furniture) & Expenses (Rent, Salary):\n  → Increase = Debit (Dr.) | Decrease = Credit (Cr.)\n• Liabilities (Bank Loan, Suppliers), Capital (Owner Money) & Revenue (Sales):\n  → Increase = Credit (Cr.) | Decrease = Debit (Dr.)\n• In Tally Prime: Whenever you enter a Payment (F5), Receipt (F6), or Sales (F8) voucher, Tally automatically applies Double Entry!',
-        icon: 'RefreshCw',
+        type: 'rules_visual',
+        title: '3. Accounting Fundamentals Recap (Tally Ready)',
         color: '#8b5cf6',
-        bgColor: 'rgba(139, 92, 246, 0.03)'
+        corePill: 'Bookkeeping writes daily bills → Accounting finds Profit & Balance | Every entry has equal Debit (Dr.) = Credit (Cr.)',
+        goldenRules: [
+          { type: 'Personal A/c', who: 'People, Customers, Suppliers, Banks', dr: 'Debit the Receiver', cr: 'Credit the Giver', color: '#2563eb' },
+          { type: 'Real A/c', who: 'Cash, Furniture, Equipment', dr: 'Debit What Comes In', cr: 'Credit What Goes Out', color: '#059669' },
+          { type: 'Nominal A/c', who: 'Rent, Salary, Sales, Purchases', dr: 'Debit Expenses & Losses', cr: 'Credit Incomes & Gains', color: '#7c3aed' }
+        ],
+        modernRules: [
+          { label: 'DEA Increases (+)', items: 'Drawings, Expenses, Assets (Cash, Bank)', rule: 'DEBIT (Dr.)', bg: '#eff6ff', border: '#bfdbfe', text: '#1d4ed8' },
+          { label: 'LIC Increases (+)', items: 'Liabilities (Loans), Income (Sales), Capital', rule: 'CREDIT (Cr.)', bg: '#ecfdf5', border: '#a7f3d0', text: '#047857' }
+        ]
       },
       {
-        type: 'card',
-        title: '4. How to Download & Setup Tally Prime',
-        content: 'Follow these steps to install Tally Prime for free practice:\n1. Download: Visit www.tallysolutions.com → click "Download" → download TallyPrime (setup.exe).\n2. Install: Double-click setup.exe → verify the application path (e.g. C:\\Program Files\\TallyPrime) → click "Install".\n3. Launch & License Screen: Open Tally Prime from your Desktop and select "T: Continue in Educational Mode" (completely free for learning; allows voucher dates 1st, 2nd, and 31st of any month).\n4. Key Navigation Shortcuts to Remember:\n   • Alt + K → Company Menu (Create, Alter, Select, Shut)\n   • F11 → Company Features (Enable GST, Inventory, Cost Centers)\n   • F12 → Screen Configuration\n   • Ctrl + A → Accept & Save any screen instantly | Esc → Go Back',
-        icon: 'ClipboardList',
+        type: 'setup_steps',
+        title: '4. How to Download, Setup TallyPrime & Key Shortcuts',
         color: '#f59e0b',
-        bgColor: 'rgba(245, 158, 11, 0.03)'
+        steps: [
+          { num: '1', title: 'Download Setup', desc: 'Visit www.tallysolutions.com → click Download → get TallyPrime setup.exe.' },
+          { num: '2', title: 'Run Installer', desc: 'Open setup.exe → verify install path (C:\\Program Files\\TallyPrime) → click Install.' },
+          { num: '3', title: 'Educational Mode', desc: 'Launch TallyPrime → click "T: Continue in Educational Mode" (100% free practice).' },
+          { num: '4', title: 'Allowed Practice Dates', desc: 'Educational Mode allows voucher dates 1st, 2nd & 31st of any month!' }
+        ],
+        shortcuts: [
+          { keys: 'Alt + K', label: 'Company Menu (Create / Alter / Shut)' },
+          { keys: 'F11', label: 'Company Features (Accounts / Inventory / GST)' },
+          { keys: 'F12', label: 'Screen Configure' },
+          { keys: 'Ctrl + A', label: 'Save & Accept Instantly' },
+          { keys: 'Esc', label: 'Go Back' }
+        ]
       },
       {
-        type: 'card',
-        title: '5. Step-by-Step Company Creation in Tally Prime',
-        content: 'Every business maintains its books inside a Company folder in Tally:\n1. From Gateway of Tally / Select Company screen, click "Create Company" (or press Alt + K → Create).\n2. Company Data Path: Keep default data folder (or pick your practice folder).\n3. Company Name & Mailing Name: Enter "Alpha Fly Computer Education" (Proprietorship).\n4. Address & State: Enter "12, Periyakulam Road, Theni" and set State = "Tamil Nadu", Country = "India" (critical so Tally applies CGST + SGST for intra-state bills and IGST for inter-state bills!).\n5. Financial Year & Books Beginning From: Enter "01-Apr-2026" and Base Currency "₹ (INR)".\n6. Save & Features: Press Ctrl + A to create the company. Tally automatically opens F11 Company Features — keep "Maintain Accounts" = Yes and configure GST/Inventory based on whether the business is Trading, Service, or Manufacturing, then press Ctrl + A again.',
-        icon: 'BookOpen',
+        type: 'company_screen',
+        title: '5. Interactive Look: Creating a Company in TallyPrime',
         color: '#ec4899',
-        bgColor: 'rgba(236, 72, 153, 0.03)'
+        screenFields: [
+          { label: 'Company Data Path', value: 'C:\\Users\\Public\\TallyPrime\\Data' },
+          { label: 'Company Name', value: 'Alpha Fly Computer Education', highlight: true },
+          { label: 'Mailing Name', value: 'Alpha Fly Computer Education' },
+          { label: 'Address', value: '12, Periyakulam Road, Theni' },
+          { label: 'State', value: 'Tamil Nadu (Sets CGST + SGST)', highlight: true },
+          { label: 'Country', value: 'India' },
+          { label: 'Financial Year Begins', value: '01-Apr-2026' },
+          { label: 'Base Currency Symbol', value: '₹  (INR)' }
+        ],
+        featuresList: [
+          { name: 'Maintain Accounts', value: 'Yes', tip: 'Enables ledgers, vouchers, P&L & Balance Sheet' },
+          { name: 'Maintain Inventory', value: 'Yes', tip: 'Needed for Trading / Stock items (set No for pure Service)' },
+          { name: 'Enable GST', value: 'Yes', tip: 'Required for GST billing (33-Tamil Nadu GSTIN)' }
+        ],
+        manageTips: [
+          'Press Ctrl + A to save Company Creation immediately.',
+          'Press Alt + K → Alter to edit address, phone, or financial year anytime.',
+          'Press F3 to switch between companies or Alt + K → Shut to close one.'
+        ]
       }
     ],
     demonstration: `Step-by-Step Practice — Setup & Create Your First Company:
@@ -73,12 +128,12 @@ export const tallyDaysData = {
     realWorldExample: `A new entrepreneur in Theni opens "Alpha Fly Computer Education" as a Sole Proprietorship doing both laptop sales (Trading) and repair (Service). During Company Creation in Tally Prime, choosing State = "Tamil Nadu" ensures local sales automatically split GST into 9% CGST + 9% SGST, while enabling Inventory lets Tally track laptop stock alongside service income.`,
     handsOnTask: "Install Tally Prime in Educational Mode, create a company named 'Alpha Fly Computer Education' (Sole Proprietorship, State: Tamil Nadu, FY: 01-Apr-2026), enable Maintain Accounts + Inventory in F11 Features, and verify Gateway of Tally.",
     assignment: `Complete all 5 practical tasks in your notes & Tally Prime:
-1. Intro to Tally & Organization Types:
-   - Write 3 reasons why businesses use Tally Prime over manual notebooks.
+1. Tally History & Organization Types:
+   - Write 2 milestones from Tally’s history (1986 Peutronics & 2020 TallyPrime) and why codeless accounting helps beginners.
    - Identify the Organization Type (Sole Proprietorship / Partnership / Pvt Ltd) and Business Model (Trading / Service / Manufacturing) for: (a) A single-owner mobile shop, (b) A 2-partner CA audit firm, (c) A registered biscuit factory.
 2. Accounting Fundamentals:
    - Classify each as Personal, Real, or Nominal A/c: (a) Cash A/c, (b) Shop Rent Paid, (c) Customer Kumar, (d) Computer Stock.
-   - Using Modern Rules, state whether Debit or Credit applies when: Cash increases, Bank Loan increases, and Salary expense increases.
+   - Using Modern Rules (DEA vs LIC), state whether Debit or Credit applies when: Cash increases, Bank Loan increases, and Salary expense increases.
 3. Download & Educational Mode Setup:
    - Install Tally Prime from tallysolutions.com and write down the 3 valid practice dates permitted in Educational Mode.
 4. Practical Company Creation:
@@ -88,10 +143,10 @@ export const tallyDaysData = {
    - List the purpose of Alt+K, F11, F12, and Ctrl+A, and submit your answers & company creation confirmation/screenshot link.`,
     quiz: [
       {
-        q: "What is the shortcut key to accept and save any company, ledger, or voucher screen in Tally Prime?",
-        opts: ["Ctrl + S", "Ctrl + A", "Alt + C", "F11"],
+        q: "In which year was Tally originally started as 'Peutronics Financial Accountant' by Shyam Sunder & Bharat Goenka?",
+        opts: ["1975", "1986", "2005", "2017"],
         ans: 1,
-        exp: "Ctrl + A is the universal shortcut in Tally Prime to accept and save any screen instantly."
+        exp: "Tally began in 1986 in Bengaluru as Peutronics Financial Accountant before being renamed Tally."
       },
       {
         q: "Which organization type has ONE owner using a single Capital Account and Drawings?",
@@ -112,16 +167,16 @@ export const tallyDaysData = {
         exp: "Tally Prime Educational Mode lets students practice all features free using the 1st, 2nd, and 31st of any month."
       },
       {
-        q: "Which shortcut opens Company Features (to enable GST, Inventory, or Cost Centers) after creating a company?",
-        opts: ["Alt + F4", "F11", "Ctrl + Q", "Alt + D"],
+        q: "What is the shortcut key to accept and save any company, ledger, or voucher screen in Tally Prime?",
+        opts: ["Ctrl + S", "Ctrl + A", "Alt + C", "F11"],
         ans: 1,
-        exp: "F11 opens Company Features where you toggle Accounting, Inventory, and Taxation (GST/TDS) features."
+        exp: "Ctrl + A is the universal shortcut in Tally Prime to accept and save any screen instantly."
       }
     ],
     reflection: [
-      "I understand what Tally Prime is and why Indian businesses use it.",
+      "I know Tally's history from 1986 Peutronics to TallyPrime.",
       "I can distinguish Sole Proprietorship, Partnership, Pvt Ltd, and Trading/Service/Manufacturing businesses.",
-      "I know the Double Entry, Golden Rules, and Modern Accounting Equation rules.",
+      "I know the Double Entry, Golden Rules, and DEA/LIC rules.",
       "I downloaded Tally Prime and launched it in Educational Mode.",
       "I created and saved a Company profile with State and F11 Features in Tally Prime."
     ]

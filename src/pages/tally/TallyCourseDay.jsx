@@ -165,6 +165,7 @@ export default function TallyCourseDay({
   const [quizSelected, setQuizSelected] = useState({});
   const [quizChecked, setQuizChecked] = useState({});
   const [reflectionChecks, setReflectionChecks] = useState({});
+  const [f11Toggles, setF11Toggles] = useState({ 0: true, 1: true, 2: true });
 
   // Sync tab with external prop
   useEffect(() => {
@@ -281,13 +282,13 @@ export default function TallyCourseDay({
     <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%', paddingBottom: '5rem' }}>
       
       {/* Course Title Banner */}
-      <div style={{ background: 'linear-gradient(135deg, #059669 0%, #064e3b 100%)', padding: '2rem', borderRadius: '16px', color: 'white', marginBottom: '2rem', boxShadow: '0 8px 20px rgba(5,150,105,0.15)' }}>
+      <div style={{ background: 'linear-gradient(135deg, #059669 0%, #047857 55%, #0f766e 100%)', padding: '1.8rem', borderRadius: '18px', color: 'white', marginBottom: '1.25rem', boxShadow: '0 10px 24px rgba(5,150,105,0.18)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <span style={{ fontSize: '0.85rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', background: 'rgba(255,255,255,0.15)', padding: '0.3rem 0.8rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', background: 'rgba(255,255,255,0.2)', padding: '0.3rem 0.85rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.7rem' }}>
               📅 {displayDayBadge} of Tally Prime
             </span>
-            <h1 style={{ fontSize: '1.8rem', margin: 0, fontWeight: 800 }}>{dayData.title}</h1>
+            <h1 style={{ fontSize: '1.7rem', margin: 0, fontWeight: 900, lineHeight: 1.25 }}>{dayData.title}</h1>
           </div>
           {currentValidation?.status === 'approved' && (
             <div style={{ background: 'rgba(255,255,255,0.2)', padding: '0.5rem 1rem', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', fontWeight: 700 }}>
@@ -295,6 +296,40 @@ export default function TallyCourseDay({
             </div>
           )}
         </div>
+      </div>
+
+      {/* Visual Tab Switcher Strip */}
+      <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '1.5rem', background: '#ffffff', padding: '0.6rem', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(15,23,42,0.03)' }}>
+        {[
+          { id: 'overview', label: '1. Visual Concept' },
+          { id: 'practical', label: '2. Tally Practical' },
+          { id: 'assignment', label: '3. Assignment' },
+          { id: 'quiz', label: '4. Quick Quiz' },
+          { id: 'reflection', label: '5. Self Check' }
+        ].map((tabItem) => {
+          const isAct = activeTab === tabItem.id;
+          return (
+            <button
+              key={tabItem.id}
+              type="button"
+              onClick={() => handleTabChange(tabItem.id)}
+              style={{
+                flex: '1 1 130px',
+                padding: '0.55rem 0.85rem',
+                borderRadius: '10px',
+                border: isAct ? '1.5px solid #059669' : '1px solid transparent',
+                background: isAct ? 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)' : '#f8fafc',
+                color: isAct ? '#065f46' : '#475569',
+                fontWeight: isAct ? 800 : 600,
+                fontSize: '0.86rem',
+                cursor: 'pointer',
+                transition: 'all 0.15s'
+              }}
+            >
+              {tabItem.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Content Area */}
@@ -310,27 +345,212 @@ export default function TallyCourseDay({
             transition={{ duration: 0.2 }}
             className="learning-card"
           >
-            {/* Objectives */}
-            <div className="panel" style={{ borderLeft: '5px solid #059669', marginBottom: '2rem', background: '#f8fafc' }}>
-              <h3 style={{ margin: '0 0 1rem 0', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.2rem' }}>
-                <Target size={20} color="#059669" /> What You Will Learn Today
+            {/* Visual Goals Strip */}
+            <div style={{ border: '1px solid #d1fae5', borderRadius: '14px', padding: '1.25rem', marginBottom: '1.75rem', background: 'linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)' }}>
+              <h3 style={{ margin: '0 0 0.85rem 0', color: '#065f46', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.05rem', fontWeight: 800 }}>
+                <Target size={19} color="#059669" /> Today's Visual Roadmap
               </h3>
-              <ul style={{ margin: 0, paddingLeft: '1.2rem', color: '#475569', lineHeight: 1.8, fontSize: '0.98rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.6rem' }}>
                 {dayData.objectives.map((obj, i) => (
-                  <li key={i}>{obj}</li>
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.6rem 0.8rem', fontSize: '0.88rem', color: '#334155', lineHeight: 1.45 }}>
+                    <CheckCircle size={16} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{obj}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
             {/* Core Explanation Sections */}
-            <div style={{ marginBottom: '2.5rem' }}>
-              <h3 style={{ color: '#0f172a', marginBottom: '1.2rem', fontSize: '1.3rem', fontWeight: 800 }}>
-                📖 Lesson Notes & Fundamentals
+            <div style={{ marginBottom: '2.25rem' }}>
+              <h3 style={{ color: '#0f172a', marginBottom: '1rem', fontSize: '1.2rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <BookOpen size={20} color="#059669" /> Interactive Concept Guide
               </h3>
               
               {dayData.explanationSections ? (
-                <div style={{ display: 'grid', gap: '1.5rem' }}>
+                <div style={{ display: 'grid', gap: '1.35rem' }}>
                   {dayData.explanationSections.map((sec, idx) => {
+                    if (sec.type === 'timeline') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#059669'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.92rem', lineHeight: 1.55 }}>{sec.summary}</p>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.6rem', marginBottom: '1.1rem' }}>
+                            {(sec.highlights || []).map((hl, hIdx) => (
+                              <div key={hIdx} style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '0.6rem 0.85rem' }}>
+                                <div style={{ fontSize: '0.73rem', fontWeight: 800, color: '#047857', textTransform: 'uppercase' }}>{hl.label}</div>
+                                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{hl.value}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))', gap: '0.7rem' }}>
+                            {(sec.milestones || []).map((m, mIdx) => (
+                              <div key={mIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.85rem', position: 'relative' }}>
+                                <span style={{ display: 'inline-block', background: sec.color || '#059669', color: '#ffffff', fontSize: '0.75rem', fontWeight: 800, padding: '2px 9px', borderRadius: '999px', marginBottom: '0.45rem' }}>
+                                  {m.year}
+                                </span>
+                                <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.25rem' }}>{m.name}</div>
+                                <div style={{ fontSize: '0.81rem', color: '#475569', lineHeight: 1.45 }}>{m.desc}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'org_cards') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#0ea5e9'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <h4 style={{ margin: '0 0 1rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1.1rem' }}>
+                            {(sec.groups || []).map((grp, gIdx) => (
+                              <div key={gIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                                <div style={{ fontSize: '0.85rem', fontWeight: 800, color: grp.accent, textTransform: 'uppercase', marginBottom: '0.7rem' }}>{grp.heading}</div>
+                                <div style={{ display: 'grid', gap: '0.6rem' }}>
+                                  {(grp.items || []).map((item, iIdx) => (
+                                    <div key={iIdx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderLeft: `3px solid ${grp.accent}`, borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+                                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+                                        <strong style={{ fontSize: '0.92rem', color: '#0f172a' }}>{item.title}</strong>
+                                        <span style={{ fontSize: '0.72rem', fontWeight: 800, background: `${grp.accent}15`, color: grp.accent, padding: '2px 8px', borderRadius: '999px' }}>{item.badge}</span>
+                                      </div>
+                                      <div style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.45 }}>{item.desc}</div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'rules_visual') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#8b5cf6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <h4 style={{ margin: '0 0 0.65rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          {sec.corePill && (
+                            <div style={{ background: '#f5f3ff', border: '1px solid #ddd6fe', color: '#5b21b6', borderRadius: '10px', padding: '0.6rem 0.9rem', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1rem' }}>
+                              ⚡ {sec.corePill}
+                            </div>
+                          )}
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
+                            {(sec.goldenRules || []).map((gr, grIdx) => (
+                              <div key={grIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderTop: `3px solid ${gr.color}`, borderRadius: '12px', padding: '0.85rem' }}>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: gr.color, marginBottom: '0.2rem' }}>{gr.type}</div>
+                                <div style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '0.5rem' }}>{gr.who}</div>
+                                <div style={{ fontSize: '0.81rem', fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', padding: '4px 8px', borderRadius: '6px', marginBottom: '0.3rem' }}>Dr → {gr.dr}</div>
+                                <div style={{ fontSize: '0.81rem', fontWeight: 700, color: '#047857', background: '#ecfdf5', padding: '4px 8px', borderRadius: '6px' }}>Cr → {gr.cr}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '0.75rem' }}>
+                            {(sec.modernRules || []).map((mr, mrIdx) => (
+                              <div key={mrIdx} style={{ background: mr.bg, border: `1px solid ${mr.border}`, borderRadius: '12px', padding: '0.85rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                                <div>
+                                  <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#0f172a' }}>{mr.label}</div>
+                                  <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '2px' }}>{mr.items}</div>
+                                </div>
+                                <span style={{ fontSize: '0.78rem', fontWeight: 900, color: mr.text, background: '#ffffff', padding: '4px 10px', borderRadius: '8px', border: `1px solid ${mr.border}`, whiteSpace: 'nowrap' }}>{mr.rule}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'setup_steps') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#f59e0b'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <h4 style={{ margin: '0 0 0.9rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))', gap: '0.75rem', marginBottom: '1rem' }}>
+                            {(sec.steps || []).map((st, stIdx) => (
+                              <div key={stIdx} style={{ background: stIdx === 3 ? '#fffbeb' : '#f8fafc', border: stIdx === 3 ? '1px solid #fde68a' : '1px solid #e2e8f0', borderRadius: '12px', padding: '0.85rem' }}>
+                                <span style={{ display: 'inline-flex', width: '24px', height: '24px', borderRadius: '50%', background: '#d97706', color: '#ffffff', fontSize: '0.78rem', fontWeight: 900, alignItems: 'center', justifyContent: 'center', marginBottom: '0.45rem' }}>{st.num}</span>
+                                <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.25rem' }}>{st.title}</div>
+                                <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.45 }}>{st.desc}</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div style={{ background: '#0f172a', borderRadius: '12px', padding: '0.9rem 1rem', color: '#ffffff' }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', marginBottom: '0.6rem' }}>⌨️ Essential Keyboard Shortcuts</div>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                              {(sec.shortcuts || []).map((sc, scIdx) => (
+                                <div key={scIdx} style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)', borderRadius: '8px', padding: '5px 10px' }}>
+                                  <kbd style={{ background: '#ffffff', color: '#0f172a', padding: '2px 7px', borderRadius: '5px', fontSize: '0.76rem', fontWeight: 900, fontFamily: 'monospace' }}>{sc.keys}</kbd>
+                                  <span style={{ fontSize: '0.78rem', color: '#e2e8f0' }}>{sc.label}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'company_screen') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#ec4899'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <h4 style={{ margin: '0 0 0.9rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1rem' }}>
+                            {/* Mock TallyPrime Company Creation Window */}
+                            <div style={{ background: '#0b2545', color: '#e2e8f0', borderRadius: '12px', overflow: 'hidden', border: '2px solid #1d4ed8', fontFamily: 'monospace' }}>
+                              <div style={{ background: '#1e3a8a', padding: '0.5rem 0.85rem', display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 800, color: '#ffffff' }}>
+                                <span>TallyPrime — Company Creation</span>
+                                <span style={{ color: '#93c5fd' }}>Alt + K → Create</span>
+                              </div>
+                              <div style={{ padding: '0.85rem', display: 'grid', gap: '0.42rem', fontSize: '0.8rem' }}>
+                                {(sec.screenFields || []).map((f, fIdx) => (
+                                  <div key={fIdx} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', padding: '4px 6px', borderRadius: '4px', background: f.highlight ? 'rgba(250, 204, 21, 0.16)' : 'transparent', borderLeft: f.highlight ? '3px solid #facc15' : '3px solid transparent' }}>
+                                    <span style={{ color: '#94a3b8' }}>{f.label}:</span>
+                                    <span style={{ color: f.highlight ? '#fde047' : '#f8fafc', fontWeight: f.highlight ? 800 : 600, textAlign: 'right' }}>{f.value}</span>
+                                  </div>
+                                ))}
+                              </div>
+                              <div style={{ background: '#172554', padding: '0.45rem 0.85rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', borderTop: '1px solid #1e40af' }}>
+                                <span style={{ color: '#86efac' }}>Accept? [ Yes ]</span>
+                                <kbd style={{ background: '#fde047', color: '#0f172a', padding: '1px 6px', borderRadius: '4px', fontWeight: 900 }}>Ctrl + A</kbd>
+                              </div>
+                            </div>
+
+                            {/* Interactive F11 Company Features Preview */}
+                            <div style={{ display: 'grid', gap: '0.75rem', alignContent: 'start' }}>
+                              <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '0.9rem' }}>
+                                <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.6rem', display: 'flex', justifyContent: 'space-between' }}>
+                                  <span>⚡ F11 Company Features (Click to Toggle)</span>
+                                </div>
+                                <div style={{ display: 'grid', gap: '0.45rem' }}>
+                                  {(sec.featuresList || []).map((feat, ftIdx) => {
+                                    const isYes = f11Toggles[ftIdx] !== false;
+                                    return (
+                                      <button
+                                        key={ftIdx}
+                                        type="button"
+                                        onClick={() => setF11Toggles(prev => ({ ...prev, [ftIdx]: !isYes }))}
+                                        style={{ textAlign: 'left', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.5rem 0.7rem', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}
+                                      >
+                                        <div>
+                                          <div style={{ fontSize: '0.83rem', fontWeight: 800, color: '#0f172a' }}>{feat.name}</div>
+                                          <div style={{ fontSize: '0.74rem', color: '#64748b' }}>{feat.tip}</div>
+                                        </div>
+                                        <span style={{ fontSize: '0.76rem', fontWeight: 800, padding: '2px 9px', borderRadius: '999px', background: isYes ? '#dcfce7' : '#f1f5f9', color: isYes ? '#166534' : '#64748b' }}>
+                                          {isYes ? 'Yes' : 'No'}
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              <div style={{ background: '#fdf2f8', border: '1px solid #fbcfe8', borderRadius: '12px', padding: '0.85rem' }}>
+                                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#9d174d', marginBottom: '0.35rem' }}>Quick Company Management</div>
+                                {(sec.manageTips || []).map((tip, tIdx) => (
+                                  <div key={tIdx} style={{ fontSize: '0.8rem', color: '#831843', lineHeight: 1.5 }}>• {tip}</div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+
                     if (sec.type === 'comparison') {
                       return (
                         <div key={idx} style={{ background: sec.bgColor || 'white', border: `1px solid ${sec.color}25`, borderRadius: '14px', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
