@@ -167,6 +167,7 @@ export default function TallyCourseDay({
   const [reflectionChecks, setReflectionChecks] = useState({});
   const [f11Toggles, setF11Toggles] = useState({ 0: true, 1: true, 2: true });
   const [revealedJournals, setRevealedJournals] = useState({});
+  const [groupFilter, setGroupFilter] = useState('all');
 
   // Sync tab with external prop
   useEffect(() => {
@@ -555,6 +556,156 @@ export default function TallyCourseDay({
                                 ))}
                               </div>
                             </div>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'groups_catalog') {
+                      const allGroups = sec.groups || [];
+                      const filtered = groupFilter === 'primary'
+                        ? allGroups.filter(g => g.kind === 'Primary')
+                        : groupFilter === 'sub'
+                          ? allGroups.filter(g => g.kind === 'Sub-Group')
+                          : allGroups;
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#059669'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '0.85rem' }}>
+                            <div>
+                              <h4 style={{ margin: '0 0 0.3rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                              {sec.path && (
+                                <div style={{ display: 'inline-block', background: '#f1f5f9', border: '1px solid #cbd5e1', color: '#334155', fontSize: '0.78rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px', fontFamily: 'monospace' }}>
+                                  📍 {sec.path}
+                                </div>
+                              )}
+                            </div>
+                            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                              {[
+                                { id: 'all', label: `All (${allGroups.length})` },
+                                { id: 'primary', label: `Primary (${allGroups.filter(g => g.kind === 'Primary').length})` },
+                                { id: 'sub', label: `Sub-Groups (${allGroups.filter(g => g.kind === 'Sub-Group').length})` }
+                              ].map(fBtn => (
+                                <button
+                                  key={fBtn.id}
+                                  type="button"
+                                  onClick={() => setGroupFilter(fBtn.id)}
+                                  style={{
+                                    padding: '5px 11px',
+                                    borderRadius: '8px',
+                                    border: groupFilter === fBtn.id ? '1.5px solid #059669' : '1px solid #cbd5e1',
+                                    background: groupFilter === fBtn.id ? '#ecfdf5' : '#f8fafc',
+                                    color: groupFilter === fBtn.id ? '#065f46' : '#475569',
+                                    fontSize: '0.78rem',
+                                    fontWeight: 800,
+                                    cursor: 'pointer'
+                                  }}
+                                >
+                                  {fBtn.label}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          {sec.summary && (
+                            <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.9rem', lineHeight: 1.55 }}>{sec.summary}</p>
+                          )}
+                          <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem', textAlign: 'left' }}>
+                              <thead>
+                                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#334155' }}>
+                                  <th style={{ padding: '0.65rem 0.75rem', width: '44px' }}>#</th>
+                                  <th style={{ padding: '0.65rem 0.75rem' }}>Group Name</th>
+                                  <th style={{ padding: '0.65rem 0.75rem' }}>Type / Under</th>
+                                  <th style={{ padding: '0.65rem 0.75rem' }}>Example</th>
+                                  <th style={{ padding: '0.65rem 0.75rem' }}>Use</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {filtered.map((g, gIdx) => (
+                                  <tr key={g.name} style={{ borderBottom: '1px solid #f1f5f9', background: gIdx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                                    <td style={{ padding: '0.55rem 0.75rem', fontWeight: 700, color: '#64748b' }}>{gIdx + 1}</td>
+                                    <td style={{ padding: '0.55rem 0.75rem', fontWeight: 800, color: '#0f172a' }}>{g.name}</td>
+                                    <td style={{ padding: '0.55rem 0.75rem' }}>
+                                      <span style={{
+                                        display: 'inline-block',
+                                        padding: '2px 8px',
+                                        borderRadius: '999px',
+                                        fontSize: '0.73rem',
+                                        fontWeight: 800,
+                                        background: g.kind === 'Primary' ? '#dbeafe' : '#ede9fe',
+                                        color: g.kind === 'Primary' ? '#1d4ed8' : '#6d28d9'
+                                      }}>
+                                        {g.under}
+                                      </span>
+                                    </td>
+                                    <td style={{ padding: '0.55rem 0.75rem', color: '#047857', fontWeight: 600 }}>{g.example}</td>
+                                    <td style={{ padding: '0.55rem 0.75rem', color: '#475569' }}>{g.use}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'tally_path_cards') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#3b82f6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          {sec.summary && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.9rem', lineHeight: 1.55 }}>{sec.summary}</p>}
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.85rem' }}>
+                            {(sec.cards || []).map((c, cIdx) => (
+                              <div key={cIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: `4px solid ${c.accent || sec.color || '#3b82f6'}`, borderRadius: '12px', padding: '0.95rem' }}>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>{c.heading}</div>
+                                {c.path && (
+                                  <div style={{ background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.75rem', padding: '5px 8px', borderRadius: '6px', marginBottom: '0.45rem', lineHeight: 1.4 }}>
+                                    {c.path}
+                                  </div>
+                                )}
+                                <div style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.5 }}>{c.desc}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (sec.type === 'tally_table') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#8b5cf6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+                            <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                            {sec.path && (
+                              <span style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', color: '#334155', fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px', fontFamily: 'monospace' }}>
+                                📍 {sec.path}
+                              </span>
+                            )}
+                          </div>
+                          {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+                          <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
+                              <thead>
+                                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#1e293b' }}>
+                                  {(sec.headers || []).map((h, hIdx) => (
+                                    <th key={hIdx} style={{ padding: '0.65rem 0.85rem', fontWeight: 800 }}>{h}</th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {(sec.rows || []).map((row, rIdx) => {
+                                  const isTotalRow = String(row[0]).toLowerCase() === 'total';
+                                  return (
+                                    <tr key={rIdx} style={{ borderBottom: '1px solid #f1f5f9', background: isTotalRow ? '#ecfdf5' : (rIdx % 2 === 0 ? '#ffffff' : '#fafafa'), fontWeight: isTotalRow ? 900 : 500 }}>
+                                      {row.map((cell, cIdx) => (
+                                        <td key={cIdx} style={{ padding: '0.55rem 0.85rem', color: isTotalRow ? '#065f46' : (cIdx === 0 ? '#0f172a' : '#334155'), fontWeight: cIdx === 0 || isTotalRow ? 700 : 500 }}>
+                                          {cell || '—'}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
                           </div>
                         </div>
                       );

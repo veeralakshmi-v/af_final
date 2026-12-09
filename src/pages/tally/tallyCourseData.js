@@ -662,207 +662,498 @@ export const tallyDaysData = {
     ]
   },
   day2: {
-    title: "Pre-defined & Custom Groups in Tally Prime",
+    title: "Groups in Tally Prime (28 Pre-defined & Custom Groups)",
     objectives: [
-      "Understand what a Group is in simple terms.",
-      "Identify the 28 pre-defined Groups (15 Primary & 13 Sub-Groups).",
-      "Learn how to Create, Alter, and Delete groups in Tally Prime."
+      "Understand what a Group is in Tally Prime and how it classifies Assets, Liabilities, Income & Expenses.",
+      "Master all 28 pre-defined Groups (15 Primary Groups + 13 Sub-Groups) with examples and uses.",
+      "Create custom Single Groups (Building, Office Equipment, Depreciation, Manufacturing Expenses).",
+      "Check, Alter, and Delete custom groups (Alt + D) cleanly without touching default groups."
     ],
-    explanation: `Groups are like folders used to organize similar ledger accounts together. For example, all bank accounts are placed inside the 'Bank Accounts' folder.`,
+    explanation: `A Group is a collection of similar ledger accounts categorized under a common head to organize financial data systematically for Balance Sheet and Profit & Loss reporting.`,
     explanationSections: [
       {
-        type: 'intro',
-        title: 'What are Account Groups?',
-        content: 'In Tally, every ledger account you create must go inside a Group (folder). This helps Tally summarize your reports. Tally Prime provides 28 pre-defined groups by default, meaning you do not have to create standard folders yourself.',
-        icon: 'BookOpen',
+        type: 'tally_path_cards',
+        title: '1. What is a Group & How to Navigate Groups in Tally Prime',
         color: '#059669',
-        bgColor: 'rgba(5, 150, 105, 0.03)'
+        summary: 'Group is a collection of similar ledger accounts categorized under a common head. In Tally Prime, groups help classify accounts under Assets, Liabilities, Income, and Expenses for easy reporting.',
+        cards: [
+          {
+            heading: 'View 28 Pre-Defined Groups',
+            path: 'Gateway of Tally > Chart of Accounts > List of Masters > Groups',
+            desc: 'Tally Prime includes 28 predefined groups by default: 15 Primary Groups (P) and 13 Sub-Groups.',
+            accent: '#059669'
+          },
+          {
+            heading: 'Create Single Group',
+            path: 'Gateway of Tally > Masters > Create > Accounting Masters > Group > Enter',
+            desc: 'Enter the Group Name, then pick the parent group in "Under" (e.g. Manufacturing Expenses under Direct Expenses).',
+            accent: '#2563eb'
+          },
+          {
+            heading: 'Check / Alter / Delete Groups',
+            path: 'Gateway of Tally > Alter > Groups > Select Group > Enter (Alt + D to Delete)',
+            desc: 'Modify any group details and save. Press Alt + D in Alteration screen and press Y to delete custom groups (default groups cannot be deleted).',
+            accent: '#7c3aed'
+          }
+        ]
       },
       {
-        type: 'comparison',
-        title: 'Primary Groups vs. Sub Groups',
-        leftTitle: '15 Primary Groups (Main Folders)',
-        leftDesc: 'The main folders that build financial reports:\n• Capital Account (Owner money)\n• Fixed Assets (Machinery, Computer)\n• Current Assets (Cash, Bank)\n• Current Liabilities (Dues to pay)\n• Indirect Expenses (Rent, Salaries)\n• Sales Accounts & Purchase Accounts.',
-        rightTitle: '13 Sub Groups (Sub-folders)',
-        rightDesc: 'Small folders inside the main folders for cleaner sorting:\n• Bank Accounts (inside Current Assets)\n• Cash-in-hand (inside Current Assets)\n• Sundry Debtors/Customers (inside Current Assets)\n• Sundry Creditors/Suppliers (inside Current Liabilities)\n• Reserves & Surplus (inside Capital Account).',
-        icon: 'RefreshCw',
-        color: '#8b5cf6',
-        bgColor: 'rgba(139, 92, 246, 0.03)'
+        type: 'groups_catalog',
+        title: '2. Complete Reference: 28 Pre-Defined Groups in Tally Prime (15 Primary + 13 Sub-Groups)',
+        path: 'Gateway of Tally > Chart of Accounts > List of Masters > Groups',
+        color: '#0ea5e9',
+        summary: 'Use the filter buttons to switch between All (28), 15 Primary Groups, and 13 Sub-Groups. (Note: Work-in-Progress can also be added as a Subgroup of Stock-in-Hand for half-finished goods.)',
+        groups: [
+          {
+            "name": "Branch / Divisions",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Mumbai Branch, Delhi Office",
+            "use": "Tracks financials of different locations."
+          },
+          {
+            "name": "Capital Account",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Owner’s Capital, Partner’s Capital",
+            "use": "Records owner’s investment in the business."
+          },
+          {
+            "name": "Reserves & Surplus",
+            "kind": "Sub-Group",
+            "under": "Capital Account",
+            "example": "General Reserve, Retained Earnings",
+            "use": "Profits retained in the business."
+          },
+          {
+            "name": "Current Assets",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Cash, Bank Balance, Bill Receivable",
+            "use": "Short-term assets like cash, inventory, and receivables."
+          },
+          {
+            "name": "Bank Accounts",
+            "kind": "Sub-Group",
+            "under": "Current Assets",
+            "example": "Savings Account, Current Account (PNB, SBI)",
+            "use": "Records bank transactions."
+          },
+          {
+            "name": "Cash-in-Hand",
+            "kind": "Sub-Group",
+            "under": "Current Assets",
+            "example": "Petty Cash, Main Cash",
+            "use": "Tracks physical cash on hand."
+          },
+          {
+            "name": "Deposits (Asset)",
+            "kind": "Sub-Group",
+            "under": "Current Assets",
+            "example": "Fixed Deposit, Security Deposit",
+            "use": "Money kept in deposits."
+          },
+          {
+            "name": "Loans & Advances (Asset)",
+            "kind": "Sub-Group",
+            "under": "Current Assets",
+            "example": "Advance to Employees, Loans Given",
+            "use": "Money given as loans or advances."
+          },
+          {
+            "name": "Stock-in-Hand",
+            "kind": "Sub-Group",
+            "under": "Current Assets",
+            "example": "Raw Materials, Finished Goods, Work-in-Progress",
+            "use": "Value of goods available (includes Work-in-Progress for half-finished items)."
+          },
+          {
+            "name": "Sundry Debtors",
+            "kind": "Sub-Group",
+            "under": "Current Assets",
+            "example": "Customer A, Suresh Singh, National Pvt. Ltd.",
+            "use": "Amount receivable from customers."
+          },
+          {
+            "name": "Current Liabilities",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Outstanding Expenses, Taxes Payable",
+            "use": "Short-term liabilities payable soon."
+          },
+          {
+            "name": "Duties & Taxes",
+            "kind": "Sub-Group",
+            "under": "Current Liabilities",
+            "example": "GST Payable, Sales Tax, T.D.S, Income Tax Payable",
+            "use": "Tracks tax liabilities."
+          },
+          {
+            "name": "Provisions",
+            "kind": "Sub-Group",
+            "under": "Current Liabilities",
+            "example": "Provision for Bad Debts",
+            "use": "Estimated expenses set aside."
+          },
+          {
+            "name": "Sundry Creditors",
+            "kind": "Sub-Group",
+            "under": "Current Liabilities",
+            "example": "Supplier A, Shivam Kumar, Sona Enterprise",
+            "use": "Amount payable to suppliers."
+          },
+          {
+            "name": "Direct Expenses",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Manufacturing Wages, Freight",
+            "use": "Costs directly linked to production or purchases."
+          },
+          {
+            "name": "Direct Incomes",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Commission Earned, Core Operations Income",
+            "use": "Income from main business operations."
+          },
+          {
+            "name": "Fixed Assets",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Land, Building, Machinery, Office Equipment",
+            "use": "Long-term assets used in business."
+          },
+          {
+            "name": "Indirect Expenses",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Rent, Salaries, Office Expenses, Advertisements",
+            "use": "Business expenses not directly tied to production."
+          },
+          {
+            "name": "Indirect Incomes",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Bank Interest Received, Rent Income",
+            "use": "Non-core business income."
+          },
+          {
+            "name": "Investments",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Shares, Mutual Funds",
+            "use": "Business investments."
+          },
+          {
+            "name": "Loans (Liability)",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Bank Loan, Business Loan",
+            "use": "Long-term and short-term loans taken."
+          },
+          {
+            "name": "Bank OD A/c",
+            "kind": "Sub-Group",
+            "under": "Loans (Liability)",
+            "example": "Bank Overdraft Account",
+            "use": "Tracks short-term bank overdraft facility."
+          },
+          {
+            "name": "Secured Loans",
+            "kind": "Sub-Group",
+            "under": "Loans (Liability)",
+            "example": "Education Loan, Home Loan, Car Loan",
+            "use": "Loans backed by security."
+          },
+          {
+            "name": "Unsecured Loans",
+            "kind": "Sub-Group",
+            "under": "Loans (Liability)",
+            "example": "Loan from Friends / Relatives",
+            "use": "Loans without collateral."
+          },
+          {
+            "name": "Misc. Expenses (Asset)",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Preliminary Expenses",
+            "use": "Expenses written off over time."
+          },
+          {
+            "name": "Purchase Accounts",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Purchase, Raw Material Purchases",
+            "use": "Tracks goods or services bought."
+          },
+          {
+            "name": "Sales Accounts",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Computer Sales, Software Sales, Parts Sales",
+            "use": "Records revenue from sales."
+          },
+          {
+            "name": "Suspense A/c",
+            "kind": "Primary",
+            "under": "Primary",
+            "example": "Unidentified Payments / Receipts",
+            "use": "Temporary account for unclassified transactions."
+          }
+        ]
       },
       {
-        type: 'card',
-        title: 'Creating, Altering, and Deleting Groups',
-        content: 'Navigate from Gateway of Tally (GOT):\n• Create Group: GOT -> Create -> Group. Type a name (e.g. "Local Customers") and select a parent folder (e.g. "Sundry Debtors"). Press Ctrl+A to save.\n• Alter Group: GOT -> Alter -> Group. Select the group name, modify details, and save.\n• Delete Group: GOT -> Alter -> Group. Select the group and press Alt+D. (Note: Pre-defined folders cannot be deleted.)',
-        icon: 'ClipboardList',
-        color: '#3b82f6',
-        bgColor: 'rgba(59, 130, 246, 0.03)'
+        type: 'tally_table',
+        title: '3. Custom Account Group Examples (Single Group Creation)',
+        path: 'Gateway of Tally > Masters > Create > Accounting Masters > Group',
+        subtitle: 'After typing the Group Name, select its parent group in the "Under" field (and Nature of Group if placed under Primary). Check created groups via Gateway of Tally > Chart of Accounts > Groups.',
+        color: '#f59e0b',
+        headers: ['Group Name', 'Under', 'Nature of Group'],
+        rows: [
+          ['Building', 'Fixed Assets', '—'],
+          ['Office Equipment', 'Primary', 'Assets'],
+          ['Depreciation', 'Primary', 'Expenses'],
+          ['Manufacturing Expenses', 'Direct Expenses', '—']
+        ]
       }
     ],
-    demonstration: `Try creating a group:
-1. Go to Gateway of Tally -> Create -> Group.
-2. Name: 'HDFC Bank Loan'. Select Under: 'Secured Loans'.
-3. Press Ctrl+A to save.
-4. Go to Gateway of Tally -> Alter -> Group -> Select 'HDFC Bank Loan' -> Press Alt+D and Enter to delete it.`,
-    realWorldExample: `A business has customers in Chennai and Madurai. The accountant creates two sub-folders (groups): 'Chennai Customers' and 'Madurai Customers' under the main 'Sundry Debtors' group. This helps see who owes money in each city.`,
-    aiActivity: `Group Classification Audit:
-Copy and paste this prompt into your AI Assistant:
----
-"Act as a helpful Tally tutor. I have 3 items:
-1. Dues to a supplier.
-2. Petty cash in the drawer.
-3. Office printer.
-Which pre-defined Tally group folders should I put them under?"
----`,
-    handsOnTask: "Open Tally, go to Create -> Group, create a group called 'Office Electronics' under 'Fixed Assets', and verify it in Chart of Accounts.",
-    assignment: `Please complete the following 5 simple tasks:
-1. Explain what a Group is in Tally Prime using the analogy of folders.
-2. List 5 Primary Groups that show up in the Balance Sheet.
-3. List 3 Sub-Groups and state which parent Primary Group folder they belong to.
-4. Write down the path to create a group called 'Theni Suppliers' under 'Sundry Creditors'.
-5. Create a group called 'Temporary Expenses' under 'Indirect Expenses'. Alter its name to 'Daily Expenses'. Finally, delete it using Alt+D.`,
+    demonstration: `Practice Creating, Viewing, Altering & Deleting Groups in Tally Prime:
+1. View Defaults: Gateway of Tally > Chart of Accounts > List of Masters > Groups (verify 15 Primary & 13 Sub-Groups).
+2. Create Group 1: Gateway of Tally > Masters > Create > Accounting Masters > Group
+   - Name: Building | Under: Fixed Assets | Save (Ctrl + A).
+3. Create Group 2:
+   - Name: Office Equipment | Under: Primary | Nature of Group: Assets | Save (Ctrl + A).
+4. Create Group 3:
+   - Name: Depreciation | Under: Primary | Nature of Group: Expenses | Save (Ctrl + A).
+5. Verify: Gateway of Tally > Chart of Accounts > Groups.
+6. Alter & Delete Practice:
+   - Create a test group "Temp Group" under Indirect Expenses.
+   - Go to Gateway of Tally > Alter > Groups > select "Temp Group" > rename or press Alt + D then Y to delete.`,
+    realWorldExample: `A computer education center wants separate tracking for Buildings, Office Equipment, and Depreciation alongside standard assets. By creating "Building" under Fixed Assets and "Office Equipment" under Primary (Nature: Assets), every asset and depreciation ledger rolls neatly into the Balance Sheet & P&L.`,
+    handsOnTask: "View all 28 Pre-defined Groups in Chart of Accounts, then create 'Building' (Under: Fixed Assets), 'Office Equipment' (Under: Primary -> Assets), and 'Depreciation' (Under: Primary -> Expenses).",
+    assignment: `Complete the Group Creation & Management tasks from the Tally Prime curriculum:
+1. Navigate to Gateway of Tally > Chart of Accounts > List of Masters > Groups and verify the 15 Primary Groups and 13 Sub-Groups.
+2. Create these 4 Custom Groups under Single Group Creation (Gateway of Tally > Masters > Create > Accounting Masters > Group):
+   - Building (Under: Fixed Assets)
+   - Office Equipment (Under: Primary, Nature of Group: Assets)
+   - Depreciation (Under: Primary, Nature of Group: Expenses)
+   - Manufacturing Expenses (Under: Direct Expenses)
+3. Verify all created groups in Gateway of Tally > Chart of Accounts > Groups.
+4. Practice Altering a custom group (Gateway of Tally > Alter > Groups) and deleting a temporary custom group using Alt + D -> Y.`,
     quiz: [
       {
         q: "How many pre-defined groups are available in Tally Prime by default?",
-        opts: ["15", "28 (15 Primary & 13 Sub-Groups)", "13", "30"],
+        opts: ["15", "28 (15 Primary Groups & 13 Sub-Groups)", "13", "30"],
         ans: 1,
-        exp: "Tally Prime provides 28 pre-defined groups out-of-the-box, consisting of 15 Primary Groups and 13 Sub-Groups."
+        exp: "Tally Prime provides 28 pre-defined groups by default: 15 Primary Groups (P) and 13 Sub-Groups."
       },
       {
-        q: "Under which folder (group) should a savings bank account ledger go?",
-        opts: ["Capital Account", "Bank Accounts (under Current Assets)", "Fixed Assets", "Indirect Expenses"],
+        q: "What is the exact path to view all 28 Pre-defined Groups in Tally Prime?",
+        opts: ["Gateway of Tally > Vouchers > Groups", "Gateway of Tally > Chart of Accounts > List of Masters > Groups", "Alt + K > Groups", "Display More Reports > Day Book"],
         ans: 1,
-        exp: "Bank Accounts is a pre-defined sub-group that belongs to the Primary Group 'Current Assets'."
+        exp: "You view the complete list of 28 pre-defined groups via Gateway of Tally > Chart of Accounts > List of Masters > Groups."
       },
       {
-        q: "What is the shortcut key to delete a group in the Alteration screen?",
-        opts: ["Alt + C", "Alt + D", "Ctrl + D", "Delete"],
-        ans: 1,
-        exp: "Pressing Alt + D in any Alteration screen in Tally Prime triggers the Delete confirmation dialog."
-      },
-      {
-        q: "Can pre-defined default system groups (such as 'Sundry Debtors' or 'Fixed Assets') be deleted in Tally Prime?",
-        opts: ["Yes, anytime by pressing Alt + D", "No, pre-defined system groups are permanent and cannot be deleted", "Only if there are no ledgers created", "Only by administrator password"],
-        ans: 1,
-        exp: "Tally prevents deleting pre-defined system groups to maintain financial statement report integrity."
-      },
-      {
-        q: "Which of the following is a Primary Group that affects the Profit & Loss statement rather than the Balance Sheet?",
-        opts: ["Current Liabilities", "Fixed Assets", "Indirect Expenses", "Loans (Liability)"],
+        q: "When creating 'Office Equipment' under 'Primary', which Nature of Group must be chosen?",
+        opts: ["Liabilities", "Expenses", "Assets", "Income"],
         ans: 2,
-        exp: "Indirect Expenses (such as Rent, Salaries, Electricity) is a primary group that feeds directly into the Profit & Loss statement."
+        exp: "Office Equipment is a business asset, so its Nature of Group under Primary is Assets."
+      },
+      {
+        q: "Which shortcut deletes a custom created group in the Group Alteration screen (Alt + D -> Y)?",
+        opts: ["Ctrl + D", "Alt + D then press Y", "F5", "Ctrl + A"],
+        ans: 1,
+        exp: "In the Alteration screen, press Alt + D and confirm with Y to delete custom groups (default pre-defined groups cannot be deleted)."
+      },
+      {
+        q: "Under which primary group are 'Bank Accounts', 'Cash-in-Hand', 'Deposits (Asset)', and 'Sundry Debtors' grouped?",
+        opts: ["Current Liabilities", "Loans (Liability)", "Current Assets", "Fixed Assets"],
+        ans: 2,
+        exp: "Bank Accounts, Cash-in-Hand, Deposits (Asset), Loans & Advances (Asset), Stock-in-Hand, and Sundry Debtors are all subgroups of Current Assets."
       }
     ],
     reflection: [
-      "I know what a Group folder is.",
-      "I understand the difference between Primary Groups and Sub-Groups.",
-      "I can Create, Alter, and Delete groups in Tally Prime.",
-      "I completed the Group Creation Assignment."
+      "I know what a Group is and how Tally classifies accounts under Assets, Liabilities, Income & Expenses.",
+      "I reviewed all 28 Pre-defined Groups (15 Primary + 13 Sub-Groups) in Chart of Accounts.",
+      "I created Building, Office Equipment, and Depreciation custom groups.",
+      "I can Alter and Delete custom groups using Alt + D -> Y."
     ]
   },
   day3: {
-    title: "Ledgers Creation & Classification",
+    title: "Ledgers Creation, Opening Balances & Trial Balance",
     objectives: [
-      "Understand what a Ledger is in simple terms.",
-      "Identify the 2 pre-defined ledgers (Cash and Profit & Loss A/c).",
-      "Learn how to Create, Alter, and classify ledgers under correct groups."
+      "Understand Ledgers in Tally Prime and how every ledger maps to a parent Group.",
+      "Identify the 2 Pre-defined Ledgers in Tally Prime (Cash and Profit & Loss Account).",
+      "Create all 25 Practice Ledgers under their exact Groups and set Opening Balances via Ledger Alteration.",
+      "Verify the tallied ₹4,07,500 Trial Balance in Display More Reports > Trial Balance (Press F5)."
     ],
-    explanation: `A Ledger is an individual account page representing a person, bank, expense, or income (e.g. SBI Bank, Rent, Salaries). Every ledger must belong to a parent Group.`,
+    explanation: `All Ledgers have to be classified into Groups. A Ledger in accounting is a record of all financial transactions for a specific account, like cash, sales, or expenses — classified into Profit & Loss or Balance Sheet.`,
     explanationSections: [
       {
-        type: 'intro',
-        title: 'What is a Ledger & Ledger Classification?',
-        content: '• Ledger: The actual account page where transactions are recorded. For example, if you pay Ramesh, you write it on the "Ramesh A/c" ledger page.\n• Classification: Putting the ledger page inside the correct Group folder. For example, putting "SBI Bank Ledger" inside the "Bank Accounts" group folder.',
-        icon: 'BookOpen',
+        type: 'tally_path_cards',
+        title: '1. Ledgers in Tally Prime & Pre-defined Default Ledgers',
         color: '#059669',
-        bgColor: 'rgba(5, 150, 105, 0.03)'
+        summary: 'Every Ledger belongs to a Group and feeds either the Profit & Loss Account or the Balance Sheet. Tally Prime automatically creates 2 default ledgers: Cash and Profit & Loss Account.',
+        cards: [
+          {
+            heading: 'Pre-defined Ledgers (2 Default)',
+            path: 'Gateway of Tally > Chart of Accounts > Ledgers',
+            desc: '1. Cash (under Cash-in-Hand)  2. Profit & Loss Account (under Primary). You do not need to create these two.',
+            accent: '#059669'
+          },
+          {
+            heading: 'Create a Single Ledger',
+            path: 'Gateway of Tally > Masters > Create > Ledger',
+            desc: 'Enter the Ledger Name, pick the correct "Under" Group (or your custom Group like Building / Office Equipment), and save with Ctrl + A.',
+            accent: '#2563eb'
+          },
+          {
+            heading: 'Alter Ledger & Opening Balance',
+            path: 'Gateway of Tally > Masters > Alter > Ledger',
+            desc: 'Select any ledger to edit details or enter Opening Balance (e.g. Punjab National Bank -> Opening Balance: 35,000 Dr).',
+            accent: '#f59e0b'
+          },
+          {
+            heading: 'Check Trial Balance (F5)',
+            path: 'Gateway of Tally > Display More Reports > Trial Balance > Press F5',
+            desc: 'Press F5 to toggle between Ledger-wise and Group-wise views and verify Debit Total equals Credit Total (₹4,07,500).',
+            accent: '#7c3aed'
+          }
+        ]
       },
       {
-        type: 'card',
-        title: 'Pre-defined Ledgers in Tally Prime',
-        content: 'Tally automatically creates exactly 2 ledgers for you:\n1. Cash Ledger: Put under the "Cash-in-hand" group folder. You do not need to create it.\n2. Profit & Loss Account Ledger: Put under the "Primary" group folder. Used to show accumulated profits.',
-        icon: 'Briefcase',
-        color: '#f59e0b',
-        bgColor: 'rgba(245, 158, 11, 0.03)'
+        type: 'tally_table',
+        title: '2. Practice Content: 25 Ledgers & Their Group Mapping',
+        path: 'Gateway of Tally > Masters > Create > Ledger',
+        subtitle: 'Create each of these 25 practice ledgers under the exact parent Group shown below (using the custom groups Building and Office Equipment created in Day 4).',
+        color: '#2563eb',
+        headers: ['#', 'Ledger Name', 'Group Under'],
+        rows: [
+          ['1', 'Punjab National Bank', 'Bank Accounts'],
+          ['2', 'State Bank of India', 'Bank Accounts'],
+          ['3', 'Petty Cash', 'Cash-in-Hand'],
+          ['4', 'Opening Stock', 'Stock-in-Hand'],
+          ['5', 'Suresh Singh', 'Sundry Debtors'],
+          ['6', 'National Pvt. Ltd.', 'Sundry Debtors'],
+          ['7', 'Building Cost', 'Building (Fixed Assets)'],
+          ['8', 'Building Accrued Dep', 'Building (Fixed Assets)'],
+          ['9', 'Office Equipment Cost', 'Office Equipment (Assets)'],
+          ['10', 'Office Equipment Dep', 'Office Equipment'],
+          ['11', 'Sales Tax', 'Duties & Taxes'],
+          ['12', 'T.D.S', 'Duties & Taxes'],
+          ['13', 'Shivam Kumar', 'Sundry Creditors'],
+          ['14', 'Sona Enterprise', 'Sundry Creditors'],
+          ['15', 'Education Loan', 'Secured Loans'],
+          ['16', 'Bill Receivable', 'Current Assets'],
+          ['17', 'Computer Sales', 'Sales Accounts'],
+          ['18', 'Software Sales', 'Sales Accounts'],
+          ['19', 'Parts Sales', 'Sales Accounts'],
+          ['20', 'Bank Interest', 'Indirect Incomes'],
+          ['21', 'Purchase', 'Purchase Accounts'],
+          ['22', 'Wages', 'Direct Expenses'],
+          ['23', 'Freight', 'Direct Expenses'],
+          ['24', 'Salaries', 'Indirect Expenses'],
+          ['25', 'Office Expenses', 'Indirect Expenses']
+        ]
       },
       {
-        type: 'card',
-        title: 'Creating and Altering Ledgers',
-        content: 'Navigate from Gateway of Tally (GOT):\n• Create Ledger: GOT -> Create -> Ledger. Type Name (e.g., "Rent Paid"), select Group (e.g., "Indirect Expenses"), and save (Ctrl+A).\n• Alter Ledger: GOT -> Alter -> Ledger. Select the ledger, change details, and press Ctrl+A to save.\n• Delete Ledger: GOT -> Alter -> Ledger. Select the ledger and press Alt+D. (Note: Ledgers with transactions cannot be deleted.)',
-        icon: 'ClipboardList',
-        color: '#3b82f6',
-        bgColor: 'rgba(59, 130, 246, 0.03)'
+        type: 'tally_table',
+        title: '3. Ledger Alteration & Opening Balance Practice (Trial Balance ₹4,07,500)',
+        path: 'Gateway of Tally > Masters > Alter > Ledger  |  Trial Balance > Press F5',
+        subtitle: 'Open each ledger in Alter (or enter during creation — e.g. Punjab National Bank -> Opening Balance: 35,000 Dr) and add Advertisements, Bank Charges, Building Depreciation, and Office Equipment Accrued Dep so Trial Balance tallies at ₹4,07,500!',
+        color: '#7c3aed',
+        headers: ['Particulars (Ledger)', 'Debit (₹)', 'Credit (₹)'],
+        rows: [
+          ['Punjab National Bank', '35,000', ''],
+          ['State Bank of India', '40,000', ''],
+          ['Petty Cash', '500', ''],
+          ['Opening Stock', '50,000', ''],
+          ['Suresh Singh', '15,000', ''],
+          ['National Pvt. Ltd.', '5,000', ''],
+          ['Building Cost', '75,000', ''],
+          ['Building Accrued Dep', '', '6,000'],
+          ['Office Equipment Cost', '25,000', ''],
+          ['Office Equipment Dep', '1,000', ''],
+          ['Sales Tax', '', '9,000'],
+          ['T.D.S', '', '4,500'],
+          ['Shivam Kumar', '', '32,000'],
+          ['Sona Enterprise', '', '20,000'],
+          ['Education Loan', '', '60,000'],
+          ['Bill Receivable', '', '14,000'],
+          ['Computer Sales', '', '72,000'],
+          ['Software Sales', '', '75,000'],
+          ['Parts Sales', '', '35,000'],
+          ['Bank Interest', '', ''],
+          ['Purchase', '1,20,000', ''],
+          ['Wages', '10,000', ''],
+          ['Freight', '500', ''],
+          ['Salaries', '20,000', ''],
+          ['Office Expenses', '3,500', ''],
+          ['Advertisements', '2,000', ''],
+          ['Bank Charges', '2,500', ''],
+          ['Building Depreciation', '2,500', ''],
+          ['Office Equipment Accrued Dep', '', '80,000'],
+          ['Total', '4,07,500', '4,07,500']
+        ]
       }
     ],
-    demonstration: `Practice creating a ledger:
-1. Go to Gateway of Tally -> Create -> Ledger.
-2. Name: 'Office Rent'. Select Group: 'Indirect Expenses'.
-3. Press Ctrl+A to save.
-4. To alter opening cash: Go to Gateway of Tally -> Alter -> Ledger -> Select 'Cash' -> Enter opening balance '10000' -> Save (Ctrl+A).`,
-    realWorldExample: `A business pays ₹10,000 salaries. The accountant creates a ledger called 'Staff Salaries' under 'Indirect Expenses' group. The payment is recorded out of the pre-defined 'Cash' ledger.`,
-    aiActivity: `AI Ledger Classification Challenge:
-Copy and paste this prompt into your AI Assistant:
----
-"Act as a friendly Tally tutor. Challenge me to classify 5 ledger names under the correct pre-defined groups. Give me the list and wait for my response."
----`,
-    handsOnTask: "Open Tally, go to Chart of Accounts -> Ledgers, and see the two pre-defined ledgers. Then create a ledger named 'Computer Machine' under 'Fixed Assets'.",
-    assignment: `Create the following 20 ledgers in Tally Prime under the correct groups, and write down the group folder you selected for each:
-1. Ramesh (Proprietor Capital)
-2. Bank of India (Bank account)
-3. HDFC Bank Overdraft Account
-4. Building & Premises (Office space)
-5. Office Furniture & Fittings
-6. Delivery Van (Logistics asset)
-7. Stock Reserve A/c
-8. GST Input CGST (Tax asset)
-9. GST Output SGST (Tax liability)
-10. Outstanding Office Salaries
-11. Advance received from Client Kumar
-12. Purchase Account (Inventory cost)
-13. Sales Account (Core revenue)
-14. Carriage Inwards on Purchases
-15. Wages paid to factory workers
-16. Office Rent Expenses
-17. Telephone & Internet Charges
-18. Salaries paid to office staff
-19. Interest received on Bank Deposits
-20. Depreciation on Office Computers`,
+    demonstration: `Step-by-Step Practical — Create Ledgers, Set Opening Balances & Verify Trial Balance:
+1. Check Default Ledgers: Gateway of Tally > Chart of Accounts > Ledgers (observe Cash & Profit & Loss Account).
+2. Create Practice Ledgers: Gateway of Tally > Masters > Create > Ledger
+   - Create all 25 ledgers (e.g. Punjab National Bank under Bank Accounts, Suresh Singh under Sundry Debtors, Building Cost under Building, Computer Sales under Sales Accounts, Purchase under Purchase Accounts, Wages & Freight under Direct Expenses).
+   - Also create Advertisements & Bank Charges (Indirect Expenses), Building Depreciation (Depreciation / Indirect Expenses), and Office Equipment Accrued Dep (Office Equipment).
+3. Enter Opening Balances (Ledger Alteration):
+   - Go to Gateway of Tally > Masters > Alter > Ledger.
+   - Select Punjab National Bank → Opening Balance: 35000 Dr → Ctrl + A.
+   - Repeat for all remaining Debit & Credit opening balances from Section 3.
+4. Check Trial Balance:
+   - Go to Gateway of Tally > Display More Reports > Trial Balance.
+   - Press F5 to switch between Ledger-wise and Group-wise views.
+   - Confirm Total Debit = 4,07,500 and Total Credit = 4,07,500!`,
+    realWorldExample: `When setting up Tally for a computer & software firm mid-year, the accountant creates Bank, Debtor, Creditor, Fixed Asset, Sales, Purchase, and Expense ledgers, enters existing Debit/Credit opening balances via Ledger Alteration, and presses F5 in Trial Balance to verify both columns tally exactly at ₹4,07,500.`,
+    handsOnTask: "Create all practice ledgers (Bank, Debtors, Creditors, Assets, Sales, Purchase, Expenses), enter their opening balances via Masters > Alter > Ledger, and confirm Trial Balance (F5) totals ₹4,07,500 Dr / ₹4,07,500 Cr.",
+    assignment: `Complete the Tally Prime Ledger & Trial Balance Practice:
+1. View the 2 pre-defined ledgers (Cash & Profit & Loss Account) in Gateway of Tally > Chart of Accounts > Ledgers.
+2. Create all 25 practice ledgers (plus Advertisements, Bank Charges, Building Depreciation, Office Equipment Accrued Dep) under their correct Group folders.
+3. Use Gateway of Tally > Masters > Alter > Ledger to enter each Debit & Credit opening balance (starting with Punjab National Bank: 35,000 Dr).
+4. Open Gateway of Tally > Display More Reports > Trial Balance, press F5 (Ledger-wise), and verify Debit Total = ₹4,07,500 and Credit Total = ₹4,07,500.`,
     quiz: [
       {
         q: "Which two ledgers are already created by default in every new company in Tally Prime?",
-        opts: ["Rent A/c and Cash A/c", "Cash A/c and Profit & Loss A/c", "SBI Bank A/c and Sales A/c", "Capital A/c and GST A/c"],
+        opts: ["Rent A/c and Cash A/c", "Cash and Profit & Loss Account", "Punjab National Bank and Sales", "Capital and T.D.S"],
         ans: 1,
-        exp: "Tally creates Cash A/c (under Cash-in-hand) and Profit & Loss A/c (under Primary) automatically upon company creation."
+        exp: "Tally Prime pre-creates Cash (under Cash-in-Hand) and Profit & Loss Account (under Primary) automatically."
       },
       {
-        q: "Under which folder (group) does a customer (client who buys on credit) ledger go?",
-        opts: ["Sundry Creditors", "Sundry Debtors (Current Assets)", "Fixed Assets", "Direct Expenses"],
+        q: "Under which group should 'Sales Tax' and 'T.D.S' ledgers be classified?",
+        opts: ["Indirect Expenses", "Duties & Taxes", "Current Assets", "Secured Loans"],
         ans: 1,
-        exp: "Customers who owe money for credit sales are classified as Sundry Debtors (Current Assets)."
+        exp: "All statutory tax accounts such as Sales Tax, T.D.S, and GST belong under Duties & Taxes."
       },
       {
-        q: "Under which folder (group) does a supplier (vendor who sells to you on credit) ledger go?",
-        opts: ["Sundry Creditors (Current Liabilities)", "Sundry Debtors (Current Assets)", "Direct Incomes", "Investments"],
+        q: "What is the exact path to modify a ledger or enter its Opening Balance after creation?",
+        opts: ["Gateway of Tally > Masters > Alter > Ledger", "Gateway of Tally > Display More Reports > Day Book", "Alt + K > Alter Company", "Gateway of Tally > Vouchers > F7"],
         ans: 0,
-        exp: "Suppliers to whom the business owes payment for credit purchases are classified under Sundry Creditors (Current Liabilities)."
+        exp: "You open and edit any ledger or enter Opening Balances via Gateway of Tally > Masters > Alter > Ledger."
       },
       {
-        q: "What key shortcut deletes a ledger from the Alteration screen?",
-        opts: ["Ctrl + D", "Alt + D", "Delete", "F7"],
+        q: "In Trial Balance, which function key switches between Group-wise and Ledger-wise display?",
+        opts: ["F2", "F5", "F11", "Ctrl + A"],
         ans: 1,
-        exp: "Pressing Alt + D in the Ledger Alteration screen prompts to permanently delete the ledger (if no vouchers use it)."
+        exp: "Pressing F5 in Gateway of Tally > Display More Reports > Trial Balance toggles between Group-wise and Ledger-wise views."
       },
       {
-        q: "Where can you view the complete hierarchical tree of all created groups and ledgers in Tally Prime?",
-        opts: ["Gateway of Tally -> Vouchers", "Gateway of Tally -> Chart of Accounts -> Ledgers", "Alt + K -> Masters", "Display -> Day Book"],
+        q: "In the practice Trial Balance table, under which groups are 'Wages & Freight' vs 'Salaries & Office Expenses' classified?",
+        opts: ["Both Indirect Expenses", "Wages & Freight -> Direct Expenses; Salaries & Office Expenses -> Indirect Expenses", "Both Direct Expenses", "Current Liabilities"],
         ans: 1,
-        exp: "The Chart of Accounts presents a complete structured tree view of all groups and their nested ledgers."
+        exp: "Wages and Freight are Direct Expenses, whereas Salaries and Office Expenses are Indirect Expenses."
       }
     ],
     reflection: [
-      "I know what a Ledger page is.",
-      "I know the 2 default pre-defined ledgers in Tally.",
-      "I can Create, Alter, and Delete ledgers.",
-      "I completed the assignment to create and classify 20 ledgers."
+      "I know the 2 pre-defined ledgers (Cash and Profit & Loss Account) in Chart of Accounts.",
+      "I created all practice ledgers under their exact Groups (Bank, Debtors, Creditors, Assets, Tax, Sales, Purchase, Expenses).",
+      "I entered Opening Balances via Masters > Alter > Ledger.",
+      "I verified the balanced Trial Balance (₹4,07,500 Dr / Cr) using F5 Ledger-wise view."
     ]
   },
   day4: {

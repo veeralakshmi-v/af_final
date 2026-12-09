@@ -261,26 +261,25 @@ export const TALLY_ASSIGNMENTS_CONFIG = {
   },
   tally_prime_module2: {
     dayTitle: 'Day 4 - Pre-defined & Custom Groups',
-    assignmentTitle: 'Day 4 Practical Assignment: 28 Pre-defined Groups & Custom Sub-Groups',
+    assignmentTitle: 'Day 4 Practical Assignment: 28 Pre-defined Groups & Custom Group Creation',
     tasks: [
-      'Identify the 15 Primary Groups (Fixed Assets, Current Assets, Capital, etc.) in Tally Prime.',
-      'Identify the 13 Sub-Groups (Bank Accounts, Cash-in-hand, Sundry Debtors, Sundry Creditors, etc.).',
-      'Create a custom group "Local Customers" under Sundry Debtors from Gateway of Tally -> Create -> Group.',
-      'Practice altering a group name and deleting a test group using Alt+D.',
-      'Submit your explanation of why groups act as organizational folders in Tally.'
+      'View all 28 pre-defined groups (15 Primary Groups & 13 Sub-Groups) via Gateway of Tally > Chart of Accounts > List of Masters > Groups.',
+      'Create custom Single Groups: Building (Under: Fixed Assets), Office Equipment (Under: Primary -> Nature: Assets), Depreciation (Under: Primary -> Nature: Expenses), and Manufacturing Expenses (Under: Direct Expenses).',
+      'Verify the created custom groups in Gateway of Tally > Chart of Accounts > Groups.',
+      'Alter a custom group via Gateway of Tally > Alter > Groups and delete a test custom group using Alt + D -> Y.',
+      'List 5 Primary Groups and 5 Sub-Groups with their real business examples and uses.'
     ],
     nextModuleId: 'tally_prime_module3',
     nextModuleTitle: 'Day 5 - Ledgers Creation & Classification'
   },
   tally_prime_module3: {
     dayTitle: 'Day 5 - Ledgers Creation & Classification',
-    assignmentTitle: 'Day 5 Practical Assignment: 20 Ledgers Creation & Group Classification',
+    assignmentTitle: 'Day 5 Practical Assignment: 25 Ledgers Creation, Opening Balances & Trial Balance',
     tasks: [
-      'Identify the 2 pre-defined default ledgers in Tally (Cash A/c and Profit & Loss A/c).',
-      'Create and classify 20 distinct business ledgers under their correct parent groups.',
-      'Set opening balances for Cash and Bank accounts in the Ledger Alteration screen.',
-      'Verify the created accounts in Gateway of Tally -> Chart of Accounts -> Ledgers.',
-      'Submit the ledger mapping table showing Ledger Name and Assigned Parent Group.'
+      'Check the 2 pre-defined default ledgers (Cash & Profit and Loss Account) via Gateway of Tally > Chart of Accounts > Ledgers.',
+      'Create all 25 Practice Ledgers (Punjab National Bank, State Bank of India, Petty Cash, Opening Stock, Suresh Singh, National Pvt. Ltd., Building Cost, Building Accrued Dep, Office Equipment Cost, Office Equipment Dep, Sales Tax, T.D.S, Shivam Kumar, Sona Enterprise, Education Loan, Bill Receivable, Computer Sales, Software Sales, Parts Sales, Bank Interest, Purchase, Wages, Freight, Salaries, Office Expenses) under their exact Groups.',
+      'Add Advertisements, Bank Charges, Building Depreciation, and Office Equipment Accrued Dep, then enter all Opening Balances via Gateway of Tally > Masters > Alter > Ledger (e.g. Punjab National Bank: 35,000 Dr).',
+      'Open Gateway of Tally > Display More Reports > Trial Balance, press F5 (Ledger-wise / Group-wise), and verify Debit Total = ₹4,07,500 and Credit Total = ₹4,07,500.'
     ],
     nextModuleId: 'tally_prime_module4',
     nextModuleTitle: 'Day 6 - Accounting Reports & Financial Statements'
