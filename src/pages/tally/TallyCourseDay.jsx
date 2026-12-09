@@ -609,38 +609,43 @@ export default function TallyCourseDay({
                             <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.9rem', lineHeight: 1.55 }}>{sec.summary}</p>
                           )}
                           <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem', textAlign: 'left' }}>
+                            <table style={{ width: '100%', minWidth: '640px', borderCollapse: 'collapse', fontSize: '0.84rem', textAlign: 'left' }}>
                               <thead>
                                 <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#334155' }}>
-                                  <th style={{ padding: '0.65rem 0.75rem', width: '44px' }}>#</th>
-                                  <th style={{ padding: '0.65rem 0.75rem' }}>Group Name</th>
-                                  <th style={{ padding: '0.65rem 0.75rem' }}>Type / Under</th>
-                                  <th style={{ padding: '0.65rem 0.75rem' }}>Example</th>
-                                  <th style={{ padding: '0.65rem 0.75rem' }}>Use</th>
+                                  <th style={{ padding: '0.7rem 0.9rem', width: '44px', whiteSpace: 'nowrap' }}>#</th>
+                                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Group Name</th>
+                                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Type / Under</th>
+                                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Example</th>
+                                  <th style={{ padding: '0.7rem 0.9rem' }}>Use</th>
                                 </tr>
                               </thead>
                               <tbody>
-                                {filtered.map((g, gIdx) => (
-                                  <tr key={g.name} style={{ borderBottom: '1px solid #f1f5f9', background: gIdx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
-                                    <td style={{ padding: '0.55rem 0.75rem', fontWeight: 700, color: '#64748b' }}>{gIdx + 1}</td>
-                                    <td style={{ padding: '0.55rem 0.75rem', fontWeight: 800, color: '#0f172a' }}>{g.name}</td>
-                                    <td style={{ padding: '0.55rem 0.75rem' }}>
-                                      <span style={{
-                                        display: 'inline-block',
-                                        padding: '2px 8px',
-                                        borderRadius: '999px',
-                                        fontSize: '0.73rem',
-                                        fontWeight: 800,
-                                        background: g.kind === 'Primary' ? '#dbeafe' : '#ede9fe',
-                                        color: g.kind === 'Primary' ? '#1d4ed8' : '#6d28d9'
-                                      }}>
-                                        {g.under}
-                                      </span>
-                                    </td>
-                                    <td style={{ padding: '0.55rem 0.75rem', color: '#047857', fontWeight: 600 }}>{g.example}</td>
-                                    <td style={{ padding: '0.55rem 0.75rem', color: '#475569' }}>{g.use}</td>
-                                  </tr>
-                                ))}
+                                {filtered.map((g, gIdx) => {
+                                  const isPrimary = g.kind === 'Primary';
+                                  return (
+                                    <tr key={g.name} style={{ borderBottom: '1px solid #f1f5f9', background: gIdx % 2 === 0 ? '#ffffff' : '#fafafa', verticalAlign: 'middle' }}>
+                                      <td style={{ padding: '0.65rem 0.9rem', fontWeight: 700, color: '#64748b', whiteSpace: 'nowrap' }}>{gIdx + 1}</td>
+                                      <td style={{ padding: '0.65rem 0.9rem', fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap' }}>{g.name}</td>
+                                      <td style={{ padding: '0.65rem 0.9rem', whiteSpace: 'nowrap' }}>
+                                        <span style={{
+                                          display: 'inline-block',
+                                          padding: '3px 9px',
+                                          borderRadius: '6px',
+                                          fontSize: '0.74rem',
+                                          fontWeight: 700,
+                                          whiteSpace: 'nowrap',
+                                          border: isPrimary ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                                          background: isPrimary ? '#eff6ff' : '#f8fafc',
+                                          color: isPrimary ? '#1d4ed8' : '#475569'
+                                        }}>
+                                          {isPrimary ? g.under : `↳ ${g.under}`}
+                                        </span>
+                                      </td>
+                                      <td style={{ padding: '0.65rem 0.9rem', color: '#047857', fontWeight: 600 }}>{g.example}</td>
+                                      <td style={{ padding: '0.65rem 0.9rem', color: '#475569', lineHeight: 1.45 }}>{g.use}</td>
+                                    </tr>
+                                  );
+                                })}
                               </tbody>
                             </table>
                           </div>
