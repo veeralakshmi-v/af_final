@@ -904,8 +904,8 @@ function App() {
               <AILearningStudio activeCourse={activeCourse} activeModuleId={activeNode.moduleId} openAITutor={openAITutor} />
             ) : (
               <>
-                {/* Assignment & Staff Review Page — Applicable for All Courses */}
-                {['assignment', 'assignment_work', 'assessment', 'submission', 'js_assignment', 'assignment_day7', 'assignment_day8'].includes(activeNode.tabId) ? (
+                {/* Assignment & Staff Review Page — Applicable for Non-Tally Courses (Tally has its own Assignment tab in TallyCourseDay) */}
+                {['assignment', 'assignment_work', 'assessment', 'submission', 'js_assignment', 'assignment_day7', 'assignment_day8'].includes(activeNode.tabId) && !activeNode.moduleId.startsWith('tally_') ? (
                   <AssignmentSubmissionPage courseKey={activeCourse} moduleId={activeNode.moduleId} onNavigate={handleNavClick} session={session} />
                 ) : (
                   <>

@@ -118,6 +118,7 @@ export default function TallyCourseDay({
   // Form State
   const [submissionNotes, setSubmissionNotes] = useState(currentValidation.submissionNotes || '');
   const [studentFeedback, setStudentFeedback] = useState(currentValidation.studentFeedback || '');
+  const [staffFeedbackInput, setStaffFeedbackInput] = useState(currentValidation.staffFeedback || '');
   const [feedbackError, setFeedbackError] = useState(false);
   const [isSubmittedSuccess, setIsSubmittedSuccess] = useState(false);
 
@@ -131,8 +132,9 @@ export default function TallyCourseDay({
 
   useEffect(() => {
     const rec = validations[currentModuleId] || {};
-    if (rec.submissionNotes) setSubmissionNotes(rec.submissionNotes);
-    if (rec.studentFeedback) setStudentFeedback(rec.studentFeedback);
+    setSubmissionNotes(rec.submissionNotes || '');
+    setStudentFeedback(rec.studentFeedback || '');
+    setStaffFeedbackInput(rec.staffFeedback || '');
   }, [currentModuleId]);
 
   const renderSectionIcon = (iconName, color) => {
@@ -274,6 +276,23 @@ export default function TallyCourseDay({
       } catch (err) {
         console.error('Task API error:', err);
       }
+    }
+  };
+
+  const handleStaffApproval = (newStatus) => {
+    const updatedRecord = {
+      ...currentValidation,
+      submissionNotes: submissionNotes.trim() || currentValidation.submissionNotes || '',
+      studentFeedback: studentFeedback.trim() || currentValidation.studentFeedback || 'Self-reflection: Completed Tally Prime practical exercises, ledgers, and financial report checks.',
+      staffFeedback: staffFeedbackInput.trim(),
+      status: newStatus,
+      validatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      validatedBy: 'Staff Instructor'
+    };
+
+    const updated = saveAssignmentValidation(currentModuleId, updatedRecord);
+    if (updated) {
+      setValidations(updated);
     }
   };
 
@@ -1243,6 +1262,65 @@ export default function TallyCourseDay({
                 )}
               </div>
             </form>
+
+            {/* Staff Feedback Display */}
+            {currentValidation?.staffFeedback && (
+              <div style={{ background: '#f8fafc', borderLeft: '4px solid #16a34a', borderRadius: '0 10px 10px 0', padding: '1.15rem 1.3rem', marginBottom: '2rem', border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                  <span style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <MessageSquare size={16} color="#16a34a" /> Feedback from {currentValidation.validatedBy || 'Staff Instructor'}
+                  </span>
+                  <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                    {currentValidation.validatedAt || 'Reviewed'}
+                  </span>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.55, color: '#334155', fontStyle: 'italic' }}>
+                  &ldquo;{currentValidation.staffFeedback}&rdquo;
+                </p>
+              </div>
+            )}
+
+            {/* Interactive Staff Evaluation Panel (Instructor Mode only) */}
+            {isStaff && (
+              <div style={{ background: '#faf5ff', border: '2px solid #c084fc', borderRadius: '14px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 4px 14px rgba(147, 51, 234, 0.12)' }}>
+                <div style={{ marginBottom: '1rem' }}>
+                  <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#6b21a8', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Award size={20} /> Staff Evaluation &amp; Validation Panel (Instructor Mode)
+                  </h4>
+                  <span style={{ fontSize: '0.82rem', color: '#7e22ce' }}>
+                    Staff members validate student assignments and feedback to unlock next day content.
+                  </span>
+                </div>
+                <div style={{ background: 'white', border: '1px solid #d8b4fe', borderRadius: '10px', padding: '1rem' }}>
+                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.88rem', color: '#581c87', marginBottom: '6px' }}>
+                    Staff Feedback Remarks to Student:
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={staffFeedbackInput}
+                    onChange={(e) => setStaffFeedbackInput(e.target.value)}
+                    placeholder="Enter instructor evaluation comments..."
+                    style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #c084fc', fontSize: '0.88rem', outline: 'none', marginBottom: '12px', boxSizing: 'border-box' }}
+                  />
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => handleStaffApproval('approved')}
+                      style={{ background: '#16a34a', color: 'white', border: 'none', padding: '0.65rem 1.35rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.88rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    >
+                      <Check size={16} /> Approve &amp; Unlock {nextModTitle || 'Next Day'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleStaffApproval('rejected')}
+                      style={{ background: '#dc2626', color: 'white', border: 'none', padding: '0.65rem 1.35rem', borderRadius: '8px', fontWeight: 800, fontSize: '0.88rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    >
+                      <AlertTriangle size={16} /> Request Revision
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
               <button className="btn btn-outline" onClick={() => handleTabChange('practical')}>Back</button>
