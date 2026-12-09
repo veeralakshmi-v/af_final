@@ -43,8 +43,34 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'At Alpha Fly Computer Education, writing down every sale and expense prevents forgetting who still owes ₹18,000 for laptops.',
+    workedExamples: [
+      {
+        title: 'Sum 1: Find Monthly Profit or Loss',
+        problem: 'In April, Alpha Fly Computer Education earned ₹65,000 from laptop sales and ₹15,000 from computer repair fees. Total expenses were: Shop Rent ₹12,000, Assistant Salary ₹18,000, and Electricity Bill ₹2,000. Find the Profit or Loss.',
+        steps: [
+          'Step 1 (Total Income): ₹65,000 (Sales) + ₹15,000 (Repair Fees) = ₹80,000',
+          'Step 2 (Total Expenses): ₹12,000 (Rent) + ₹18,000 (Salary) + ₹2,000 (EB) = ₹32,000',
+          'Step 3 (Profit = Income − Expenses): ₹80,000 − ₹32,000 = ₹48,000'
+        ],
+        answer: 'Net Profit = ₹48,000',
+        tamilNote: 'மொத்த வருமானம் ₹80,000 − மொத்த செலவு ₹32,000 = நிகர லாபம் ₹48,000.'
+      },
+      {
+        title: 'Sum 2: Identify Which Events are Business Transactions',
+        problem: 'Check which of these 3 events should be entered in accounts: (a) Paid ₹8,000 cash for printer ink, (b) Customer asked laptop price ₹42,000 and left, (c) Sold 1 monitor for ₹9,500 on UPI.',
+        steps: [
+          '(a) Paid ₹8,000 cash for ink → Money paid & goods received → Transaction ✅',
+          '(b) Price enquiry only → No money or goods exchanged → NOT a Transaction ❌',
+          '(c) Sold monitor ₹9,500 via UPI → Goods given & bank money received → Transaction ✅'
+        ],
+        answer: 'Only (a) and (c) are recorded in accounting (Total ₹17,500).',
+        tamilNote: 'பணம் அல்லது சரக்கு கைமாறும் (a) மற்றும் (c) மட்டுமே கணக்கில் பதியப்படும்.'
+      }
+    ],
     quickPractice: [
-      { q: 'Shop sold keyboards for ₹2,000 cash. Is this a Business Transaction?', a: 'Yes! Because money (₹2,000) and goods changed hands.' }
+      { q: 'Sum 1: Shop sold keyboards for ₹2,000 cash. Is this a Business Transaction?', a: 'Yes ✅ Because money (₹2,000) and goods changed hands.' },
+      { q: 'Sum 2: Monthly Total Sales = ₹95,000 and Total Shop Expenses = ₹68,000. Calculate the Profit.', a: 'Profit = ₹95,000 − ₹68,000 = ₹27,000.' },
+      { q: 'Sum 3: A shop earned ₹30,000 in repairs, but paid ₹34,000 for rent & spare parts. Did it make Profit or Loss?', a: 'Loss of ₹4,000 (because Expenses ₹34,000 > Income ₹30,000).' }
     ]
   },
   {
@@ -92,8 +118,33 @@ export const PREREQ_TOPICS = [
       rightB: { label: 'CAPITAL / முதல்', items: ['Owner Money: ₹5,00,000'], total: '₹5,00,000' }
     },
     shopStory: 'Easy rule at Alpha Fly Computer Education: Assets = Liabilities + Capital. Everything the shop owns equals outside loans + owner’s money.',
+    workedExamples: [
+      {
+        title: 'Sum 1: Accounting Equation (Find Missing Capital)',
+        problem: 'Alpha Fly Computer Education has Cash ₹50,000, SBI Bank ₹1,20,000, Laptop Stock ₹2,80,000, and Shop Furniture ₹50,000. The shop has an SBI Loan of ₹1,40,000 and Supplier Dues of ₹60,000. Calculate Owner’s Capital.',
+        steps: [
+          'Step 1 (Total Assets): ₹50,000 + ₹1,20,000 + ₹2,80,000 + ₹50,000 = ₹5,00,000',
+          'Step 2 (Total Liabilities): ₹1,40,000 (Loan) + ₹60,000 (Supplier Dues) = ₹2,00,000',
+          'Step 3 (Capital = Assets − Liabilities): ₹5,00,000 − ₹2,00,000 = ₹3,00,000'
+        ],
+        answer: 'Owner’s Capital = ₹3,00,000 (Check: ₹2,00,000 + ₹3,00,000 = ₹5,00,000 ✅)',
+        tamilNote: 'மொத்த சொத்துக்கள் ₹5,00,000 − மொத்த கடன்கள் ₹2,00,000 = முதல் (Capital) ₹3,00,000.'
+      },
+      {
+        title: 'Sum 2: Closing Capital After Profit & Drawings',
+        problem: 'Ramesh started with ₹4,00,000 Capital on 1st April. During the year he earned ₹90,000 Net Profit and withdrew ₹25,000 cash for home use (Drawings). Find Closing Capital.',
+        steps: [
+          'Step 1 (Add Profit to Capital): ₹4,00,000 + ₹90,000 = ₹4,90,000',
+          'Step 2 (Subtract Drawings): ₹4,90,000 − ₹25,000 = ₹4,65,000'
+        ],
+        answer: 'Closing Capital = ₹4,65,000',
+        tamilNote: 'தொடக்க முதல் ₹4,00,000 + லாபம் ₹90,000 − எடுப்புகள் ₹25,000 = இறுதி முதல் ₹4,65,000.'
+      }
+    ],
     quickPractice: [
-      { q: 'Shop has ₹5,00,000 Assets and ₹1,50,000 Bank Loan. What is Owner’s Capital?', a: '₹5,00,000 − ₹1,50,000 = ₹3,50,000 Capital.' }
+      { q: 'Sum 1: Shop has ₹5,00,000 Assets and ₹1,50,000 Bank Loan. What is Owner’s Capital?', a: '₹5,00,000 − ₹1,50,000 = ₹3,50,000 Capital.' },
+      { q: 'Sum 2: Owner’s Capital is ₹2,50,000 and Supplier Liabilities are ₹75,000. What must Total Assets be?', a: 'Assets = ₹2,50,000 + ₹75,000 = ₹3,25,000.' },
+      { q: 'Sum 3: Classify Cash ₹30,000, Bank Loan ₹80,000, and Monthly Shop Rent ₹10,000 as Asset, Liability, or Expense.', a: 'Cash = Asset | Bank Loan = Liability | Shop Rent = Expense.' }
     ]
   },
   {
@@ -136,8 +187,32 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'Paying ₹15,000 Rent in cash: Rent is an Expense (Debit Rent) and Cash goes out (Credit Cash). Simple!',
+    workedExamples: [
+      {
+        title: 'Sum 1: Apply Golden Rules to Supplier Payment',
+        problem: 'Alpha Fly Computer Education paid ₹18,000 to Lenovo Distributors via SBI Bank transfer. Identify Account Type, Debit, and Credit using the 3 Golden Rules.',
+        steps: [
+          'Account 1: Lenovo Distributors → Personal Account (Receiver) → Rule: Debit the Receiver → DEBIT Lenovo Distributors ₹18,000',
+          'Account 2: SBI Bank → Personal/Bank Account (Giver) → Rule: Credit the Giver → CREDIT SBI Bank ₹18,000'
+        ],
+        answer: 'Debit: Lenovo Distributors ₹18,000 | Credit: SBI Bank ₹18,000',
+        tamilNote: 'பணம் பெறுபவர் Lenovo (பற்று), பணம் தரும் வங்கி SBI (வரவு).'
+      },
+      {
+        title: 'Sum 2: Classify 3 Accounts & Pick Debit/Credit',
+        problem: 'Bought an Office Desk for ₹14,000 cash AND received ₹5,000 cash as Computer Repair Service Income.',
+        steps: [
+          'Transaction A (Desk ₹14,000 cash): Furniture (Real - Comes In → Dr ₹14,000) | Cash (Real - Goes Out → Cr ₹14,000)',
+          'Transaction B (Service Fee ₹5,000 cash): Cash (Real - Comes In → Dr ₹5,000) | Service Income (Nominal - Income → Cr ₹5,000)'
+        ],
+        answer: 'Desk → Furniture Dr / Cash Cr ₹14,000 | Service → Cash Dr / Service Income Cr ₹5,000',
+        tamilNote: 'மேசை உள்வருவதால் பற்று; பழுதுபார்க்கும் வருமானம் வரவு.'
+      }
+    ],
     quickPractice: [
-      { q: 'Paid ₹3,000 Cash for Electricity Bill. Which account is Debited?', a: 'Electricity Expense A/c (because all Expenses are Debited under Nominal Rule).' }
+      { q: 'Sum 1: Paid ₹3,000 Cash for Electricity Bill. Which account is Debited & why?', a: 'Electricity Expense A/c is Debited (Nominal Rule: Debit all Expenses & Losses).' },
+      { q: 'Sum 2: Received ₹12,000 cash from customer Kumar. Name the Real Account and Personal Account.', a: 'Cash = Real Account (Comes in → Debit) | Kumar = Personal Account (Giver → Credit).' },
+      { q: 'Sum 3: Bought Printer for ₹16,000 cash. Under which Golden Rule is Printer debited?', a: 'Real Account Rule: "Debit What Comes In" (Printer comes into the shop).' }
     ]
   },
   {
@@ -180,8 +255,33 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'In every bill at Alpha Fly Computer Education, Total Debit ₹ always equals Total Credit ₹.',
+    workedExamples: [
+      {
+        title: 'Sum 1: Use DEA vs LIC Rule on Bank Deposit & Loan',
+        problem: '(a) Deposited ₹25,000 cash into SBI Bank. (b) Took ₹1,00,000 Business Loan deposited into SBI Bank. Identify Debit and Credit.',
+        steps: [
+          '(a) SBI Bank (Asset) increases → Debit ₹25,000 | Cash (Asset) decreases → Credit ₹25,000',
+          '(b) SBI Bank (Asset) increases → Debit ₹1,00,000 | Bank Loan (Liability - LIC) increases → Credit ₹1,00,000'
+        ],
+        answer: '(a) Bank Dr ₹25,000 / Cash Cr ₹25,000  |  (b) Bank Dr ₹1,00,000 / Bank Loan Cr ₹1,00,000',
+        tamilNote: 'DEA சொத்து கூடினால் பற்று (Dr); LIC கடன் கூடினால் வரவு (Cr).'
+      },
+      {
+        title: 'Sum 2: Find Net Cash Balance from Debit & Credit Totals',
+        problem: 'Cash Debits (Inflows): ₹1,00,000 Capital + ₹35,000 Sales + ₹15,000 Customer Receipt. Cash Credits (Outflows): ₹40,000 Purchases + ₹12,000 Rent + ₹8,000 Salary.',
+        steps: [
+          'Step 1 (Total Cash Debit): ₹1,00,000 + ₹35,000 + ₹15,000 = ₹1,50,000',
+          'Step 2 (Total Cash Credit): ₹40,000 + ₹12,000 + ₹8,000 = ₹60,000',
+          'Step 3 (Remaining Cash): ₹1,50,000 − ₹60,000 = ₹90,000'
+        ],
+        answer: 'Closing Cash Balance = ₹90,000 (Debit Balance)',
+        tamilNote: 'மொத்த வரவு ₹1,50,000 − மொத்த செலவு ₹60,000 = கையிருப்பு ரொக்கம் ₹90,000.'
+      }
+    ],
     quickPractice: [
-      { q: 'Bought ₹2,000 office stationery by Cash. Which is Dr and which is Cr?', a: 'Stationery Expense Dr ₹2,000 | Cash A/c Cr ₹2,000.' }
+      { q: 'Sum 1: Bought ₹2,000 office stationery by Cash. Which is Dr and which is Cr?', a: 'Stationery Expense Dr ₹2,000 (DEA increase) | Cash A/c Cr ₹2,000 (Asset decrease).' },
+      { q: 'Sum 2: Paid ₹15,000 to Supplier Dell India via SBI Bank. Which decreases: Asset or Liability?', a: 'Both decrease! Supplier Liability decreases (Debit Dell India ₹15,000) and SBI Bank Asset decreases (Credit SBI Bank ₹15,000).' },
+      { q: 'Sum 3: Sales Income increases by ₹40,000 (LIC). Should Sales be Debited or Credited?', a: 'Credited (LIC: Liabilities, Income, Capital increase on Credit).' }
     ]
   },
   {
@@ -236,8 +336,34 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'In Tally Prime, every Sales (F8), Purchase (F9), or Payment (F5) screen you save automatically creates a Journal Entry in the Day Book!',
+    workedExamples: [
+      {
+        title: 'Sum 1: Pass 3 Daily Shop Journal Entries',
+        problem: 'Journalize: (1) Started business with Cash ₹3,00,000. (2) Bought mouse & keyboards for Cash ₹18,000. (3) Sold 1 Laptop on credit to Priya ₹32,000.',
+        steps: [
+          'Entry 1: Cash A/c Dr. ₹3,00,000  |  To Capital A/c ₹3,00,000  (Being business started with cash)',
+          'Entry 2: Purchase A/c Dr. ₹18,000  |  To Cash A/c ₹18,000  (Being cash purchases made)',
+          'Entry 3: Priya A/c Dr. ₹32,000  |  To Sales A/c ₹32,000  (Being credit sale made to Priya)'
+        ],
+        answer: 'Total Journal Value = ₹3,50,000 (Dr = Cr in every entry ✅)',
+        tamilNote: 'நபர் பெயர் மட்டும் வந்தால் (Priya) அது கடன் விற்பனை; Cash/UPI வந்தால் Cash/Bank எழுதவும்.'
+      },
+      {
+        title: 'Sum 2: Compound Entry (Part Cash + Part Credit / UPI)',
+        problem: 'Bought 2 Desktops worth ₹60,000 from HP World: paid ₹25,000 Cash immediately and balance ₹35,000 payable later on credit.',
+        steps: [
+          'Step 1 (Goods Bought): Debit Purchase A/c = ₹60,000',
+          'Step 2 (Cash Paid): Credit Cash A/c = ₹25,000',
+          'Step 3 (Balance Due ₹60,000 − ₹25,000): Credit HP World A/c = ₹35,000'
+        ],
+        answer: 'Purchase A/c Dr ₹60,000 | To Cash ₹25,000 | To HP World ₹35,000',
+        tamilNote: 'மொத்த கொள்முதல் ₹60,000 = ரொக்கம் ₹25,000 + கடன் (HP World) ₹35,000.'
+      }
+    ],
     quickPractice: [
-      { q: 'Sold a printer to Lotus Hospital for ₹15,000 by Cheque. Use Lotus Hospital A/c or Bank A/c?', a: 'SBI Bank A/c (because "by Cheque" means immediate bank payment!).' }
+      { q: 'Sum 1: Sold a printer to Lotus Hospital for ₹15,000 by Cheque. Use Lotus Hospital A/c or Bank A/c?', a: 'Bank A/c Dr ₹15,000 | To Sales A/c ₹15,000 (because "by Cheque" means immediate bank payment!).' },
+      { q: 'Sum 2: Paid ₹14,000 salary to staff member Ravi in Cash. Should we Debit Ravi A/c or Salary A/c?', a: 'Debit Salary A/c ₹14,000 | Credit Cash A/c ₹14,000 (always Debit the Expense name, never the staff name!).' },
+      { q: 'Sum 3: Owner withdrew ₹6,000 cash from shop for family expenses. Pass the Journal Entry.', a: 'Drawings A/c Dr ₹6,000 | To Cash A/c ₹6,000.' }
     ]
   },
   {
@@ -287,8 +413,34 @@ export const PREREQ_TOPICS = [
       totalCr: '₹1,38,000'
     },
     shopStory: 'With Ledgers in Tally, clicking any customer name instantly shows how much they still owe Alpha Fly Computer Education.',
+    workedExamples: [
+      {
+        title: 'Sum 1: Balance Vetri School (Customer) Ledger',
+        problem: 'Vetri School had an Opening Balance of ₹10,000 Dr. On 05-Apr we sold printers for ₹35,000 on credit. On 10-Apr Vetri School returned 1 printer worth ₹5,000 and paid ₹22,000 by UPI. Find closing balance due.',
+        steps: [
+          'Step 1 (Total Receivable - Dr Side): ₹10,000 (Opening) + ₹35,000 (Sales) = ₹45,000',
+          'Step 2 (Total Reductions - Cr Side): ₹5,000 (Sales Return) + ₹22,000 (UPI Received) = ₹27,000',
+          'Step 3 (Closing Balance c/d): ₹45,000 − ₹27,000 = ₹18,000 Debit'
+        ],
+        answer: 'Vetri School Closing Balance = ₹18,000 Dr (still receivable)',
+        tamilNote: 'மொத்த வரவேண்டியது ₹45,000 − திருப்பம் & வரவு ₹27,000 = இன்னும் வரவேண்டிய பாக்கி ₹18,000.'
+      },
+      {
+        title: 'Sum 2: Find Monthly Bank Ledger Closing Balance',
+        problem: 'SBI Bank opened with ₹80,000 Dr. Shop deposited ₹45,000 cash, received ₹25,000 UPI from sales, and paid ₹32,000 to supplier & ₹15,000 rent.',
+        steps: [
+          'Step 1 (Debit Side Total): ₹80,000 + ₹45,000 + ₹25,000 = ₹1,50,000',
+          'Step 2 (Credit Side Total): ₹32,000 + ₹15,000 = ₹47,000',
+          'Step 3 (Balance c/d): ₹1,50,000 − ₹47,000 = ₹1,03,000 Dr'
+        ],
+        answer: 'Closing SBI Bank Balance = ₹1,03,000 (starts next month as Balance b/d)',
+        tamilNote: 'வங்கி வரவு ₹1,50,000 − வங்கி செலவு ₹47,000 = வங்கி இருப்பு ₹1,03,000.'
+      }
+    ],
     quickPractice: [
-      { q: 'Cash Ledger received ₹50,000 and paid out ₹35,000. What is the remaining Cash balance?', a: '₹15,000 Debit Balance (Cash in hand).' }
+      { q: 'Sum 1: Cash Ledger received ₹50,000 and paid out ₹35,000. What is the remaining Cash balance?', a: '₹15,000 Debit Balance (Cash in hand).' },
+      { q: 'Sum 2: Supplier Acer India Credit side = ₹90,000 (Purchases) and Debit side = ₹55,000 (Paid). How much do we still owe Acer India?', a: '₹90,000 − ₹55,000 = ₹35,000 Credit Balance payable.' },
+      { q: 'Sum 3: Does a Customer Ledger normally close with a Debit or Credit balance?', a: 'Debit Balance (asset / receivable from customer).' }
     ]
   },
   {
@@ -372,8 +524,36 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'In Tally Prime, different Voucher Keys (F4, F5, F6, F7, F8, F9, Alt+F5, Alt+F6) automatically sort entries into these registers!',
+    workedExamples: [
+      {
+        title: 'Sum 1: Prepare Credit Sales Book Total',
+        problem: 'From these April entries, pick ONLY items belonging in Sales Book and find the total: (1) Sold 3 laptops on credit to Meera Academy ₹90,000, (2) Cash sales ₹15,000, (3) Sold old shop furniture on credit ₹8,000, (4) Sold 10 keyboards on credit to Mani ₹12,000.',
+        steps: [
+          '(1) Credit sale of stock (laptops) to Meera Academy → Sales Book ✅ ₹90,000',
+          '(2) Cash sales ₹15,000 → Cash Book ❌ (excluded from Sales Book)',
+          '(3) Old furniture sold on credit ₹8,000 → Journal Proper ❌ (Asset, not stock!)',
+          '(4) Credit sale of stock (keyboards) to Mani → Sales Book ✅ ₹12,000'
+        ],
+        answer: 'Total Credit Sales Book = ₹90,000 + ₹12,000 = ₹1,02,000',
+        tamilNote: 'விற்பனை ஏட்டில் (Sales Book) சரக்குகளைக் கடனுக்கு விற்ற ₹90,000 + ₹12,000 = ₹1,02,000 மட்டுமே வரும்.'
+      },
+      {
+        title: 'Sum 2: Sort 4 Everyday Entries into the 8 Subsidiary Books',
+        problem: 'Where do these go? (a) Returned ₹6,000 faulty SSDs to supplier, (b) Paid ₹400 auto fare in cash, (c) Charged ₹3,000 depreciation on computers, (d) Customer returned ₹4,500 speaker.',
+        steps: [
+          '(a) Returned to supplier → Purchase Returns (Return Outward) Book (Debit Note)',
+          '(b) Small ₹400 cash fare → Petty Cash Book / Cash Book',
+          '(c) Depreciation ₹3,000 → Journal Proper',
+          '(d) Returned by customer → Sales Returns (Return Inward) Book (Credit Note)'
+        ],
+        answer: '(a) Purchase Return | (b) Cash Book | (c) Journal Proper | (d) Sales Return',
+        tamilNote: 'சப்ளையருக்கு திருப்பம் = Purchase Return | வாடிக்கையாளர் திருப்பம் = Sales Return.'
+      }
+    ],
     quickPractice: [
-      { q: 'Bought a ₹30,000 shop AC on credit (not for resale). Purchase Book or Journal Proper?', a: 'Journal Proper (because AC is a shop asset, not stock for resale!).' }
+      { q: 'Sum 1: Bought a ₹30,000 shop AC on credit (not for resale). Purchase Book or Journal Proper?', a: 'Journal Proper (because AC is a shop asset, not stock for resale!).' },
+      { q: 'Sum 2: Bought 10 boxes of mouse on credit ₹12,000 for resale, and later returned 2 boxes worth ₹2,400. What is Net Purchase?', a: 'Net Credit Purchase = ₹12,000 − ₹2,400 = ₹9,600 (Recorded via Purchase Book & Purchase Return Book).' },
+      { q: 'Sum 3: Customer signed a ₹25,000 Promissory Note to pay after 60 days. Which Subsidiary Book records it?', a: 'Bills Receivable Book.' }
     ]
   },
   {
@@ -412,8 +592,32 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'In Tally Prime, Trial Balance stays balanced automatically—helping you quickly spot if any expense or sale was entered in the wrong ledger.',
+    workedExamples: [
+      {
+        title: 'Sum 1: Prepare & Tally a 6-Account Trial Balance',
+        problem: 'Arrange into Debit & Credit columns: Capital ₹2,00,000, Cash ₹65,000, Purchases ₹1,40,000, Sales ₹1,10,000, Shop Rent ₹25,000, Creditors ₹40,000, Furniture ₹1,20,000.',
+        steps: [
+          'Debit Side (Assets + Purchases + Expenses): Cash ₹65,000 + Purchases ₹1,40,000 + Rent ₹25,000 + Furniture ₹1,20,000 = ₹3,50,000',
+          'Credit Side (Capital + Sales + Creditors): Capital ₹2,00,000 + Sales ₹1,10,000 + Creditors ₹40,000 = ₹3,50,000'
+        ],
+        answer: 'Debit Total = ₹3,50,000  |  Credit Total = ₹3,50,000 (Tallied ✅)',
+        tamilNote: 'பற்று (சொத்து, கொள்முதல், செலவு) ₹3,50,000 = வரவு (முதல், விற்பனை, கடன்) ₹3,50,000.'
+      },
+      {
+        title: 'Sum 2: Find the Missing Capital Amount to Balance Trial Balance',
+        problem: 'In a Trial Balance: Total Debits (Cash + Bank + Stock + Expenses) = ₹4,20,000. Known Credits are Sales ₹1,80,000 and Creditors ₹40,000. Find Missing Owner’s Capital.',
+        steps: [
+          'Step 1 (Known Credit Total): ₹1,80,000 + ₹40,000 = ₹2,20,000',
+          'Step 2 (Missing Capital = Total Debit − Known Credit): ₹4,20,000 − ₹2,20,000 = ₹2,00,000'
+        ],
+        answer: 'Missing Capital Balance = ₹2,00,000 (Credit)',
+        tamilNote: 'மொத்த பற்று ₹4,20,000 − தெரிந்த வரவு ₹2,20,000 = விடுபட்ட முதல் (Capital) ₹2,00,000.'
+      }
+    ],
     quickPractice: [
-      { q: 'Does "Sales Income" appear in the Debit column or Credit column of a Trial Balance?', a: 'Credit column (வரவு பக்கம்).' }
+      { q: 'Sum 1: Does "Sales Income" appear in the Debit column or Credit column of a Trial Balance?', a: 'Credit column (வரவு பக்கம்).' },
+      { q: 'Sum 2: Trial Balance shows Debtors ₹45,000, Rent ₹15,000, Purchases ₹80,000, Capital ₹1,00,000, Sales ₹?. What must Sales be to tally?', a: 'Total Debits = 45,000 + 15,000 + 80,000 = ₹1,40,000 → Sales = ₹1,40,000 − ₹1,00,000 = ₹40,000 Cr.' },
+      { q: 'Sum 3: Under which column do "Sundry Creditors" and "Bank Loan" appear in a Trial Balance?', a: 'Credit column (because both are Liabilities).' }
     ]
   },
   {
@@ -457,8 +661,34 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'Tally Prime calculates your Profit & Loss and Balance Sheet live on the Gateway screen—no manual calculation needed!',
+    workedExamples: [
+      {
+        title: 'Sum 1: Trading Account & Profit & Loss Calculation',
+        problem: 'Alpha Fly Computer Education has: Sales ₹4,50,000, Opening Stock ₹50,000, Purchases ₹2,60,000, Direct Wages ₹20,000, Closing Stock ₹60,000, Shop Rent ₹36,000, Staff Salary ₹54,000. Find Gross Profit & Net Profit.',
+        steps: [
+          'Step 1 (Cost of Goods Sold): Opening ₹50,000 + Purchases ₹2,60,000 + Wages ₹20,000 − Closing Stock ₹60,000 = ₹2,70,000',
+          'Step 2 (Gross Profit = Sales − COGS): ₹4,50,000 − ₹2,70,000 = ₹1,80,000',
+          'Step 3 (Net Profit = Gross Profit − Indirect Expenses): ₹1,80,000 − (₹36,000 + ₹54,000) = ₹90,000'
+        ],
+        answer: 'Gross Profit = ₹1,80,000  |  Net Profit = ₹90,000',
+        tamilNote: 'மொத்த லாபம் ₹1,80,000 − (வாடகை + சம்பளம் ₹90,000) = நிகர லாபம் ₹90,000.'
+      },
+      {
+        title: 'Sum 2: Verify Balance Sheet & Why Profit ≠ Cash',
+        problem: 'Using Net Profit ₹90,000 above: Capital is ₹3,00,000, Creditors ₹50,000. Assets are Furniture ₹1,40,000, Stock ₹60,000, Debtors ₹1,20,000, Cash/Bank ₹1,20,000. Does Balance Sheet tally?',
+        steps: [
+          'Liabilities Side: Capital ₹3,00,000 + Net Profit ₹90,000 + Creditors ₹50,000 = ₹4,40,000',
+          'Assets Side: Furniture ₹1,40,000 + Stock ₹60,000 + Debtors ₹1,20,000 + Cash/Bank ₹1,20,000 = ₹4,40,000',
+          'Profit vs Cash Check: Profit is ₹90,000, while Cash/Bank is ₹1,20,000 because Capital & Credit sales/purchases differ from Cash flow.'
+        ],
+        answer: 'Balance Sheet Tallies at ₹4,40,000 = ₹4,40,000 ✅',
+        tamilNote: 'பொறுப்புகள் & முதல் ₹4,40,000 = மொத்த சொத்துக்கள் ₹4,40,000 (சமம் ✅).'
+      }
+    ],
     quickPractice: [
-      { q: 'Does Shop Rent go in Trading Account or Profit & Loss Account?', a: 'Profit & Loss Account (as an office/shop expense).' }
+      { q: 'Sum 1: Does Shop Rent go in Trading Account or Profit & Loss Account?', a: 'Profit & Loss Account (as an indirect office/shop expense).' },
+      { q: 'Sum 2: Sales = ₹2,00,000, Cost of Goods Sold = ₹1,30,000, Shop Expenses = ₹45,000. Find Gross Profit and Net Profit.', a: 'Gross Profit = ₹70,000 | Net Profit = ₹25,000.' },
+      { q: 'Sum 3: A shop earned ₹50,000 profit by selling all laptops on 30-day credit. How much cash did it collect today?', a: '₹0 cash today (Profit ≠ Cash until customers actually pay!).' }
     ]
   },
   {
@@ -504,8 +734,33 @@ export const PREREQ_TOPICS = [
       ]
     },
     shopStory: 'Knowing Debtors vs Creditors and F4–F9 makes entering daily bills in Tally Prime super easy!',
+    workedExamples: [
+      {
+        title: 'Sum 1: Calculate Final Bill After Trade Discount & Cash Settlement',
+        problem: 'Alpha Fly Computer Education buys 2 Laptops listed at ₹30,000 each (Total ₹60,000). Supplier gives 10% Trade Discount on invoice and an extra ₹1,000 Cash Discount for immediate UPI payment. Find Invoice Value & Cash Paid.',
+        steps: [
+          'Step 1 (List Price): 2 × ₹30,000 = ₹60,000',
+          'Step 2 (Less 10% Trade Discount): ₹60,000 − ₹6,000 = ₹54,000 (Invoice / Purchase Price)',
+          'Step 3 (Less Cash Discount for instant pay): ₹54,000 − ₹1,000 = ₹53,000 Paid by UPI'
+        ],
+        answer: 'Purchase Value = ₹54,000 | Net Paid = ₹53,000 | Discount Received = ₹1,000',
+        tamilNote: 'Trade Discount ₹6,000 பில்லிலேயே கழியும் (₹54,000); உடனே செலுத்தியதால் ₹1,000 Cash Discount லாபம்.'
+      },
+      {
+        title: 'Sum 2: Loan Interest & Principal Split Sum',
+        problem: 'Shop took a ₹1,20,000 Bank Loan at 10% yearly interest. Monthly EMI paid is ₹11,000 (₹10,000 Principal + ₹1,000 Interest). What is the Remaining Loan Balance after 1 EMI?',
+        steps: [
+          'Step 1 (Interest Expense - P&L): ₹1,000 is recorded as Indirect Expense (Bank Loan Interest)',
+          'Step 2 (Principal Reduction - Balance Sheet): ₹1,20,000 − ₹10,000 = ₹1,10,000'
+        ],
+        answer: 'Remaining Loan Liability = ₹1,10,000 | Interest Expense = ₹1,000',
+        tamilNote: '₹11,000 EMI-ல் ₹10,000 கடனைக் குறைக்கும்; ₹1,000 வட்டிச் செலவில் (Expense) சேரும்.'
+      }
+    ],
     quickPractice: [
-      { q: 'If you must pay ₹25,000 to a laptop supplier next week, is the supplier a Debtor or Creditor?', a: 'Creditor (கடனீந்தோர் — supplier we owe money to).' }
+      { q: 'Sum 1: If you must pay ₹25,000 to a laptop supplier next week, is the supplier a Debtor or Creditor?', a: 'Creditor (கடனீந்தோர் — supplier we owe money to).' },
+      { q: 'Sum 2: Customer Ravi owes ₹12,000 and pays ₹11,500 in full settlement (₹500 Discount Allowed). How much Cash is received and how much Discount Expense?', a: 'Cash Received = ₹11,500 (F6 Receipt) | Discount Allowed = ₹500 Expense.' },
+      { q: 'Sum 3: Opening Stock = 10 keyboards, Bought = 25 keyboards, Sold = 18 keyboards. How many keyboards remain in Closing Stock?', a: '10 + 25 − 18 = 17 keyboards.' }
     ]
   },
   {
@@ -565,8 +820,35 @@ export const PREREQ_TOPICS = [
       }
     },
     shopStory: 'You are now ready! In Tally Prime Day 3, you will install Tally and create your first Company with Tamil Nadu selected for automatic GST.',
+    workedExamples: [
+      {
+        title: 'Sum 1: Intra-State Tax Invoice Calculation (TN → TN)',
+        problem: 'Alpha Fly Computer Education (Theni, TN) sells a Laptop worth ₹50,000 to a customer in Madurai (TN) with 18% GST. Calculate CGST, SGST, and Total Invoice Value.',
+        steps: [
+          'Step 1 (Same State → Split 18% GST 50/50): 9% CGST + 9% SGST',
+          'Step 2 (CGST @ 9%): ₹50,000 × 9% = ₹4,500',
+          'Step 3 (SGST @ 9%): ₹50,000 × 9% = ₹4,500',
+          'Step 4 (Final Bill): ₹50,000 + ₹4,500 + ₹4,500 = ₹59,000'
+        ],
+        answer: 'CGST = ₹4,500 | SGST = ₹4,500 | Total Bill = ₹59,000',
+        tamilNote: 'தமிழ்நாட்டிற்குள் விற்பதால் 18% GST பாதியாகப் பிரிந்து 9% CGST (₹4,500) + 9% SGST (₹4,500) ஆகும்.'
+      },
+      {
+        title: 'Sum 2: Inter-State Purchase + Input Tax Credit (ITC) Payable Sum',
+        problem: 'Shop bought 2 Monitors from Bengaluru (Karnataka) for ₹20,000 with 18% IGST. Later sold them in Tamil Nadu for ₹30,000 with 18% GST (9% CGST + 9% SGST). Find Net GST Payable to Government.',
+        steps: [
+          'Step 1 (Input GST paid on Purchase from KA): 18% IGST on ₹20,000 = ₹3,600 (ITC Credit)',
+          'Step 2 (Output GST collected on Sale in TN): 9% CGST ₹2,700 + 9% SGST ₹2,700 = ₹5,400',
+          'Step 3 (Net GST Payable = Output GST − Input ITC): ₹5,400 − ₹3,600 = ₹1,800'
+        ],
+        answer: 'Net GST Payable to Govt = ₹1,800 (₹3,600 already adjusted via ITC ✅)',
+        tamilNote: 'விற்பனையில் வாங்கிய ₹5,400 வரியிலிருந்து வாங்கும்போது கட்டிய ₹3,600 (ITC) கழித்து மீதி ₹1,800 மட்டும் அரசுக்குக் கட்ட வேண்டும்.'
+      }
+    ],
     quickPractice: [
-      { q: 'Shop collected ₹5,000 GST on sales and already paid ₹3,200 GST on purchases. How much GST is payable to the Government?', a: '₹5,000 − ₹3,200 = ₹1,800!' }
+      { q: 'Sum 1: Shop collected ₹5,000 GST on sales and already paid ₹3,200 GST on purchases. How much GST is payable to the Government?', a: '₹5,000 − ₹3,200 = ₹1,800!' },
+      { q: 'Sum 2: Sold ₹10,000 router within Tamil Nadu at 18% GST. Calculate CGST, SGST, and Total Bill.', a: 'CGST (9%) = ₹900, SGST (9%) = ₹900, Total Bill = ₹11,800.' },
+      { q: 'Sum 3: Sold ₹25,000 server from Tamil Nadu to Kerala at 18% GST. Does CGST/SGST apply or IGST? Calculate the tax amount.', a: 'IGST (18%) applies (Cross-state) = ₹25,000 × 18% = ₹4,500 (Total Bill ₹29,500).' }
     ]
   }
 ];

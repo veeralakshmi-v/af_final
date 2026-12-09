@@ -930,6 +930,71 @@ export const tallyDaysData = {
    - Create a test group "Temp Group" under Indirect Expenses.
    - Go to Gateway of Tally > Alter > Groups > select "Temp Group" > rename or press Alt + D then Y to delete.`,
     realWorldExample: `A computer education center wants separate tracking for Buildings, Office Equipment, and Depreciation alongside standard assets. By creating "Building" under Fixed Assets and "Office Equipment" under Primary (Nature: Assets), every asset and depreciation ledger rolls neatly into the Balance Sheet & P&L.`,
+    practicalSums: [
+      {
+        title: 'Group Sum 1: Classify Current Assets vs Current Liabilities',
+        problem: 'Alpha Fly Computer Education has: Petty Cash ₹2,500, SBI Current A/c ₹1,15,000, Customer Vetri School Due ₹22,000, Dell Supplier Due ₹45,000, and GST Payable ₹8,500. Map each Tally Group and find Totals.',
+        tallyPath: 'Current Assets (Cash / Bank / Debtors) vs Current Liabilities (Creditors / Taxes)',
+        steps: [
+          'Current Assets: Petty Cash (Cash-in-Hand ₹2,500) + SBI Current A/c (Bank Accounts ₹1,15,000) + Vetri School (Sundry Debtors ₹22,000) = ₹1,39,500',
+          'Current Liabilities: Dell Supplier (Sundry Creditors ₹45,000) + GST Payable (Duties & Taxes ₹8,500) = ₹53,500'
+        ],
+        answer: 'Total Current Assets = ₹1,39,500 | Total Current Liabilities = ₹53,500'
+      },
+      {
+        title: 'Group Sum 2: Separate Direct vs Indirect Expenses',
+        problem: 'Classify into Tally Groups and total: Inward Freight ₹3,200, Factory Wages ₹18,000, Office Rent ₹15,000, Staff Salary ₹28,000, and Advertisements ₹4,500.',
+        tallyPath: 'Direct Expenses (Trading A/c) vs Indirect Expenses (P&L A/c)',
+        steps: [
+          'Direct Expenses: Inward Freight ₹3,200 + Factory Wages ₹18,000 = ₹21,200',
+          'Indirect Expenses: Office Rent ₹15,000 + Staff Salary ₹28,000 + Advertisements ₹4,500 = ₹47,500'
+        ],
+        answer: 'Direct Expenses = ₹21,200 | Indirect Expenses = ₹47,500'
+      },
+      {
+        title: 'Group Sum 3: Banking, Deposits & Loans',
+        problem: 'Group these 4 accounts in Tally Prime: (a) HDFC Savings A/c ₹60,000, (b) Bank Overdraft Limit ₹35,000, (c) Security Deposit for Shop Rent ₹50,000, (d) Loan taken from Friend ₹40,000.',
+        tallyPath: 'Gateway of Tally > Masters > Create > Ledger > Under',
+        steps: [
+          '(a) HDFC Savings A/c → Bank Accounts (Sub-group of Current Assets)',
+          '(b) Bank Overdraft → Bank OD A/c (Sub-group of Loans Liability)',
+          '(c) Shop Rent Deposit → Deposits (Asset) (Sub-group of Current Assets)',
+          '(d) Loan from Friend → Unsecured Loans (Sub-group of Loans Liability)'
+        ],
+        answer: 'Assets = ₹1,10,000 (Bank + Deposit) | Loans Liability = ₹75,000 (OD + Unsecured)'
+      },
+      {
+        title: 'Group Sum 4: Fixed Assets vs Depreciation',
+        problem: 'Bought Office Computers ₹1,20,000 and Building ₹5,00,000. Yearly Depreciation charged on Computers is ₹12,000. Identify the Tally Group for each.',
+        tallyPath: 'Gateway of Tally > Create > Group / Ledger',
+        steps: [
+          'Office Computers → Fixed Assets (or custom Office Equipment under Primary -> Assets)',
+          'Building → Custom Group "Building" (Under: Fixed Assets)',
+          'Computer Depreciation Expense → Custom Group "Depreciation" (Under: Primary -> Expenses) or Indirect Expenses'
+        ],
+        answer: 'Total Gross Fixed Assets = ₹6,20,000 | Depreciation Expense = ₹12,000'
+      },
+      {
+        title: 'Group Sum 5: Statutory Duties & Taxes',
+        problem: 'Map these tax ledgers to the right Tally Group: CGST ₹4,500, SGST ₹4,500, TDS Payable ₹2,000, and Input IGST ₹3,000.',
+        tallyPath: 'Current Liabilities > Duties & Taxes',
+        steps: [
+          'All GST & TDS ledgers (CGST, SGST, IGST, TDS Payable) are grouped under: Duties & Taxes',
+          'Net Tax Liability = Output Taxes (₹4,500 + ₹4,500 + ₹2,000) − Input Tax Credit (₹3,000) = ₹8,000'
+        ],
+        answer: 'Group: Duties & Taxes (Net Tax Payable = ₹8,000)'
+      },
+      {
+        title: 'Group Sum 6: Direct Income vs Indirect Income',
+        problem: 'Alpha Fly Computer Education earned ₹2,40,000 from Computer Sales, ₹15,000 from Hardware Service Fees, ₹2,200 Bank Interest, and ₹6,000 Scrap Sale. Total Core vs Non-Core Income.',
+        tallyPath: 'Sales Accounts / Direct Incomes vs Indirect Incomes',
+        steps: [
+          'Computer Sales (Sales Accounts) = ₹2,40,000 + Hardware Service Fees (Direct Incomes) = ₹15,000 → Core Income = ₹2,55,000',
+          'Bank Interest + Scrap Sale (Indirect Incomes) = ₹2,200 + ₹6,000 = ₹8,200'
+        ],
+        answer: 'Core Sales & Direct Income = ₹2,55,000 | Indirect Incomes = ₹8,200'
+      }
+    ],
     handsOnTask: "View all 28 Pre-defined Groups in Chart of Accounts, then create 'Building' (Under: Fixed Assets), 'Office Equipment' (Under: Primary -> Assets), and 'Depreciation' (Under: Primary -> Expenses).",
     assignment: `Complete the Group Creation & Management tasks from the Tally Prime curriculum:
 1. Navigate to Gateway of Tally > Chart of Accounts > List of Masters > Groups and verify the 15 Primary Groups and 13 Sub-Groups.
@@ -1111,6 +1176,61 @@ export const tallyDaysData = {
    - Press F5 to switch between Ledger-wise and Group-wise views.
    - Confirm Total Debit = 4,07,500 and Total Credit = 4,07,500!`,
     realWorldExample: `When setting up Tally for a computer & software firm mid-year, the accountant creates Bank, Debtor, Creditor, Fixed Asset, Sales, Purchase, and Expense ledgers, enters existing Debit/Credit opening balances via Ledger Alteration, and presses F5 in Trial Balance to verify both columns tally exactly at ₹4,07,500.`,
+    practicalSums: [
+      {
+        title: 'Ledger Opening Sum 1: Find Missing Capital Balance',
+        problem: 'Assets entered: Punjab National Bank ₹35,000, SBI ₹40,000, Opening Stock ₹50,000, Building ₹75,000. Liabilities entered: Sona Enterprise ₹20,000, Education Loan ₹60,000. Find Owner’s Capital Opening Balance.',
+        tallyPath: 'Masters > Alter > Ledger > Capital A/c',
+        steps: [
+          'Step 1 (Total Debit Assets): ₹35,000 + ₹40,000 + ₹50,000 + ₹75,000 = ₹2,00,000 Dr',
+          'Step 2 (Known Credit Liabilities): ₹20,000 + ₹60,000 = ₹80,000 Cr',
+          'Step 3 (Capital = Total Assets − Liabilities): ₹2,00,000 − ₹80,000 = ₹1,20,000 Cr'
+        ],
+        answer: 'Capital Opening Balance = ₹1,20,000 Cr (Trial Balance totals ₹2,00,000)'
+      },
+      {
+        title: 'Ledger Opening Sum 2: Fix "Diff. in Opening Balances"',
+        problem: 'Total Debit Opening Balances = ₹3,40,000, while entered Credit Balances (Loans ₹90,000 + Creditors ₹50,000) equal only ₹1,40,000. Tally shows "Diff. in Opening Balances ₹2,00,000 Cr". Fix it.',
+        tallyPath: 'Display More Reports > Trial Balance (Press F5)',
+        steps: [
+          'Step 1 (Compare Totals): Debit ₹3,40,000 − Credit ₹1,40,000 = ₹2,00,000 Credit short',
+          'Step 2 (Enter Missing Owner Capital): Alter Capital A/c → Opening Balance = ₹2,00,000 Cr'
+        ],
+        answer: 'Enter Capital A/c ₹2,00,000 Cr → Trial Balance tallies at ₹3,40,000!'
+      },
+      {
+        title: 'Ledger Closing Sum 3: Customer (Debtor) Ledger Balance',
+        problem: 'National Pvt. Ltd. (Sundry Debtor) has Opening Balance ₹5,000 Dr. We sold software worth ₹45,000 on credit and received ₹32,000 by bank cheque. Find closing balance.',
+        tallyPath: 'Display More Reports > Account Books > Ledger > National Pvt. Ltd.',
+        steps: [
+          'Total Debits = ₹5,000 (Opening) + ₹45,000 (Credit Sales) = ₹50,000',
+          'Total Credits = ₹32,000 (Receipt via Bank)',
+          'Closing Balance = ₹50,000 − ₹32,000 = ₹18,000 Dr'
+        ],
+        answer: 'National Pvt. Ltd. Closing Balance = ₹18,000 Dr (Receivable)'
+      },
+      {
+        title: 'Ledger Closing Sum 4: Supplier (Creditor) Ledger Balance',
+        problem: 'Shivam Kumar (Sundry Creditor) has Opening Balance ₹32,000 Cr. Bought goods on credit ₹28,000, returned damaged goods ₹4,000 (Debit Note), and paid ₹25,000 via SBI. Find balance payable.',
+        tallyPath: 'Display More Reports > Account Books > Ledger > Shivam Kumar',
+        steps: [
+          'Total Credits (Payable) = ₹32,000 + ₹28,000 = ₹60,000 Cr',
+          'Total Debits (Paid / Returned) = ₹4,000 + ₹25,000 = ₹29,000 Dr',
+          'Net Balance = ₹60,000 − ₹29,000 = ₹31,000 Cr'
+        ],
+        answer: 'Shivam Kumar Closing Payable = ₹31,000 Cr'
+      },
+      {
+        title: 'Ledger Alteration Sum 5: Wrong Group Mistake Fix',
+        problem: 'Accountant mistakenly created "Office Printer ₹15,000" under "Purchase Accounts" instead of "Fixed Assets". What happens in Reports and how do you fix it?',
+        tallyPath: 'Gateway of Tally > Masters > Alter > Ledger > Office Printer',
+        steps: [
+          'Mistake Effect: P&L Net Profit drops wrongly by ₹15,000 and Fixed Assets in Balance Sheet is short by ₹15,000',
+          'Fix: Alter Ledger "Office Printer" → Change Under from Purchase Accounts to Fixed Assets → Press Ctrl + A'
+        ],
+        answer: 'Profit increases back by ₹15,000 and Fixed Assets shows ₹15,000 in Balance Sheet ✅'
+      }
+    ],
     handsOnTask: "Create all practice ledgers (Bank, Debtors, Creditors, Assets, Sales, Purchase, Expenses), enter their opening balances via Masters > Alter > Ledger, and confirm Trial Balance (F5) totals ₹4,07,500 Dr / ₹4,07,500 Cr.",
     assignment: `Complete the Tally Prime Ledger & Trial Balance Practice:
 1. View the 2 pre-defined ledgers (Cash & Profit & Loss Account) in Gateway of Tally > Chart of Accounts > Ledgers.
@@ -1220,6 +1340,39 @@ export const tallyDaysData = {
 5. Go to GOT -> click 'Balance Sheet' (B). Check that Liabilities and Assets sides match.
 6. Go to GOT -> Display More Reports -> Account Books -> Ledger -> select 'Cash' or 'SBI Bank' to view the full ledger statement.`,
     realWorldExample: `At the end of the month, the owner of Alpha Fly Traders wants to know if the business is profitable and how much money customers still owe. The accountant opens the Profit & Loss A/c to show ₹48,000 net profit, checks the Balance Sheet for total current assets, and opens Account Books -> Ledger -> 'Customer Murugan' to print an outstanding statement showing ₹10,000 due.`,
+    practicalSums: [
+      {
+        title: 'Report Sum 1: Compute Gross Profit & Net Profit Margin %',
+        problem: 'From P&L A/c: Sales ₹4,00,000, Purchases ₹2,20,000, Direct Wages ₹20,000, Office Rent ₹24,000, Salaries ₹56,000. Calculate Gross Profit, Net Profit, and Net Profit %.',
+        tallyPath: 'Gateway of Tally > Profit & Loss A/c (Press F12 for Percentages)',
+        steps: [
+          'Gross Profit = ₹4,00,000 − (₹2,20,000 + ₹20,000) = ₹1,60,000 (40% Gross Margin)',
+          'Net Profit = ₹1,60,000 − (₹24,000 + ₹56,000) = ₹80,000',
+          'Net Profit Margin % = (₹80,000 ÷ ₹4,00,000) × 100 = 20%'
+        ],
+        answer: 'Gross Profit = ₹1,60,000 | Net Profit = ₹80,000 (20%)'
+      },
+      {
+        title: 'Report Sum 2: Balance Sheet Equation Verification',
+        problem: 'Balance Sheet lists: Capital ₹3,00,000, Net Profit ₹80,000, Creditors ₹45,000, Fixed Assets ₹1,50,000, Closing Stock ₹95,000, Debtors ₹70,000, Cash & Bank ₹1,10,000. Verify both sides.',
+        tallyPath: 'Gateway of Tally > Balance Sheet > Press Alt + F1',
+        steps: [
+          'Liabilities Side = ₹3,00,000 + ₹80,000 + ₹45,000 = ₹4,25,000',
+          'Assets Side = ₹1,50,000 + ₹95,000 + ₹70,000 + ₹1,10,000 = ₹4,25,000'
+        ],
+        answer: 'Balance Sheet Matches at ₹4,25,000 = ₹4,25,000 ✅'
+      },
+      {
+        title: 'Report Sum 3: Day Book Cash vs Bank Audit',
+        problem: 'Day Book on 01-Apr shows: Cash Receipt ₹40,000, Cash Rent Paid ₹12,000, Bank Deposit (F4 Contra) ₹15,000, Bank Sales Receipt ₹25,000. Find Net Cash & Bank Increase for the day.',
+        tallyPath: 'Gateway of Tally > Day Book (Press F2 -> 01-Apr)',
+        steps: [
+          'Net Cash Change = +₹40,000 (Receipt) − ₹12,000 (Rent) − ₹15,000 (Deposited in Bank) = +₹13,000',
+          'Net Bank Change = +₹15,000 (Deposit) + ₹25,000 (Sales Receipt) = +₹40,000'
+        ],
+        answer: 'Cash up by ₹13,000 | Bank up by ₹40,000'
+      }
+    ],
     aiActivity: `AI Task: Give an AI-generated explanation of a sample financial report.
 
 Copy and paste this prompt into your AI Assistant:
@@ -1367,6 +1520,38 @@ Please complete the following 5 report analysis tasks based on your Tally Prime 
 4. Record transactions 1 to 10 using F4 (Contra), F5 (Payment), F6 (Receipt), F8 (Sales), and F9 (Purchase).
 5. Go to GOT -> Display More Reports -> Trial Balance and check the totals.`,
     realWorldExample: `A trading business launches in Theni. By setting up regional customer sub-groups and classifying expense ledgers under 'Indirect Expenses', the owner can see total sales vs regional sales instantly in the Profit & Loss report.`,
+    practicalSums: [
+      {
+        title: 'Mini Project Sum 1: Compute Final Cash & Bank Balances',
+        problem: 'Using the 10 Alpha Fly Traders transactions: Started with ₹2,00,000 cash, deposited ₹1,50,000, cash sales ₹15,000, deposited ₹5,000 cash; Bank paid ₹10,000 rent, received ₹15,000 from Murugan, paid ₹20,000 to Saraswathi, paid ₹8,500 salaries. Find Closing Cash & Bank.',
+        tallyPath: 'Display More Reports > Account Books > Cash/Bank Book(s)',
+        steps: [
+          'Closing Cash = ₹2,00,000 − ₹1,50,000 + ₹15,000 − ₹5,000 = ₹60,000 Dr',
+          'Closing Bank = ₹1,50,000 + ₹5,000 − ₹10,000 + ₹15,000 − ₹20,000 − ₹8,500 = ₹1,31,500 Dr'
+        ],
+        answer: 'Closing Cash = ₹60,000 | Closing Bank = ₹1,31,500'
+      },
+      {
+        title: 'Mini Project Sum 2: Customer Murugan & Supplier Saraswathi Balances',
+        problem: 'Sold ₹25,000 to Murugan & received ₹15,000. Purchased ₹40,000 from Saraswathi & paid ₹20,000. Find closing balances.',
+        tallyPath: 'Display More Reports > Statements of Accounts > Outstandings',
+        steps: [
+          'Murugan (Debtor) = ₹25,000 − ₹15,000 = ₹10,000 Dr (Receivable)',
+          'Saraswathi (Creditor) = ₹40,000 − ₹20,000 = ₹20,000 Cr (Payable)'
+        ],
+        answer: 'Murugan Due = ₹10,000 Dr | Saraswathi Payable = ₹20,000 Cr'
+      },
+      {
+        title: 'Mini Project Sum 3: Verify Mini Project Trial Balance Total',
+        problem: 'From all 10 transactions, sum all closing Debit balances and Credit balances to predict the exact Trial Balance total in Tally.',
+        tallyPath: 'Gateway of Tally > Display More Reports > Trial Balance (Press F5)',
+        steps: [
+          'Debits: Cash ₹60,000 + Bank ₹1,31,500 + Murugan ₹10,000 + Purchases ₹40,000 + Rent ₹10,000 + Salaries ₹8,500 = ₹2,60,000',
+          'Credits: Capital ₹2,00,000 + Saraswathi ₹20,000 + Sales (₹15,000 + ₹25,000) ₹40,000 = ₹2,60,000'
+        ],
+        answer: 'Trial Balance Tallies at ₹2,60,000 = ₹2,60,000 ✅'
+      }
+    ],
     aiActivity: `AI Challenge: 10 Intentionally Confusing Transactions:
 Copy and paste this prompt template into your AI Assistant:
 ---
@@ -1467,6 +1652,40 @@ Present the transactions as a challenge, wait for my voucher choices (F4, F5, F6
 2. Sales Return: Press Alt+F6. Debit Sales Returns, Credit Customer.
 3. Depreciation: Press F7. Debit Depreciation, Credit Computer A/c.`,
     realWorldExample: `A trading store records all sales, purchases, and returns. By using Contra for deposits and Journal for monthly laptop depreciation, the Balance Sheet stays perfectly balanced.`,
+    practicalSums: [
+      {
+        title: 'Mixed Practice Sum 1: Net Purchases & Net Sales After Returns',
+        problem: 'Total Purchases = ₹1,25,000, Purchase Return (Alt+F5 Debit Note) = ₹3,500. Total Sales = ₹1,56,000, Sales Return (Alt+F6 Credit Note) = ₹2,000. Calculate Net Purchases & Net Sales.',
+        tallyPath: 'Profit & Loss A/c (Alt+F1 Detailed)',
+        steps: [
+          'Net Purchases = ₹1,25,000 − ₹3,500 = ₹1,21,500',
+          'Net Sales = ₹1,56,000 − ₹2,000 = ₹1,54,000'
+        ],
+        answer: 'Net Purchases = ₹1,21,500 | Net Sales = ₹1,54,000'
+      },
+      {
+        title: 'Mixed Practice Sum 2: Bank-to-Bank & Petty Cash Contra Flow',
+        problem: 'SBI Bank has ₹3,50,000. Transferred ₹1,00,000 from SBI to HDFC (F4 Contra), then withdrew ₹12,000 from HDFC for Petty Cash (F4 Contra). Find SBI, HDFC & Petty Cash.',
+        tallyPath: 'Gateway of Tally > Vouchers > F4 Contra',
+        steps: [
+          'SBI Bank = ₹3,50,000 − ₹1,00,000 = ₹2,50,000',
+          'HDFC Bank = ₹1,00,000 − ₹12,000 = ₹88,000',
+          'Petty Cash = +₹12,000'
+        ],
+        answer: 'SBI ₹2,50,000 | HDFC ₹88,000 | Petty Cash ₹12,000 (Total Cash+Bank remains ₹3,50,000 ✅)'
+      },
+      {
+        title: 'Mixed Practice Sum 3: Fixed Asset Credit Purchase vs Depreciation',
+        problem: 'Bought Office Laptops ₹45,000 on credit from Dell India Ltd. At month-end, charged ₹4,500 depreciation. Pass both F7 Journal amounts & find Net Laptop Asset Value.',
+        tallyPath: 'Gateway of Tally > Vouchers > F7 Journal',
+        steps: [
+          'Entry 1 (F7): Office Laptops Dr ₹45,000 | Cr Dell India Ltd ₹45,000',
+          'Entry 2 (F7): Depreciation A/c Dr ₹4,500 | Cr Office Laptops ₹4,500',
+          'Net Asset Value = ₹45,000 − ₹4,500 = ₹40,500'
+        ],
+        answer: 'Net Office Laptops Asset Value = ₹40,500 | Depreciation Expense = ₹4,500'
+      }
+    ],
     aiActivity: `AI Challenge - 10 Intentionally Confusing Transactions:
 Copy and paste this prompt:
 ---

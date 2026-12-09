@@ -167,6 +167,7 @@ export default function TallyCourseDay({
   const [reflectionChecks, setReflectionChecks] = useState({});
   const [f11Toggles, setF11Toggles] = useState({ 0: true, 1: true, 2: true });
   const [revealedJournals, setRevealedJournals] = useState({});
+  const [revealedSums, setRevealedSums] = useState({});
   const [groupFilter, setGroupFilter] = useState('all');
 
   // Sync tab with external prop
@@ -182,6 +183,7 @@ export default function TallyCourseDay({
     setQuizSelected({});
     setQuizChecked({});
     setReflectionChecks({});
+    setRevealedSums({});
     setFeedbackError(false);
     setIsSubmittedSuccess(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -716,6 +718,36 @@ export default function TallyCourseDay({
                       );
                     }
 
+                    if (sec.type === 'practical_sums') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#2563eb'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+                            <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                            <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', fontSize: '0.74rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+                              Worked Sums
+                            </span>
+                          </div>
+                          {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+                          <div style={{ display: 'grid', gap: '0.85rem' }}>
+                            {(sec.sums || []).map((sm, smIdx) => (
+                              <div key={smIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.95rem 1.1rem' }}>
+                                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#1e40af', marginBottom: '0.3rem' }}>{sm.title}</div>
+                                <div style={{ fontSize: '0.88rem', color: '#0f172a', fontWeight: 600, marginBottom: '0.5rem', lineHeight: 1.5 }}>{sm.problem}</div>
+                                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.55rem 0.75rem', marginBottom: '0.5rem' }}>
+                                  {(sm.steps || []).map((st, stI) => (
+                                    <div key={stI} style={{ fontSize: '0.83rem', color: '#334155', lineHeight: 1.5, marginBottom: stI < sm.steps.length - 1 ? '0.25rem' : 0 }}>• {st}</div>
+                                  ))}
+                                </div>
+                                <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.45rem 0.75rem', fontSize: '0.85rem', color: '#065f46', fontWeight: 800 }}>
+                                  ✅ Answer: {sm.answer}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+
                     if (sec.type === 'comparison') {
                       return (
                         <div key={idx} style={{ background: sec.bgColor || 'white', border: `1px solid ${sec.color}25`, borderRadius: '14px', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
@@ -755,6 +787,40 @@ export default function TallyCourseDay({
                 </div>
               )}
             </div>
+
+            {/* Worked Practical Example Sums (Preview of first 2 solved sums on Visual Concept tab) */}
+            {Array.isArray(dayData.practicalSums) && dayData.practicalSums.length > 0 && (
+              <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #2563eb', borderRadius: '14px', padding: '1.35rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(15,23,42,0.03)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.85rem' }}>
+                  <h3 style={{ margin: 0, color: '#0f172a', fontSize: '1.1rem', fontWeight: 800 }}>
+                    🧮 Practical Example Sums (Worked Step-by-Step)
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => handleTabChange('practical')}
+                    style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '4px 11px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer' }}
+                  >
+                    Practice All {dayData.practicalSums.length} Sums →
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gap: '0.8rem' }}>
+                  {dayData.practicalSums.slice(0, 2).map((sum, sIdx) => (
+                    <div key={sIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.95rem 1.05rem' }}>
+                      <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#1e40af', marginBottom: '0.3rem' }}>{sum.title}</div>
+                      <div style={{ fontSize: '0.88rem', color: '#0f172a', fontWeight: 600, marginBottom: '0.5rem', lineHeight: 1.5 }}>{sum.problem}</div>
+                      <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.5rem 0.75rem', marginBottom: '0.5rem' }}>
+                        {(sum.steps || []).map((st, stI) => (
+                          <div key={stI} style={{ fontSize: '0.83rem', color: '#334155', lineHeight: 1.5, marginBottom: stI < sum.steps.length - 1 ? '0.2rem' : 0 }}>• {st}</div>
+                        ))}
+                      </div>
+                      <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.42rem 0.75rem', fontSize: '0.85rem', color: '#065f46', fontWeight: 800 }}>
+                        ✅ {sum.answer}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Real World Example */}
             <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '2rem' }}>
@@ -939,6 +1005,103 @@ export default function TallyCourseDay({
                                   {item.narration}
                                 </div>
                               )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Practical Example & Practice Sums */}
+            {Array.isArray(dayData.practicalSums) && dayData.practicalSums.length > 0 && (
+              <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #2563eb', borderRadius: '16px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem', paddingBottom: '0.85rem', borderBottom: '1px solid #e2e8f0' }}>
+                  <div>
+                    <h3 style={{ margin: 0, color: '#0f172a', fontSize: '1.15rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      🧮 Practical Example Sums ({dayData.practicalSums.length} Sums)
+                    </h3>
+                    <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.86rem' }}>
+                      Work out these {dayData.practicalSums.length} practical Tally sums step-by-step, then click &ldquo;Show Solution&rdquo; to check your answer.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const allOpen = dayData.practicalSums.every((_, i) => revealedSums[i]);
+                      if (allOpen) {
+                        setRevealedSums({});
+                      } else {
+                        const next = {};
+                        dayData.practicalSums.forEach((_, i) => { next[i] = true; });
+                        setRevealedSums(next);
+                      }
+                    }}
+                    style={{
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
+                      color: '#1d4ed8',
+                      borderRadius: '8px',
+                      padding: '6px 12px',
+                      fontSize: '0.8rem',
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {dayData.practicalSums.every((_, i) => revealedSums[i]) ? 'Hide All Solutions' : 'Show All Solutions'}
+                  </button>
+                </div>
+
+                <div style={{ display: 'grid', gap: '0.8rem' }}>
+                  {dayData.practicalSums.map((sum, sIdx) => {
+                    const isShown = !!revealedSums[sIdx];
+                    return (
+                      <div key={sIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.95rem 1.05rem' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: '1 1 320px' }}>
+                            <span style={{ background: '#2563eb', color: '#ffffff', fontSize: '0.75rem', fontWeight: 800, padding: '2px 8px', borderRadius: '6px', flexShrink: 0, marginTop: '2px' }}>
+                              Sum {sIdx + 1}
+                            </span>
+                            <div>
+                              <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.2rem' }}>{sum.title}</div>
+                              <div style={{ fontSize: '0.89rem', color: '#334155', lineHeight: 1.5 }}>{sum.problem}</div>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setRevealedSums(prev => ({ ...prev, [sIdx]: !prev[sIdx] }))}
+                            style={{
+                              background: isShown ? '#e2e8f0' : '#0f172a',
+                              color: isShown ? '#334155' : '#ffffff',
+                              border: 'none',
+                              borderRadius: '7px',
+                              padding: '5px 11px',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              flexShrink: 0
+                            }}
+                          >
+                            {isShown ? 'Hide Solution' : 'Show Solution'}
+                          </button>
+                        </div>
+
+                        {isShown && (
+                          <div style={{ marginTop: '0.7rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
+                            {sum.tallyPath && (
+                              <div style={{ display: 'inline-block', background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.75rem', padding: '3px 8px', borderRadius: '6px', marginBottom: '0.45rem' }}>
+                                📍 {sum.tallyPath}
+                              </div>
+                            )}
+                            <div style={{ display: 'grid', gap: '0.25rem', marginBottom: '0.5rem' }}>
+                              {(sum.steps || []).map((st, stI) => (
+                                <div key={stI} style={{ fontSize: '0.84rem', color: '#334155', lineHeight: 1.5 }}>• {st}</div>
+                              ))}
+                            </div>
+                            <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.45rem 0.75rem', fontSize: '0.86rem', color: '#065f46', fontWeight: 800 }}>
+                              ✅ {sum.answer}
                             </div>
                           </div>
                         )}

@@ -421,7 +421,56 @@ export default function BeforeTallyModule({
         </div>
       )}
 
-      {/* QUICK 2-QUESTION PRACTICE CHECK */}
+      {/* PRACTICAL EXAMPLE SUMS (SOLVED STEP-BY-STEP) */}
+      {Array.isArray(topic.workedExamples) && topic.workedExamples.length > 0 && (
+        <div style={{
+          background: '#ffffff',
+          border: '1px solid #cbd5e1',
+          borderTop: '4px solid #2563eb',
+          borderRadius: '14px',
+          padding: '1.25rem',
+          marginBottom: '1.65rem',
+          boxShadow: '0 4px 12px rgba(15,23,42,0.03)'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.9rem' }}>
+            <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              🧮 Practical Example Sums ({topic.workedExamples.length} Solved Sums)
+            </h3>
+            <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', fontSize: '0.74rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+              Step-by-Step Worked Examples
+            </span>
+          </div>
+          <div style={{ display: 'grid', gap: '0.9rem' }}>
+            {topic.workedExamples.map((sum, sIdx) => (
+              <div key={sIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem 1.15rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#1e40af', marginBottom: '0.35rem' }}>
+                  {sum.title}
+                </div>
+                <p style={{ margin: '0 0 0.65rem 0', fontSize: '0.9rem', color: '#0f172a', fontWeight: 600, lineHeight: 1.55 }}>
+                  <strong>Question:</strong> {sum.problem}
+                </p>
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.65rem 0.85rem', marginBottom: '0.6rem' }}>
+                  {(sum.steps || []).map((stepLine, stIdx) => (
+                    <div key={stIdx} style={{ fontSize: '0.86rem', color: '#334155', lineHeight: 1.55, marginBottom: stIdx < sum.steps.length - 1 ? '0.3rem' : 0 }}>
+                      • {stepLine}
+                    </div>
+                  ))}
+                </div>
+                <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.5rem 0.8rem', fontSize: '0.88rem', color: '#065f46', fontWeight: 800 }}>
+                  ✅ Answer: {sum.answer}
+                </div>
+                {showTamil && sum.tamilNote && (
+                  <div style={{ marginTop: '0.5rem', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', padding: '0.45rem 0.75rem', fontSize: '0.84rem', color: '#78350f', fontWeight: 600 }}>
+                    <strong>தமிழ் குறிப்பு:</strong> {sum.tamilNote}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* QUICK PRACTICE SUMS */}
       {Array.isArray(topic.quickPractice) && topic.quickPractice.length > 0 && (
         <div style={{
           background: '#ffffff',
@@ -431,9 +480,36 @@ export default function BeforeTallyModule({
           padding: '1.25rem',
           marginBottom: '1.65rem'
         }}>
-          <h3 style={{ margin: '0 0 0.85rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ClipboardCheck size={19} color="#d97706" /> ✍️ Quick Practice Check
-          </h3>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.85rem' }}>
+            <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ClipboardCheck size={19} color="#d97706" /> ✍️ Try Yourself — Practice Sums ({topic.quickPractice.length} Questions)
+            </h3>
+            <button
+              type="button"
+              onClick={() => {
+                const allShown = topic.quickPractice.every((_, idx) => revealedPractice[idx]);
+                if (allShown) {
+                  setRevealedPractice({});
+                } else {
+                  const next = {};
+                  topic.quickPractice.forEach((_, idx) => { next[idx] = true; });
+                  setRevealedPractice(next);
+                }
+              }}
+              style={{
+                background: '#fffbeb',
+                color: '#92400e',
+                border: '1px solid #fcd34d',
+                borderRadius: '8px',
+                padding: '4px 10px',
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
+            >
+              {topic.quickPractice.every((_, idx) => revealedPractice[idx]) ? 'Hide All Answers' : 'Show All Answers'}
+            </button>
+          </div>
           <div style={{ display: 'grid', gap: '0.75rem' }}>
             {topic.quickPractice.map((pq, pIdx) => {
               const shown = !!revealedPractice[pIdx];
