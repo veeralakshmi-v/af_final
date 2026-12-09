@@ -158,7 +158,7 @@ export default function TallyCourseDay({
   };
   const displayDayBadge = dayBadgeMap[effectiveDayId] || effectiveDayId;
 
-  const normalizeTab = (t) => (!t || t === 'ai_activity' ? 'overview' : t);
+  const normalizeTab = (t) => (!t || t === 'ai_activity' || (effectiveDayId === 'day1' && t === 'assignment') ? 'overview' : t);
   const [activeTab, setActiveTab] = useState(normalizeTab(propActiveTab));
   
   // Interactive Quiz States
@@ -301,13 +301,21 @@ export default function TallyCourseDay({
 
       {/* Visual Tab Switcher Strip */}
       <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '1.5rem', background: '#ffffff', padding: '0.6rem', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(15,23,42,0.03)' }}>
-        {[
-          { id: 'overview', label: '1. Visual Concept' },
-          { id: 'practical', label: '2. Tally Practical' },
-          { id: 'assignment', label: '3. Assignment' },
-          { id: 'quiz', label: '4. Quick Quiz' },
-          { id: 'reflection', label: '5. Self Check' }
-        ].map((tabItem) => {
+        {(effectiveDayId === 'day1'
+          ? [
+              { id: 'overview', label: '1. Visual Concept' },
+              { id: 'practical', label: '2. Tally Practical' },
+              { id: 'quiz', label: '3. Quick Quiz' },
+              { id: 'reflection', label: '4. Self Check' }
+            ]
+          : [
+              { id: 'overview', label: '1. Visual Concept' },
+              { id: 'practical', label: '2. Tally Practical' },
+              { id: 'assignment', label: '3. Assignment' },
+              { id: 'quiz', label: '4. Quick Quiz' },
+              { id: 'reflection', label: '5. Self Check' }
+            ]
+        ).map((tabItem) => {
           const isAct = activeTab === tabItem.id;
           return (
             <button
@@ -787,8 +795,8 @@ export default function TallyCourseDay({
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
               <button className="btn btn-outline" onClick={() => handleTabChange('overview')}>Back</button>
-              <button className="btn btn-primary" onClick={() => handleTabChange('assignment')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                Proceed to Assignment <ArrowRight size={16} />
+              <button className="btn btn-primary" onClick={() => handleTabChange(effectiveDayId === 'day1' ? 'quiz' : 'assignment')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                {effectiveDayId === 'day1' ? 'Take Quick Quiz' : 'Proceed to Assignment'} <ArrowRight size={16} />
               </button>
             </div>
           </motion.div>
@@ -1082,7 +1090,7 @@ export default function TallyCourseDay({
             </div>
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
-              <button className="btn btn-outline" onClick={() => handleTabChange('assignment')}>Back</button>
+              <button className="btn btn-outline" onClick={() => handleTabChange(effectiveDayId === 'day1' ? 'practical' : 'assignment')}>Back</button>
               <button className="btn btn-primary" onClick={() => handleTabChange('reflection')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 Proceed to Self Check <ArrowRight size={16} />
               </button>

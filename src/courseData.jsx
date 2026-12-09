@@ -687,7 +687,6 @@ export const tallyCourseData = [
         items: [
           { id: 'overview', label: 'Overview & Concept', icon: <BookOpen size={18} /> },
           { id: 'practical', label: 'Tally Practical & 30 Journal Qs', icon: <Play size={18} /> },
-          { id: 'assignment', label: 'Assignment (Journal Entries)', icon: <FileText size={18} /> },
           { id: 'quiz', label: 'Quick Quiz', icon: <CheckCircle size={18} /> },
           { id: 'reflection', label: 'Self Check', icon: <CheckCircle size={18} /> },
         ]
