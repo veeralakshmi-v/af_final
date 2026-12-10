@@ -761,6 +761,22 @@ export default function TallyCourseDay({
                       );
                     }
 
+                    if (sec.type === 'image_card') {
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: `4px solid ${sec.color || '#059669'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                          <h4 style={{ margin: '0 0 0.45rem 0', color: '#0f172a', fontWeight: 900, fontSize: '1.12rem' }}>{sec.title}</h4>
+                          {sec.subtitle && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.88rem', lineHeight: 1.55 }}>{sec.subtitle}</p>}
+                          <div style={{ display: 'flex', justifyContent: 'center', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.85rem' }}>
+                            <img
+                              src={sec.image}
+                              alt={sec.alt || sec.title}
+                              style={{ maxWidth: '580px', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: '0 6px 18px rgba(15,23,42,0.08)', display: 'block' }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    }
+
                     if (sec.type === 'tally_gst_reports_menu') {
                   const allItems = (sec.menuGroups || []).flatMap(grp => grp.items || []);
                   const activeItem = allItems.find(it => it.id === selectedGstMenu) || allItems.find(it => it.id === sec.defaultSelected) || allItems[0];

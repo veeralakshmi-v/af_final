@@ -1,4 +1,6 @@
 // Detailed 41-day course database for the Complete Accounting Practice course
+import gstSetupGuideImg from '../../assets/tally_day24_gst_setup_guide.jpg';
+
 export const tallyDaysData = {
   day1: {
     title: "Intro to Tally & History, Setup & Company Creation",
@@ -4503,6 +4505,14 @@ Please provide a detailed classification table:
         icon: 'CheckCircle2',
         color: '#7c3aed',
         bgColor: 'rgba(124, 58, 237, 0.03)'
+      },
+      {
+        type: 'image_card',
+        title: '5. Quick 3-Step Visual Guide: GST Setup in TallyPrime',
+        subtitle: 'Save and refer to this 3-step infographic while enabling F11 GST, setting HSN/SAC rates (Alt+G), and creating CGST / SGST / IGST ledgers:',
+        color: '#059669',
+        image: gstSetupGuideImg,
+        alt: 'GST Setup in TallyPrime - Quick 3-Step Configuration Guide'
       }
     ],
     demonstration: `Step-by-Step GST Setup Blueprint in Tally Prime:
