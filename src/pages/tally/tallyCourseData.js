@@ -3951,9 +3951,9 @@ Part 3: Financial & Managerial Deliverables
       },
       {
         type: 'tally_path_cards',
-        title: '4. Types of GST (CGST, SGST, IGST & UTGST)',
+        title: '4. Types of GST (CGST, SGST, IGST, UTGST & GST Cess)',
         color: '#7c3aed',
-        summary: 'India uses 4 GST tax heads depending on whether the transaction is within the same state, between two states, or inside a Union Territory:',
+        summary: 'India uses 4 main GST tax heads plus GST Compensation Cess on specific luxury and demerit goods:',
         cards: [
           {
             heading: 'CGST (Central GST)',
@@ -3978,6 +3978,12 @@ Part 3: Financial & Managerial Deliverables
             path: '50% Share → Union Territory',
             desc: 'Replaces SGST inside UTs without legislature (Chandigarh, Ladakh, Andaman). Paired 50:50 with CGST.',
             accent: '#7c3aed'
+          },
+          {
+            heading: 'GST Cess (Compensation Cess)',
+            path: 'Extra Tax Over 28% GST',
+            desc: 'Extra tax charged on luxury & demerit goods (SUVs/Cars, Aerated Drinks, Coal, Tobacco) — e.g. 28% GST + 15% Cess. In Tally, created under Duties & Taxes → GST → Cess.',
+            accent: '#dc2626'
           }
         ]
       },
