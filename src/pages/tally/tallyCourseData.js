@@ -4061,6 +4061,128 @@ Part 3: Financial & Managerial Deliverables
         subtitle: 'Test any Taxable Value, State Route, and GST Slab — or compare Buy vs Sell ITC live below:'
       }
     ],
+    gstFormsSections: [
+      {
+        type: 'tally_table',
+        title: '1. Concept of Taxable Supply & Its 5 Types under GST',
+        path: 'Taxable vs Nil-Rated vs Exempt vs Zero-Rated vs Non-GST',
+        subtitle: 'Not every product or service is taxed the same way in Tally Prime. Knowing these 5 supply types prevents billing and ITC mistakes:',
+        color: '#2563eb',
+        headers: ['Supply Type', 'GST Charged?', 'ITC Allowed?', 'Meaning', 'Real Examples'],
+        rows: [
+          ['1. Taxable Supply', 'Yes (5% / 12% / 18% / 28%)', 'Yes ✅', 'Standard goods & services liable to GST.', 'Laptops, Printers, Monitors, Software Services'],
+          ['2. Nil-Rated Supply', '0% Rate in Tariff', 'No ❌', 'Goods taxable at 0% GST rate under GST law.', 'Fresh Milk, Salt, Grains, Unpacked Rice/Wheat'],
+          ['3. Exempt Supply', 'No (Govt Notification)', 'No ❌', 'Supplies specifically exempted by Govt notice.', 'School Education, Healthcare, Public Library'],
+          ['4. Zero-Rated Supply', '0% on Export / SEZ', 'Yes ✅ (Refund)', 'Exports outside India or supplies to SEZ units.', 'Exporting Software to USA or Laptop to SEZ'],
+          ['5. Non-GST Supply', 'Outside GST Act', 'No ❌', 'Items still taxed under old State VAT / Excise.', 'Petrol, Diesel, Alcohol, Natural Gas, Electricity']
+        ]
+      },
+      {
+        type: 'comparison',
+        title: '2. Bundled Taxable Supplies: Composite vs Mixed Supply',
+        leftTitle: 'Composite Supply (Natural Bundle → Principal Rate)',
+        leftDesc: '• Items naturally sold together in daily business (cannot separate easily).\n• Entire bill takes the GST rate of the MAIN (Principal) item.\n• Example: Selling Laptop (18% GST) + Laptop Bag + Charger together as a single pack → Whole bundle taxed at 18%!',
+        rightTitle: 'Mixed Supply (Artificial Gift Combo → Highest Rate)',
+        rightDesc: '• Unrelated items packed together for one combined price.\n• Entire combo takes the HIGHEST GST rate among the items.\n• Example: Gift hamper with Diary (12%), Pen (18%), and Chocolate/Aerated Drink (28%) → Entire combo taxed at 28%!',
+        icon: 'Briefcase',
+        color: '#7c3aed',
+        bgColor: 'rgba(124, 58, 237, 0.03)'
+      },
+      {
+        type: 'gstin_anatomy',
+        title: '3. GST Registration & 15-Digit GSTIN Structure (Interactive Explorer)',
+        subtitle: 'Click or type any 15-character GSTIN below to decode its State Code, Business PAN, Entity Number, and Checksum Digit:'
+      },
+      {
+        type: 'comparison',
+        title: '4. GST Registration Types: Regular vs Composition Scheme',
+        leftTitle: 'Regular Taxpayer (Standard Registration)',
+        leftDesc: '• Mandatory above ₹40L (Goods) / ₹20L (Services) or Inter-State sales.\n• Collects GST on Tax Invoices & claims full Input Tax Credit (ITC).\n• Files monthly/quarterly GSTR-1 & GSTR-3B returns.',
+        rightTitle: 'Composition Taxpayer (Small Business Scheme)',
+        rightDesc: '• Optional for small local shops with turnover up to ₹1.5 Crore (Services ₹50L).\n• Cannot charge GST on customer bills (issues "Bill of Supply") & NO ITC.\n• Pays low flat rate (1% Traders, 5% Restaurants) via CMP-08 + annual GSTR-4.',
+        icon: 'RefreshCw',
+        color: '#059669',
+        bgColor: 'rgba(5, 150, 105, 0.03)'
+      },
+      {
+        type: 'tally_path_cards',
+        title: '5. Monthly GST Return Workflow: GSTR-1 → GSTR-2B → GSTR-3B',
+        color: '#059669',
+        summary: 'Every regular registered business follows this 3-step cycle each month directly from Tally Prime (Display More Reports > GST Reports):',
+        cards: [
+          {
+            heading: 'Step 1: GSTR-1 (Outward Sales)',
+            path: 'Due: 11th of Next Month (Monthly)',
+            desc: 'Reports ALL Sales invoices (B2B + B2C) & Credit/Debit Notes. No tax payment happens in GSTR-1 — it only uploads sales bills.',
+            accent: '#2563eb'
+          },
+          {
+            heading: 'Step 2: GSTR-2A / GSTR-2B (Purchases & ITC)',
+            path: 'Auto-Drafted on 14th (Read-Only)',
+            desc: 'When your suppliers file their GSTR-1, your eligible Input Tax Credit appears automatically in GSTR-2B so you verify ITC before paying.',
+            accent: '#7c3aed'
+          },
+          {
+            heading: 'Step 3: GSTR-3B (Summary & Tax Payment)',
+            path: 'Due: 20th of Next Month',
+            desc: 'Monthly summary declaring Total Output Tax − Eligible ITC (from GSTR-2B) and paying the Net Cash GST to Government!',
+            accent: '#059669'
+          }
+        ]
+      },
+      {
+        type: 'tally_table',
+        title: '6. Complete GST Return Forms Guide (GSTR-1 to GSTR-11 & CMP-08)',
+        path: 'GST Portal Forms & Purpose (எதற்காகப் பயன்படும்?)',
+        subtitle: 'Complete reference of all 14 GST Return & Payment forms used across Regular, Composition, E-Commerce, TDS, and Annual compliance:',
+        color: '#f59e0b',
+        headers: ['Form', 'Purpose (எதற்காகப் பயன்படும்?)', 'Who Files It?', 'Frequency / Due Date'],
+        rows: [
+          ['GSTR-1', 'Sales Details (விற்பனை விவரம்)', 'Regular Registered Taxpayers', 'Monthly (11th) / Quarterly (13th)'],
+          ['GSTR-2A', 'Purchase Details – Auto-drafted (கொள்முதல் விவரம் - தானாக)', 'Regular Taxpayers (Read-Only Live)', 'Dynamic / Auto-updated continuously'],
+          ['GSTR-2B', 'ITC Details – Auto-drafted (உள்ளீட்டு வரி வரவு விவரம்)', 'Regular Taxpayers (Read-Only ITC)', 'Monthly Static Statement (14th)'],
+          ['GSTR-3B', 'GST Summary & Tax Payment (GST சுருக்கம் & வரி செலுத்துதல்)', 'Regular Registered Taxpayers', 'Monthly (20th) / QRMP (22nd or 24th)'],
+          ['GSTR-4', 'Composition Taxpayer Annual Return (கலவை வரி ஆண்டு கணக்கு)', 'Composition Scheme Dealers', 'Annually (30th April)'],
+          ['CMP-08', 'Composition Taxpayer Tax Payment Statement (வரி கட்டும் அறிக்கை)', 'Composition Scheme Dealers', 'Quarterly (18th of next month)'],
+          ['GSTR-5', 'Non-Resident Taxpayer (வெளிநாட்டு வரி செலுத்துவோர்)', 'Non-Resident Foreign Taxable Persons', 'Monthly (13th / within 7 days of validity)'],
+          ['GSTR-6', 'Input Service Distributor - ISD (உள்ளீட்டு சேவை விநியோகஸ்தர்)', 'ISD Head Offices distributing ITC', 'Monthly (13th of next month)'],
+          ['GSTR-7', 'GST TDS Deductors (GST TDS பிடித்தம் செய்வோர்)', 'Govt Departments / PSUs deducting TDS', 'Monthly (10th of next month)'],
+          ['GSTR-8', 'E-commerce Operators (மின்-வணிக தளங்கள் - TCS)', 'Online Marketplaces (Amazon, Flipkart)', 'Monthly (10th of next month)'],
+          ['GSTR-9', 'Annual GST Return (ஆண்டு GST கணக்கு)', 'Regular Taxpayers (Turnover > ₹2 Cr)', 'Annually (31st December)'],
+          ['GSTR-9C', 'Reconciliation Statement (கணக்கு ஒப்பீட்டு அறிக்கை)', 'Taxpayers with Turnover > ₹5 Crore', 'Annually (31st December)'],
+          ['GSTR-10', 'Final Return (இறுதி கணக்கு)', 'Businesses cancelling/surrendering GSTIN', 'Once (Within 3 months of cancellation)'],
+          ['GSTR-11', 'UIN Holders (UIN வைத்திருப்போர்)', 'Foreign Embassies / UN Bodies (Tax Refund)', 'Monthly / Quarterly (28th)']
+        ]
+      },
+      {
+        type: 'practical_sums',
+        title: '7. Worked Sums: Taxable Type, GSTR-1 & GSTR-3B Filing Calculation',
+        subtitle: 'See how real monthly sales and purchases flow from GSTR-1 and GSTR-2B into GSTR-3B Tax Payment:',
+        color: '#059669',
+        sums: [
+          {
+            title: 'Sum 1: Prepare Monthly GSTR-1 Total vs Exempt Sales',
+            problem: 'In April, Alpha Fly Traders sold: Laptops (18% Taxable) ₹2,00,000, Fresh Milk/Books (Exempt/Nil) ₹15,000, and Exported Software (Zero-Rated) ₹50,000. Find GSTR-1 Output GST.',
+            steps: [
+              'Taxable Supply ₹2,00,000 @ 18% GST = ₹36,000 Output GST.',
+              'Exempt/Nil Supply ₹15,000 → ₹0 GST (reported separately in GSTR-1 Exempt table).',
+              'Zero-Rated Export ₹50,000 → ₹0 tax charged (reported in Export table; ITC eligible).'
+            ],
+            answer: 'GSTR-1 Total Outward Turnover = ₹2,65,000 | Output Tax Liability = ₹36,000'
+          },
+          {
+            title: 'Sum 2: Compute GSTR-3B Net Cash Payable Using GSTR-2B ITC',
+            problem: 'From Sum 1, GSTR-1 Output GST is ₹36,000. Your GSTR-2B auto-drafted statement shows ₹24,500 eligible Input Tax Credit from suppliers (plus ₹2,000 non-GST diesel bill). Find GSTR-3B Cash Payable.',
+            steps: [
+              'Output Tax (from GSTR-1) = ₹36,000.',
+              'Eligible ITC (from GSTR-2B) = ₹24,500 (Non-GST Diesel ₹2,000 is NOT eligible for GST ITC!).',
+              'GSTR-3B Net Cash Payable = ₹36,000 − ₹24,500 = ₹11,500.'
+            ],
+            answer: 'Deposit ₹11,500 Net GST Cash Challan while filing GSTR-3B (by 20th May) ✅'
+          }
+        ]
+      }
+    ],
     interactiveSums: [
       {
         id: 'gst_sum_1',

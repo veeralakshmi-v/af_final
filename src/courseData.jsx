@@ -916,6 +916,7 @@ export const tallyCourseData = [
     title: 'Day 23 — GST Fundamentals',
       items: [
         { id: 'overview', label: 'Overview & Concept', icon: <BookOpen size={18} /> },
+        { id: 'gst_forms', label: 'Taxable Types, GSTIN & Returns', icon: <Table size={18} /> },
         { id: 'practical', label: 'Tally Practical', icon: <Sliders size={18} /> },
         { id: 'assignment', label: 'Assignment', icon: <FileText size={18} /> },
         { id: 'quiz', label: 'Quick Quiz', icon: <CheckCircle size={18} /> },

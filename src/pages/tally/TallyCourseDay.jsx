@@ -178,6 +178,7 @@ export default function TallyCourseDay({
   const [gstCalcSupply, setGstCalcSupply] = useState('intra'); // 'intra' | 'inter' | 'ut'
   const [itcBuyPrice, setItcBuyPrice] = useState('30000');
   const [itcSellPrice, setItcSellPrice] = useState('40000');
+  const [gstinInput, setGstinInput] = useState('33AAACA1234A1Z5');
   const [interactiveInputs, setInteractiveInputs] = useState({});
   const [interactiveChecked, setInteractiveChecked] = useState({});
   const [interactiveShowSteps, setInteractiveShowSteps] = useState({});
@@ -343,13 +344,22 @@ export default function TallyCourseDay({
               { id: 'quiz', label: '3. Quick Quiz' },
               { id: 'reflection', label: '4. Self Check' }
             ]
-          : [
-              { id: 'overview', label: '1. Visual Concept' },
-              { id: 'practical', label: '2. Tally Practical' },
-              { id: 'assignment', label: '3. Assignment' },
-              { id: 'quiz', label: '4. Quick Quiz' },
-              { id: 'reflection', label: '5. Self Check' }
-            ]
+          : Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0
+            ? [
+                { id: 'overview', label: '1. Visual Concept' },
+                { id: 'gst_forms', label: '2. Taxable Types, GSTIN & Returns' },
+                { id: 'practical', label: '3. Tally Practical' },
+                { id: 'assignment', label: '4. Assignment' },
+                { id: 'quiz', label: '5. Quick Quiz' },
+                { id: 'reflection', label: '6. Self Check' }
+              ]
+            : [
+                { id: 'overview', label: '1. Visual Concept' },
+                { id: 'practical', label: '2. Tally Practical' },
+                { id: 'assignment', label: '3. Assignment' },
+                { id: 'quiz', label: '4. Quick Quiz' },
+                { id: 'reflection', label: '5. Self Check' }
+              ]
         ).map((tabItem) => {
           const isAct = activeTab === tabItem.id;
           return (
@@ -1028,6 +1038,97 @@ export default function TallyCourseDay({
                       );
                     }
 
+                    if (sec.type === 'gstin_anatomy') {
+                      const STATE_CODES = {
+                        '33': 'Tamil Nadu',
+                        '29': 'Karnataka',
+                        '27': 'Maharashtra',
+                        '07': 'Delhi',
+                        '32': 'Kerala',
+                        '36': 'Telangana',
+                        '37': 'Andhra Pradesh',
+                        '24': 'Gujarat',
+                        '09': 'Uttar Pradesh',
+                        '19': 'West Bengal'
+                      };
+                      const code = (gstinInput || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+                      const stateCode = code.slice(0, 2);
+                      const panPart = code.slice(2, 12);
+                      const entityDigit = code.slice(12, 13);
+                      const defaultZ = code.slice(13, 14);
+                      const checkDigit = code.slice(14, 15);
+                      const stateName = STATE_CODES[stateCode] || (stateCode.length === 2 ? `State Code ${stateCode}` : '—');
+                      const isValidFormat = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(code);
+
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #7c3aed', borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.4rem' }}>
+                            <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 900, fontSize: '1.12rem' }}>{sec.title}</h4>
+                            <span style={{ background: '#f5f3ff', color: '#6d28d9', border: '1px solid #ddd6fe', fontSize: '0.74rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+                              INTERACTIVE GSTIN DECODER
+                            </span>
+                          </div>
+                          {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+
+                          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1rem' }}>
+                            <input
+                              type="text"
+                              maxLength={15}
+                              value={gstinInput}
+                              onChange={(e) => setGstinInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15))}
+                              placeholder="Enter 15-digit GSTIN (e.g. 33AAACA1234A1Z5)"
+                              style={{ flex: '1 1 230px', padding: '0.55rem 0.85rem', borderRadius: '9px', border: `1.5px solid ${isValidFormat ? '#059669' : '#cbd5e1'}`, fontFamily: 'monospace', fontSize: '1rem', fontWeight: 800, letterSpacing: '0.08em', background: '#f8fafc' }}
+                            />
+                            {[
+                              { label: 'Tamil Nadu (33)', val: '33AAACA1234A1Z5' },
+                              { label: 'Karnataka (29)', val: '29ABCDE5678F1Z2' },
+                              { label: 'Maharashtra (27)', val: '27XYZAB9012C2Z8' }
+                            ].map(preset => (
+                              <button
+                                key={preset.val}
+                                type="button"
+                                onClick={() => setGstinInput(preset.val)}
+                                style={{
+                                  padding: '5px 10px',
+                                  borderRadius: '8px',
+                                  border: code === preset.val ? '1.5px solid #7c3aed' : '1px solid #cbd5e1',
+                                  background: code === preset.val ? '#ede9fe' : '#ffffff',
+                                  color: code === preset.val ? '#5b21b6' : '#475569',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 700,
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                {preset.label}
+                              </button>
+                            ))}
+                          </div>
+
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                            {[
+                              { label: 'Digits 1–2: State Code', value: stateCode || '—', note: stateName, bg: '#eff6ff', border: '#bfdbfe', color: '#1d4ed8' },
+                              { label: 'Digits 3–12: PAN Number', value: panPart || '—', note: 'Owner / Company PAN', bg: '#ecfdf5', border: '#a7f3d0', color: '#047857' },
+                              { label: 'Digit 13: Entity No.', value: entityDigit || '—', note: 'Registrations in State', bg: '#fffbeb', border: '#fde68a', color: '#b45309' },
+                              { label: 'Digit 14: Default Letter', value: defaultZ || '—', note: 'Always "Z" by default', bg: '#f5f3ff', border: '#ddd6fe', color: '#6d28d9' },
+                              { label: 'Digit 15: Checksum', value: checkDigit || '—', note: 'Error Check Character', bg: '#fdf2f8', border: '#fbcfe8', color: '#be185d' }
+                            ].map((box) => (
+                              <div key={box.label} style={{ background: box.bg, border: `1px solid ${box.border}`, borderRadius: '10px', padding: '0.65rem 0.75rem' }}>
+                                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#475569' }}>{box.label}</div>
+                                <div style={{ fontSize: '1.05rem', fontWeight: 900, fontFamily: 'monospace', color: box.color, margin: '2px 0' }}>{box.value}</div>
+                                <div style={{ fontSize: '0.74rem', color: '#334155', fontWeight: 600 }}>{box.note}</div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: isValidFormat ? '#047857' : '#b45309' }}>
+                            {isValidFormat
+                              ? `✅ Valid 15-Digit GSTIN Format (${stateName})`
+                              : `ℹ️ Length: ${code.length}/15 characters — Format: 2 digits State + 10 chars PAN + Entity + Z + Checksum`}
+                          </div>
+                        </div>
+                      );
+                    }
+
                     if (sec.type === 'comparison') {
                       return (
                         <div key={idx} style={{ background: sec.bgColor || 'white', border: `1px solid ${sec.color}25`, borderRadius: '14px', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
@@ -1143,8 +1244,218 @@ export default function TallyCourseDay({
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
+              <button className="btn btn-primary" onClick={() => handleTabChange(Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0 ? 'gst_forms' : 'practical')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                {Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0 ? 'Next: Taxable Types, GSTIN & Returns' : 'Proceed to Practical'} <ArrowRight size={16} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* TAB 1B: TAXABLE TYPES, GSTIN & GST RETURN FORMS (Shown when dayData.gstFormsSections exists) */}
+        {activeTab === 'gst_forms' && Array.isArray(dayData.gstFormsSections) && (
+          <motion.div
+            key="gst_forms"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.2 }}
+            className="learning-card"
+          >
+            <div style={{ marginBottom: '1.75rem' }}>
+              <h3 style={{ color: '#0f172a', margin: '0 0 0.4rem 0', fontSize: '1.22rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <ClipboardList size={21} color="#059669" /> Taxable Supply Types, GST Registration (GSTIN) &amp; Return Forms
+              </h3>
+              <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem' }}>
+                Understand taxable vs exempt vs zero-rated supplies, decode any 15-digit GSTIN, and master all 14 GST Return forms (GSTR-1 to GSTR-11 &amp; CMP-08).
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gap: '1.35rem' }}>
+              {dayData.gstFormsSections.map((sec, idx) => {
+                if (sec.type === 'gstin_anatomy') {
+                  const STATE_CODES = {
+                    '33': 'Tamil Nadu', '29': 'Karnataka', '27': 'Maharashtra', '07': 'Delhi',
+                    '32': 'Kerala', '36': 'Telangana', '37': 'Andhra Pradesh', '24': 'Gujarat',
+                    '09': 'Uttar Pradesh', '19': 'West Bengal'
+                  };
+                  const code = (gstinInput || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+                  const stateCode = code.slice(0, 2);
+                  const panPart = code.slice(2, 12);
+                  const entityDigit = code.slice(12, 13);
+                  const defaultZ = code.slice(13, 14);
+                  const checkDigit = code.slice(14, 15);
+                  const stateName = STATE_CODES[stateCode] || (stateCode.length === 2 ? `State Code ${stateCode}` : '—');
+                  const isValidFormat = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(code);
+
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #7c3aed', borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.4rem' }}>
+                        <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 900, fontSize: '1.12rem' }}>{sec.title}</h4>
+                        <span style={{ background: '#f5f3ff', color: '#6d28d9', border: '1px solid #ddd6fe', fontSize: '0.74rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+                          INTERACTIVE GSTIN DECODER
+                        </span>
+                      </div>
+                      {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1rem' }}>
+                        <input
+                          type="text"
+                          maxLength={15}
+                          value={gstinInput}
+                          onChange={(e) => setGstinInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15))}
+                          placeholder="Enter 15-digit GSTIN (e.g. 33AAACA1234A1Z5)"
+                          style={{ flex: '1 1 230px', padding: '0.55rem 0.85rem', borderRadius: '9px', border: `1.5px solid ${isValidFormat ? '#059669' : '#cbd5e1'}`, fontFamily: 'monospace', fontSize: '1rem', fontWeight: 800, letterSpacing: '0.08em', background: '#f8fafc' }}
+                        />
+                        {[
+                          { label: 'Tamil Nadu (33)', val: '33AAACA1234A1Z5' },
+                          { label: 'Karnataka (29)', val: '29ABCDE5678F1Z2' },
+                          { label: 'Maharashtra (27)', val: '27XYZAB9012C2Z8' }
+                        ].map(preset => (
+                          <button
+                            key={preset.val}
+                            type="button"
+                            onClick={() => setGstinInput(preset.val)}
+                            style={{
+                              padding: '5px 10px', borderRadius: '8px',
+                              border: code === preset.val ? '1.5px solid #7c3aed' : '1px solid #cbd5e1',
+                              background: code === preset.val ? '#ede9fe' : '#ffffff',
+                              color: code === preset.val ? '#5b21b6' : '#475569',
+                              fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer'
+                            }}
+                          >
+                            {preset.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                        {[
+                          { label: 'Digits 1–2: State Code', value: stateCode || '—', note: stateName, bg: '#eff6ff', border: '#bfdbfe', color: '#1d4ed8' },
+                          { label: 'Digits 3–12: PAN Number', value: panPart || '—', note: 'Owner / Company PAN', bg: '#ecfdf5', border: '#a7f3d0', color: '#047857' },
+                          { label: 'Digit 13: Entity No.', value: entityDigit || '—', note: 'Registrations in State', bg: '#fffbeb', border: '#fde68a', color: '#b45309' },
+                          { label: 'Digit 14: Default Letter', value: defaultZ || '—', note: 'Always "Z" by default', bg: '#f5f3ff', border: '#ddd6fe', color: '#6d28d9' },
+                          { label: 'Digit 15: Checksum', value: checkDigit || '—', note: 'Error Check Character', bg: '#fdf2f8', border: '#fbcfe8', color: '#be185d' }
+                        ].map((box) => (
+                          <div key={box.label} style={{ background: box.bg, border: `1px solid ${box.border}`, borderRadius: '10px', padding: '0.65rem 0.75rem' }}>
+                            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#475569' }}>{box.label}</div>
+                            <div style={{ fontSize: '1.05rem', fontWeight: 900, fontFamily: 'monospace', color: box.color, margin: '2px 0' }}>{box.value}</div>
+                            <div style={{ fontSize: '0.74rem', color: '#334155', fontWeight: 600 }}>{box.note}</div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div style={{ fontSize: '0.8rem', fontWeight: 700, color: isValidFormat ? '#047857' : '#b45309' }}>
+                        {isValidFormat
+                          ? `✅ Valid 15-Digit GSTIN Format (${stateName})`
+                          : `ℹ️ Length: ${code.length}/15 characters — Format: 2 digits State + 10 chars PAN + Entity + Z + Checksum`}
+                      </div>
+                    </div>
+                  );
+                }
+                if (sec.type === 'tally_path_cards') {
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#3b82f6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                      <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                      {sec.summary && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.9rem', lineHeight: 1.55 }}>{sec.summary}</p>}
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.85rem' }}>
+                        {(sec.cards || []).map((c, cIdx) => (
+                          <div key={cIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: `4px solid ${c.accent || sec.color || '#3b82f6'}`, borderRadius: '12px', padding: '0.95rem' }}>
+                            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>{c.heading}</div>
+                            {c.path && (
+                              <div style={{ background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.75rem', padding: '5px 8px', borderRadius: '6px', marginBottom: '0.45rem', lineHeight: 1.4 }}>{c.path}</div>
+                            )}
+                            <div style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.5 }}>{c.desc}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+                if (sec.type === 'tally_table') {
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#8b5cf6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+                        <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                        {sec.path && (
+                          <span style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', color: '#334155', fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px', fontFamily: 'monospace' }}>📍 {sec.path}</span>
+                        )}
+                      </div>
+                      {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+                      <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
+                        <table style={{ width: '100%', minWidth: '620px', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
+                          <thead>
+                            <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#1e293b' }}>
+                              {(sec.headers || []).map((h, hIdx) => (
+                                <th key={hIdx} style={{ padding: '0.7rem 0.9rem', fontWeight: 800 }}>{h}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {(sec.rows || []).map((row, rIdx) => (
+                              <tr key={rIdx} style={{ borderBottom: '1px solid #f1f5f9', background: rIdx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                                {row.map((cell, cIdx) => (
+                                  <td key={cIdx} style={{ padding: '0.6rem 0.9rem', color: cIdx === 0 ? '#0f172a' : '#334155', fontWeight: cIdx === 0 ? 800 : 500, whiteSpace: cIdx === 0 ? 'nowrap' : 'normal' }}>{cell || '—'}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                }
+                if (sec.type === 'comparison') {
+                  return (
+                    <div key={idx} style={{ background: sec.bgColor || 'white', border: `1px solid ${sec.color}25`, borderRadius: '14px', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
+                      <h4 style={{ margin: '0 0 1rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        {renderSectionIcon(sec.icon, sec.color)} {sec.title}
+                      </h4>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+                        <div style={{ background: 'white', padding: '1.2rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                          <strong style={{ color: sec.color, display: 'block', marginBottom: '0.5rem', fontSize: '1rem' }}>{sec.leftTitle}</strong>
+                          <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{sec.leftDesc}</p>
+                        </div>
+                        <div style={{ background: 'white', padding: '1.2rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                          <strong style={{ color: '#059669', display: 'block', marginBottom: '0.5rem', fontSize: '1rem' }}>{sec.rightTitle}</strong>
+                          <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{sec.rightDesc}</p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+                if (sec.type === 'practical_sums') {
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#2563eb'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+                        <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                        <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', fontSize: '0.74rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>Worked Sums</span>
+                      </div>
+                      {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+                      <div style={{ display: 'grid', gap: '0.85rem' }}>
+                        {(sec.sums || []).map((sm, smIdx) => (
+                          <div key={smIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.95rem 1.1rem' }}>
+                            <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#1e40af', marginBottom: '0.3rem' }}>{sm.title}</div>
+                            <div style={{ fontSize: '0.88rem', color: '#0f172a', fontWeight: 600, marginBottom: '0.5rem', lineHeight: 1.5 }}>{sm.problem}</div>
+                            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.55rem 0.75rem', marginBottom: '0.5rem' }}>
+                              {(sm.steps || []).map((st, stI) => (
+                                <div key={stI} style={{ fontSize: '0.83rem', color: '#334155', lineHeight: 1.5, marginBottom: stI < sm.steps.length - 1 ? '0.25rem' : 0 }}>• {st}</div>
+                              ))}
+                            </div>
+                            <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.45rem 0.75rem', fontSize: '0.85rem', color: '#065f46', fontWeight: 800 }}>✅ Answer: {sm.answer}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+                return null;
+              })}
+            </div>
+
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.75rem' }}>
+              <button className="btn btn-outline" onClick={() => handleTabChange('overview')}>Back to Overview</button>
               <button className="btn btn-primary" onClick={() => handleTabChange('practical')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                Proceed to Practical <ArrowRight size={16} />
+                Proceed to Tally Practical <ArrowRight size={16} />
               </button>
             </div>
           </motion.div>
