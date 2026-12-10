@@ -4637,6 +4637,26 @@ Please create a complete GST Master Setup Blueprint containing:
         icon: 'AlertCircle',
         color: '#d97706',
         bgColor: 'rgba(217, 119, 6, 0.03)'
+      },
+      {
+        type: 'tally_path_cards',
+        title: '5. GST Entries in Tally Prime — DO’S & DON’TS Checklist',
+        color: '#059669',
+        summary: 'Follow these essential Do’s and Don’ts before saving any F8 Sales or F9 Purchase GST voucher in Tally Prime:',
+        cards: [
+          {
+            heading: '✅ DO’S (Best Practices)',
+            path: 'F11 GST Enable → Rate Setup → Place of Supply',
+            desc: '✔ Enable GST in Company Features (F11) before creating any tax ledgers.\n✔ Set the correct GST rate at Stock Item or Ledger level.\n✔ Record the correct Place of Supply (State) on every transaction.',
+            accent: '#059669'
+          },
+          {
+            heading: '❌ DON’TS (Mistakes to Avoid)',
+            path: 'No Manual Tax • No Wrong State • No B2B+B2C Mix',
+            desc: '✖ Do NOT type GST amounts manually — let Tally calculate automatically.\n✖ Do NOT confuse Place of Supply — it decides CGST + SGST vs IGST.\n✖ Do NOT mix B2B and B2C transactions in a single voucher.',
+            accent: '#dc2626'
+          }
+        ]
       }
     ],
     demonstration: `Executing Local and Interstate GST Invoices in Tally Prime:

@@ -712,7 +712,7 @@ export default function TallyCourseDay({
                                     {c.path}
                                   </div>
                                 )}
-                                <div style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.5 }}>{c.desc}</div>
+                                <div style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{c.desc}</div>
                               </div>
                             ))}
                           </div>
