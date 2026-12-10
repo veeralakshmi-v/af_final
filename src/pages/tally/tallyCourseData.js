@@ -3897,36 +3897,144 @@ Part 3: Financial & Managerial Deliverables
     explanationSections: [
       {
         type: 'tally_path_cards',
-        title: '1. Dual GST Structure (Which Tax Applies?)',
-        color: '#2563eb',
-        summary: 'Pick CGST + SGST, CGST + UTGST, or IGST based on the Seller’s State and Buyer’s State:',
+        title: '1. What is GST? (Goods & Services Tax)',
+        color: '#059669',
+        summary: 'GST (launched 1 July 2017) is India’s single indirect tax ("One Nation, One Tax") levied on the supply of goods and services from manufacturer to final customer.',
         cards: [
           {
-            heading: 'Intra-State (Same State)',
-            path: 'CGST (50%) + SGST (50%)',
-            desc: 'Seller & Buyer in the same state (e.g. Chennai → Madurai, Tamil Nadu). 18% GST splits into 9% CGST + 9% SGST.',
+            heading: 'Why GST Replaced Old Taxes',
+            path: 'Old: VAT + Excise + Service Tax + CST  →  Now: GST',
+            desc: 'Before 2017, businesses paid multiple cascading taxes ("tax on tax"). GST merged 17+ indirect taxes into one transparent digital system.',
             accent: '#059669'
           },
           {
-            heading: 'Inter-State (Cross-State)',
-            path: 'IGST (100%)',
-            desc: 'Seller & Buyer in different states or Imports (e.g. Chennai TN → Bengaluru KA). 18% GST stays combined as 18% IGST.',
+            heading: 'Destination-Based Tax',
+            path: 'Tax Goes to Consumption State',
+            desc: 'GST is collected by the state where the goods/services are finally used — not just where they were made.',
             accent: '#2563eb'
           },
           {
-            heading: 'Union Territory (No Legislature)',
-            path: 'CGST (50%) + UTGST (50%)',
-            desc: 'Local sale inside UTs without legislature (Chandigarh, Ladakh, Andaman). 5% GST splits into 2.5% CGST + 2.5% UTGST.',
+            heading: 'GSTIN (15-Digit ID)',
+            path: 'Example: 33AAACA1234A1Z5',
+            desc: 'Every GST-registered business gets a 15-character GSTIN (first 2 digits = State Code, e.g. 33 = Tamil Nadu; next 10 = PAN).',
             accent: '#7c3aed'
           }
         ]
       },
       {
         type: 'tally_table',
-        title: '2. 5 GST Tax Slabs & 50:50 Split Reference',
+        title: '2. Who Needs GST Registration? (Eligibility Rules)',
+        path: 'GST Registration Threshold & Mandatory Cases',
+        subtitle: 'Businesses exceeding turnover limits or doing cross-state / online sales must register for GST:',
+        color: '#2563eb',
+        headers: ['Business Type', 'Annual Turnover Limit', 'Status', 'Real Business Example'],
+        rows: [
+          ['Goods Sellers (Same State)', 'Above ₹40 Lakhs (₹20L Special States)', 'Mandatory ✅', 'Computer Showroom, Electronics Trader'],
+          ['Service Providers', 'Above ₹20 Lakhs (₹10L Special States)', 'Mandatory ✅', 'IT Repair, Coaching Center, Software Firm'],
+          ['Inter-State Suppliers', 'Any Turnover (Even ₹1 Sale)', 'Mandatory ✅', 'Selling from Tamil Nadu to Karnataka'],
+          ['E-Commerce / Online Sellers', 'Any Turnover', 'Mandatory ✅', 'Selling via Amazon, Flipkart, Own Portal'],
+          ['Small Shops Below Limit', 'Below ₹40L / ₹20L', 'Optional (Voluntary)', 'Can register voluntarily to give GST Bills & claim ITC']
+        ]
+      },
+      {
+        type: 'comparison',
+        title: '3. Who Pays GST? (Customer vs Registered Business)',
+        leftTitle: 'Customer — Bears the Tax Cost',
+        leftDesc: '• The final buyer pays GST on the Tax Invoice (e.g. ₹40,000 Laptop + ₹7,200 GST = ₹47,200).\n• Because GST is an indirect tax, the final consumer bears the actual burden of the tax.',
+        rightTitle: 'Business — Collects & Deposits to Govt',
+        rightDesc: '• The shop is NOT paying GST out of its own pocket — it collects ₹7,200 from the buyer on behalf of the Government.\n• Business subtracts GST it already paid on purchases (ITC) and deposits the net balance via GST Portal.',
+        icon: 'Briefcase',
+        color: '#059669',
+        bgColor: 'rgba(5, 150, 105, 0.03)'
+      },
+      {
+        type: 'tally_path_cards',
+        title: '4. Types of GST (CGST, SGST, IGST & UTGST)',
+        color: '#7c3aed',
+        summary: 'India uses 4 GST tax heads depending on whether the transaction is within the same state, between two states, or inside a Union Territory:',
+        cards: [
+          {
+            heading: 'CGST (Central GST)',
+            path: '50% Share → Central Govt',
+            desc: 'Charged on Intra-State (Same-State) sales alongside SGST. For 18% GST on ₹10,000, CGST is 9% = ₹900.',
+            accent: '#2563eb'
+          },
+          {
+            heading: 'SGST (State GST)',
+            path: '50% Share → State Govt',
+            desc: 'Charged with CGST on Intra-State sales (e.g. Chennai → Madurai). For 18% GST on ₹10,000, SGST is 9% = ₹900.',
+            accent: '#059669'
+          },
+          {
+            heading: 'IGST (Integrated GST)',
+            path: '100% → Inter-State & Imports',
+            desc: 'Charged when Seller and Buyer are in different states (e.g. Chennai TN → Bengaluru KA). Full 18% = ₹1,800 IGST.',
+            accent: '#f59e0b'
+          },
+          {
+            heading: 'UTGST (Union Territory GST)',
+            path: '50% Share → Union Territory',
+            desc: 'Replaces SGST inside UTs without legislature (Chandigarh, Ladakh, Andaman). Paired 50:50 with CGST.',
+            accent: '#7c3aed'
+          }
+        ]
+      },
+      {
+        type: 'tally_table',
+        title: '5. Input GST vs Output GST vs Input Tax Credit (ITC)',
+        path: 'Formula: Net GST Payable = Output GST Collected − Input GST Paid (ITC)',
+        subtitle: 'Understand the 3 key GST ledger terms before entering bills in Tally Prime:',
+        color: '#f59e0b',
+        headers: ['Term', 'When It Happens', 'Accounting Nature', 'Shop Example (18% GST)'],
+        rows: [
+          ['Input GST', 'When you BUY goods or services for business', 'Asset / Tax Credit (Duties & Taxes)', 'Bought Laptop ₹30,000 → Paid ₹5,400 Input GST to supplier'],
+          ['Output GST', 'When you SELL goods or services to customer', 'Liability Payable (Duties & Taxes)', 'Sold Laptop ₹40,000 → Collected ₹7,200 Output GST from buyer'],
+          ['Input Tax Credit (ITC)', 'Claiming back Input GST against Output GST', 'Reduces cash tax payable', '₹7,200 Output − ₹5,400 Input ITC = Pay only ₹1,800 to Govt!']
+        ]
+      },
+      {
+        type: 'practical_sums',
+        title: '6. Worked ITC Examples (No Double Tax!)',
+        subtitle: 'Walk through 3 real-world ITC scenarios step-by-step before using the interactive calculator:',
+        color: '#059669',
+        sums: [
+          {
+            title: 'Example 1: Simple Buy & Sell Shop Scenario',
+            problem: 'Alpha Fly Computer Education buys a Laptop for ₹30,000 (+18% GST) and sells it to a customer for ₹40,000 (+18% GST). How much GST goes to the Government?',
+            steps: [
+              'Step 1 (Input GST paid on Buy): 18% of ₹30,000 = ₹5,400 (already paid to supplier).',
+              'Step 2 (Output GST collected on Sell): 18% of ₹40,000 = ₹7,200 (collected from customer).',
+              'Step 3 (Net GST Payable = Output − Input ITC): ₹7,200 − ₹5,400 = ₹1,800.'
+            ],
+            answer: 'Pay only ₹1,800 to Govt (which is exact 18% tax on the ₹10,000 profit margin!)'
+          },
+          {
+            title: 'Example 2: 3-Stage Supply Chain (Manufacturer → Dealer → Customer)',
+            problem: 'Manufacturer sells TV parts to Dealer for ₹20,000 (+18% GST). Dealer adds value and sells TV to Customer for ₹30,000 (+18% GST). Show total tax Govt collects.',
+            steps: [
+              'Stage 1 (Manufacturer): Collects 18% on ₹20,000 = ₹3,600 → Deposits ₹3,600 to Govt.',
+              'Stage 2 (Dealer): Collects 18% on ₹30,000 = ₹5,400 Output GST, subtracts ₹3,600 Input ITC → Deposits ₹1,800 to Govt.',
+              'Total Received by Govt: ₹3,600 + ₹1,800 = ₹5,400 (exact 18% of final ₹30,000 price — ZERO tax on tax!).'
+            ],
+            answer: 'Total Tax in Chain = ₹5,400 (Customer bears ₹5,400 once, never double-taxed ✅)'
+          },
+          {
+            title: 'Example 3: What if Input ITC > Output GST? (Unsold Stock)',
+            problem: 'In April, a shop buys bulk stock paying ₹9,000 Input GST, but only sells a few items collecting ₹5,400 Output GST. How much cash GST is paid in April?',
+            steps: [
+              'Step 1: Output GST (₹5,400) − Input ITC (₹9,000) = −₹3,600.',
+              'Step 2: Since Input Credit is higher, cash payable in April is ₹0!'
+            ],
+            answer: 'Cash Payable = ₹0 | Remaining ₹3,600 ITC carries forward to reduce May GST!'
+          }
+        ]
+      },
+      {
+        type: 'tally_table',
+        title: '7. 5 GST Tax Slabs & 50:50 Split Reference',
         path: 'Standard Indian GST Slabs (CBIC)',
         subtitle: 'Check how each GST slab divides between Intra-State (CGST + SGST) and Inter-State (IGST) on a ₹10,000 item:',
-        color: '#059669',
+        color: '#2563eb',
         headers: ['GST Slab', 'CGST + SGST (Same State)', 'IGST (Other State)', 'Common Business Examples', 'Tax on ₹10,000'],
         rows: [
           ['0% (Exempt)', '0% + 0%', '0%', 'Fresh Milk, Grains, Healthcare, Books', '₹0'],
@@ -3938,7 +4046,7 @@ Part 3: Financial & Managerial Deliverables
       },
       {
         type: 'comparison',
-        title: '3. HSN Code (Goods) vs SAC Code (Services)',
+        title: '8. HSN Code (Goods) vs SAC Code (Services)',
         leftTitle: 'HSN — Physical Goods & Stock',
         leftDesc: '• Harmonized System of Nomenclature (8-digit international code).\n• Turnover > ₹5 Cr → Mandatory 6-digit HSN.\n• Turnover ≤ ₹5 Cr → 4-digit HSN on B2B bills.\n• Examples: 8471 (Laptops/PCs), 8528 (Monitors & TVs).',
         rightTitle: 'SAC — Intangible Services',
@@ -3949,21 +4057,8 @@ Part 3: Financial & Managerial Deliverables
       },
       {
         type: 'gst_interactive_lab',
-        title: '4. Live GST & Input Tax Credit (ITC) Calculator Sandbox',
-        subtitle: 'Test any Taxable Value, State Route, and GST Slab — or calculate Net Tax Payable after ITC live below:'
-      },
-      {
-        type: 'tally_table',
-        title: '5. Quick Invoice & ITC Settlement Reference',
-        path: 'Net GST Payable = Output GST − Input Tax Credit (ITC)',
-        subtitle: 'See how Input GST paid on stock reduces the Output GST collected from customers:',
-        color: '#7c3aed',
-        headers: ['Scenario', 'Taxable Value', 'Tax Applied', 'Final / Net Payable'],
-        rows: [
-          ['Local Sale (Chennai → Madurai)', '₹10,000 @ 18%', 'CGST ₹900 + SGST ₹900', 'Total Invoice = ₹11,800'],
-          ['Inter-State Sale (Chennai → Bengaluru)', '₹10,000 @ 18%', 'IGST ₹1,800', 'Total Invoice = ₹11,800'],
-          ['Monthly ITC Settlement', 'Output ₹50,000 − Input ₹32,000', 'Adjusted via Input Tax Credit', 'Pay Govt = ₹18,000 Net']
-        ]
+        title: '9. Live GST & Input Tax Credit (ITC) Calculator Sandbox',
+        subtitle: 'Test any Taxable Value, State Route, and GST Slab — or compare Buy vs Sell ITC live below:'
       }
     ],
     interactiveSums: [
