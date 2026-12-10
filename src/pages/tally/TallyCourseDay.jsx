@@ -172,6 +172,16 @@ export default function TallyCourseDay({
   const [revealedSums, setRevealedSums] = useState({});
   const [groupFilter, setGroupFilter] = useState('all');
 
+  // Interactive GST Lab & Interactive Practice Sums State
+  const [gstCalcAmount, setGstCalcAmount] = useState(40000);
+  const [gstCalcRate, setGstCalcRate] = useState(18);
+  const [gstCalcSupply, setGstCalcSupply] = useState('intra'); // 'intra' | 'inter' | 'ut'
+  const [itcOutputAmt, setItcOutputAmt] = useState(72000);
+  const [itcInputAmt, setItcInputAmt] = useState(45000);
+  const [interactiveInputs, setInteractiveInputs] = useState({});
+  const [interactiveChecked, setInteractiveChecked] = useState({});
+  const [interactiveShowSteps, setInteractiveShowSteps] = useState({});
+
   // Sync tab with external prop
   useEffect(() => {
     if (propActiveTab) {
@@ -186,6 +196,9 @@ export default function TallyCourseDay({
     setQuizChecked({});
     setReflectionChecks({});
     setRevealedSums({});
+    setInteractiveInputs({});
+    setInteractiveChecked({});
+    setInteractiveShowSteps({});
     setFeedbackError(false);
     setIsSubmittedSuccess(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -767,6 +780,208 @@ export default function TallyCourseDay({
                       );
                     }
 
+                    if (sec.type === 'gst_interactive_lab') {
+                      const base = Number(gstCalcAmount) || 0;
+                      const rate = Number(gstCalcRate) || 0;
+                      const totalTax = Math.round((base * rate) / 100);
+                      const halfTax = Math.round((base * (rate / 2)) / 100);
+                      const grandTotal = base + totalTax;
+                      const outVal = Number(itcOutputAmt) || 0;
+                      const inVal = Number(itcInputAmt) || 0;
+                      const netPayable = outVal - inVal;
+
+                      return (
+                        <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #059669', borderRadius: '16px', padding: '1.45rem', boxShadow: '0 6px 18px rgba(15,23,42,0.04)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.45rem' }}>
+                            <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 900, fontSize: '1.14rem' }}>{sec.title}</h4>
+                            <span style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #6ee7b7', fontSize: '0.75rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+                              LIVE INTERACTIVE SANDBOX
+                            </span>
+                          </div>
+                          {sec.subtitle && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1.1rem' }}>
+                            {/* Left: Live GST Invoice Calculator */}
+                            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.15rem' }}>
+                              <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0f172a', marginBottom: '0.75rem' }}>
+                                🧾 1. Live Tax Invoice Split Calculator
+                              </div>
+
+                              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
+                                Taxable Value (₹)
+                              </label>
+                              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={gstCalcAmount}
+                                  onChange={(e) => setGstCalcAmount(Math.max(0, Number(e.target.value) || 0))}
+                                  style={{ flex: '1 1 120px', padding: '0.5rem 0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.92rem', fontWeight: 700, background: '#ffffff' }}
+                                />
+                                {[10000, 40000, 150000].map(preset => (
+                                  <button
+                                    key={preset}
+                                    type="button"
+                                    onClick={() => setGstCalcAmount(preset)}
+                                    style={{
+                                      padding: '4px 9px',
+                                      borderRadius: '7px',
+                                      border: gstCalcAmount === preset ? '1.5px solid #059669' : '1px solid #cbd5e1',
+                                      background: gstCalcAmount === preset ? '#d1fae5' : '#ffffff',
+                                      color: gstCalcAmount === preset ? '#065f46' : '#475569',
+                                      fontSize: '0.75rem',
+                                      fontWeight: 700,
+                                      cursor: 'pointer'
+                                    }}
+                                  >
+                                    ₹{preset.toLocaleString('en-IN')}
+                                  </button>
+                                ))}
+                              </div>
+
+                              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
+                                Supply Type (Transaction Route)
+                              </label>
+                              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+                                {[
+                                  { id: 'intra', label: 'Same State (CGST+SGST)' },
+                                  { id: 'inter', label: 'Other State (IGST)' },
+                                  { id: 'ut', label: 'Union Territory (UTGST)' }
+                                ].map(opt => (
+                                  <button
+                                    key={opt.id}
+                                    type="button"
+                                    onClick={() => setGstCalcSupply(opt.id)}
+                                    style={{
+                                      flex: '1 1 auto',
+                                      padding: '5px 8px',
+                                      borderRadius: '8px',
+                                      border: gstCalcSupply === opt.id ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                                      background: gstCalcSupply === opt.id ? '#eff6ff' : '#ffffff',
+                                      color: gstCalcSupply === opt.id ? '#1d4ed8' : '#475569',
+                                      fontSize: '0.75rem',
+                                      fontWeight: 800,
+                                      cursor: 'pointer'
+                                    }}
+                                  >
+                                    {opt.label}
+                                  </button>
+                                ))}
+                              </div>
+
+                              <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
+                                GST Slab (%)
+                              </label>
+                              <div style={{ display: 'flex', gap: '6px', marginBottom: '0.9rem' }}>
+                                {[5, 12, 18, 28].map(r => (
+                                  <button
+                                    key={r}
+                                    type="button"
+                                    onClick={() => setGstCalcRate(r)}
+                                    style={{
+                                      flex: 1,
+                                      padding: '5px 0',
+                                      borderRadius: '8px',
+                                      border: gstCalcRate === r ? '1.5px solid #7c3aed' : '1px solid #cbd5e1',
+                                      background: gstCalcRate === r ? '#f5f3ff' : '#ffffff',
+                                      color: gstCalcRate === r ? '#6d28d9' : '#475569',
+                                      fontSize: '0.8rem',
+                                      fontWeight: 800,
+                                      cursor: 'pointer'
+                                    }}
+                                  >
+                                    {r}%
+                                  </button>
+                                ))}
+                              </div>
+
+                              {/* Output Bill Breakdown */}
+                              <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.8rem 0.95rem', fontSize: '0.85rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#475569' }}>
+                                  <span>Taxable Base Value</span>
+                                  <strong>₹{base.toLocaleString('en-IN')}</strong>
+                                </div>
+                                {gstCalcSupply === 'inter' ? (
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#2563eb', fontWeight: 700 }}>
+                                    <span>IGST @ {rate}%</span>
+                                    <span>₹{totalTax.toLocaleString('en-IN')}</span>
+                                  </div>
+                                ) : (
+                                  <>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#059669', fontWeight: 700 }}>
+                                      <span>CGST @ {rate / 2}%</span>
+                                      <span>₹{halfTax.toLocaleString('en-IN')}</span>
+                                    </div>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#059669', fontWeight: 700 }}>
+                                      <span>{gstCalcSupply === 'ut' ? 'UTGST' : 'SGST'} @ {rate / 2}%</span>
+                                      <span>₹{halfTax.toLocaleString('en-IN')}</span>
+                                    </div>
+                                  </>
+                                )}
+                                <div style={{ borderTop: '1.5px dashed #cbd5e1', paddingTop: '6px', marginTop: '6px', display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: '0.94rem', color: '#0f172a' }}>
+                                  <span>Grand Invoice Total</span>
+                                  <span style={{ color: '#047857' }}>₹{grandTotal.toLocaleString('en-IN')}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Right: Live Input Tax Credit (ITC) Set-off Simulator */}
+                            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.15rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                              <div>
+                                <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0f172a', marginBottom: '0.75rem' }}>
+                                  ⚖️ 2. Interactive Input Tax Credit (ITC) Simulator
+                                </div>
+                                <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>
+                                  Change Output GST collected on sales and Input GST paid on purchases to see Net GST Payable to Government:
+                                </p>
+
+                                <div style={{ display: 'grid', gap: '0.65rem', marginBottom: '0.9rem' }}>
+                                  <div>
+                                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
+                                      Output GST Collected on Sales (₹)
+                                    </label>
+                                    <input
+                                      type="number"
+                                      min="0"
+                                      value={itcOutputAmt}
+                                      onChange={(e) => setItcOutputAmt(Math.max(0, Number(e.target.value) || 0))}
+                                      style={{ width: '100%', padding: '0.48rem 0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700, background: '#ffffff', boxSizing: 'border-box' }}
+                                    />
+                                  </div>
+                                  <div>
+                                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
+                                      Input GST Paid on Purchases — ITC Credit (₹)
+                                    </label>
+                                    <input
+                                      type="number"
+                                      min="0"
+                                      value={itcInputAmt}
+                                      onChange={(e) => setItcInputAmt(Math.max(0, Number(e.target.value) || 0))}
+                                      style={{ width: '100%', padding: '0.48rem 0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700, background: '#ffffff', boxSizing: 'border-box' }}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div style={{ background: netPayable >= 0 ? '#ecfdf5' : '#eff6ff', border: `1px solid ${netPayable >= 0 ? '#a7f3d0' : '#bfdbfe'}`, borderRadius: '10px', padding: '0.85rem 0.95rem' }}>
+                                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', marginBottom: '4px' }}>
+                                  Formula: Output GST − Input ITC = Net Payable
+                                </div>
+                                <div style={{ fontSize: '0.86rem', color: '#334155', marginBottom: '6px', fontFamily: 'monospace' }}>
+                                  ₹{outVal.toLocaleString('en-IN')} − ₹{inVal.toLocaleString('en-IN')} = <strong>{netPayable >= 0 ? `₹${netPayable.toLocaleString('en-IN')}` : `-₹${Math.abs(netPayable).toLocaleString('en-IN')}`}</strong>
+                                </div>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 900, color: netPayable >= 0 ? '#065f46' : '#1d4ed8' }}>
+                                  {netPayable >= 0
+                                    ? `✅ Net Cash Payable to Govt: ₹${netPayable.toLocaleString('en-IN')}`
+                                    : `💡 Excess ITC Carry-Forward Credit: ₹${Math.abs(netPayable).toLocaleString('en-IN')} (₹0 Cash Payable!)`}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    }
+
                     if (sec.type === 'comparison') {
                       return (
                         <div key={idx} style={{ background: sec.bgColor || 'white', border: `1px solid ${sec.color}25`, borderRadius: '14px', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
@@ -806,6 +1021,27 @@ export default function TallyCourseDay({
                 </div>
               )}
             </div>
+
+            {/* Interactive Sums Quick Launch Banner (When module has interactiveSums) */}
+            {Array.isArray(dayData.interactiveSums) && dayData.interactiveSums.length > 0 && (
+              <div style={{ background: 'linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%)', border: '1.5px solid #c4b5fd', borderRadius: '14px', padding: '1.15rem 1.35rem', marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+                <div>
+                  <div style={{ fontWeight: 900, fontSize: '1.02rem', color: '#4c1d95', marginBottom: '0.2rem' }}>
+                    🧮 Interactive Mode: {dayData.interactiveSums.length} Hands-On GST Practice Sums
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#5b21b6' }}>
+                    Pick CGST+SGST / IGST / UTGST, calculate ₹ tax values live, and get instant step-by-step feedback.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('practical')}
+                  style={{ background: '#7c3aed', color: '#ffffff', border: 'none', borderRadius: '10px', padding: '0.6rem 1.15rem', fontSize: '0.85rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                >
+                  Launch Interactive Sums <ArrowRight size={15} />
+                </button>
+              </div>
+            )}
 
             {/* Worked Practical Example Sums (Preview of first 2 solved sums on Visual Concept tab) */}
             {Array.isArray(dayData.practicalSums) && dayData.practicalSums.length > 0 && (
@@ -1130,6 +1366,224 @@ export default function TallyCourseDay({
                 </div>
               </div>
             )}
+
+            {/* INTERACTIVE PRACTICE SUMS SIMULATOR (Shown when dayData.interactiveSums exists) */}
+            {Array.isArray(dayData.interactiveSums) && dayData.interactiveSums.length > 0 && (() => {
+              const totalSums = dayData.interactiveSums.length;
+              const solvedCount = dayData.interactiveSums.filter((sum) => {
+                const st = interactiveChecked[sum.id];
+                return st && st.allCorrect;
+              }).length;
+
+              const cleanNum = (val) => {
+                const n = Number(String(val ?? '').replace(/[₹,\s]/g, ''));
+                return Number.isFinite(n) ? n : NaN;
+              };
+
+              const checkSum = (sum) => {
+                const ans = interactiveInputs[sum.id] || {};
+                const optOk = !sum.options || ans.__option === sum.correctOption;
+                const fieldStatus = {};
+                let fieldsOk = true;
+                (sum.fields || []).forEach(f => {
+                  const userNum = cleanNum(ans[f.key]);
+                  const ok = !Number.isNaN(userNum) && Math.abs(userNum - Number(f.answer)) < 0.01;
+                  fieldStatus[f.key] = ok;
+                  if (!ok) fieldsOk = false;
+                });
+                setInteractiveChecked(prev => ({
+                  ...prev,
+                  [sum.id]: { checked: true, optOk, fieldStatus, allCorrect: optOk && fieldsOk }
+                }));
+              };
+
+              return (
+                <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #7c3aed', borderRadius: '16px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 6px 18px rgba(15,23,42,0.04)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem', paddingBottom: '0.9rem', borderBottom: '1px solid #e2e8f0' }}>
+                    <div>
+                      <h3 style={{ margin: 0, color: '#0f172a', fontSize: '1.18rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        🧮 Interactive Practice Mode ({totalSums} GST Sums)
+                      </h3>
+                      <p style={{ margin: '0.25rem 0 0 0', color: '#64748b', fontSize: '0.86rem' }}>
+                        Select the tax routing, type your exact ₹ amounts, and click <strong>Check Sum</strong> for instant grading &amp; feedback.
+                      </p>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <span style={{ background: solvedCount === totalSums ? '#dcfce7' : '#f5f3ff', color: solvedCount === totalSums ? '#166534' : '#6d28d9', border: `1px solid ${solvedCount === totalSums ? '#86efac' : '#ddd6fe'}`, padding: '5px 12px', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 900 }}>
+                        Score: {solvedCount} / {totalSums} Solved
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setInteractiveInputs({});
+                          setInteractiveChecked({});
+                          setInteractiveShowSteps({});
+                        }}
+                        style={{ background: '#f8fafc', border: '1px solid #cbd5e1', color: '#334155', borderRadius: '8px', padding: '5px 10px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                      >
+                        <RotateCcw size={13} /> Reset All
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gap: '1rem' }}>
+                    {dayData.interactiveSums.map((sum, sIdx) => {
+                      const ans = interactiveInputs[sum.id] || {};
+                      const result = interactiveChecked[sum.id];
+                      const stepsOpen = !!interactiveShowSteps[sum.id];
+
+                      return (
+                        <div
+                          key={sum.id}
+                          style={{
+                            background: result?.allCorrect ? '#f0fdf4' : '#f8fafc',
+                            border: result ? (result.allCorrect ? '1.5px solid #22c55e' : '1.5px solid #f97316') : '1px solid #e2e8f0',
+                            borderRadius: '14px',
+                            padding: '1.1rem 1.2rem'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.45rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                              <span style={{ background: '#7c3aed', color: '#ffffff', fontSize: '0.75rem', fontWeight: 800, padding: '2px 9px', borderRadius: '6px' }}>
+                                Sum {sIdx + 1}
+                              </span>
+                              <strong style={{ color: '#0f172a', fontSize: '0.96rem' }}>{sum.title}</strong>
+                            </div>
+                            {sum.badge && (
+                              <span style={{ background: '#e0e7ff', color: '#3730a3', fontSize: '0.73rem', fontWeight: 800, padding: '2px 9px', borderRadius: '999px' }}>
+                                {sum.badge}
+                              </span>
+                            )}
+                          </div>
+
+                          <p style={{ margin: '0 0 0.85rem 0', fontSize: '0.9rem', color: '#1e293b', fontWeight: 600, lineHeight: 1.55 }}>
+                            {sum.problem}
+                          </p>
+
+                          {/* Option Selector */}
+                          {Array.isArray(sum.options) && sum.options.length > 0 && (
+                            <div style={{ marginBottom: '0.85rem' }}>
+                              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', marginBottom: '5px' }}>
+                                {sum.choiceLabel || 'Select Applicable GST Type'}:
+                              </div>
+                              <div style={{ display: 'flex', gap: '7px', flexWrap: 'wrap' }}>
+                                {sum.options.map((opt) => {
+                                  const selected = ans.__option === opt;
+                                  const optBorder = result?.checked && selected
+                                    ? (result.optOk ? '#16a34a' : '#dc2626')
+                                    : (selected ? '#7c3aed' : '#cbd5e1');
+                                  return (
+                                    <button
+                                      key={opt}
+                                      type="button"
+                                      onClick={() => {
+                                        setInteractiveInputs(prev => ({ ...prev, [sum.id]: { ...(prev[sum.id] || {}), __option: opt } }));
+                                        setInteractiveChecked(prev => ({ ...prev, [sum.id]: undefined }));
+                                      }}
+                                      style={{
+                                        padding: '5px 12px',
+                                        borderRadius: '8px',
+                                        border: `1.5px solid ${optBorder}`,
+                                        background: selected ? '#ede9fe' : '#ffffff',
+                                        color: selected ? '#5b21b6' : '#334155',
+                                        fontSize: '0.8rem',
+                                        fontWeight: 800,
+                                        cursor: 'pointer'
+                                      }}
+                                    >
+                                      {opt}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Numeric Answer Fields */}
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.7rem', marginBottom: '0.85rem' }}>
+                            {(sum.fields || []).map((f) => {
+                              const fOk = result?.fieldStatus?.[f.key];
+                              const inputBorder = result?.checked
+                                ? (fOk ? '2px solid #16a34a' : '2px solid #ef4444')
+                                : '1px solid #cbd5e1';
+                              return (
+                                <div key={f.key}>
+                                  <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
+                                    {f.label}
+                                  </label>
+                                  <input
+                                    type="text"
+                                    inputMode="numeric"
+                                    placeholder="Enter ₹ amount"
+                                    value={ans[f.key] ?? ''}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      setInteractiveInputs(prev => ({ ...prev, [sum.id]: { ...(prev[sum.id] || {}), [f.key]: val } }));
+                                      setInteractiveChecked(prev => ({ ...prev, [sum.id]: undefined }));
+                                    }}
+                                    style={{
+                                      width: '100%',
+                                      padding: '0.48rem 0.65rem',
+                                      borderRadius: '8px',
+                                      border: inputBorder,
+                                      background: '#ffffff',
+                                      fontSize: '0.88rem',
+                                      fontWeight: 700,
+                                      boxSizing: 'border-box'
+                                    }}
+                                  />
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          {/* Action Buttons & Live Feedback */}
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                              <button
+                                type="button"
+                                onClick={() => checkSum(sum)}
+                                style={{ background: '#7c3aed', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '6px 14px', fontSize: '0.82rem', fontWeight: 800, cursor: 'pointer' }}
+                              >
+                                Check Sum
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setInteractiveShowSteps(prev => ({ ...prev, [sum.id]: !prev[sum.id] }))}
+                                style={{ background: '#ffffff', color: '#334155', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '6px 12px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                              >
+                                {stepsOpen ? 'Hide Working' : 'Show Working'}
+                              </button>
+                            </div>
+
+                            {result?.checked && (
+                              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: result.allCorrect ? '#15803d' : '#c2410c' }}>
+                                {result.allCorrect
+                                  ? '✅ Perfect! All values matched.'
+                                  : (!result.optOk ? '⚠️ Check the selected GST Type and highlighted ₹ boxes.' : '⚠️ Check the red highlighted ₹ box(es) and try again.')}
+                              </span>
+                            )}
+                          </div>
+
+                          {stepsOpen && (
+                            <div style={{ marginTop: '0.75rem', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.75rem 0.9rem' }}>
+                              <div style={{ fontWeight: 800, fontSize: '0.8rem', color: '#1d4ed8', marginBottom: '4px' }}>
+                                Step-by-Step Working:
+                              </div>
+                              {(sum.steps || []).map((st, stI) => (
+                                <div key={stI} style={{ fontSize: '0.83rem', color: '#334155', lineHeight: 1.5, marginBottom: stI < sum.steps.length - 1 ? '3px' : 0 }}>
+                                  • {st}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
               <button className="btn btn-outline" onClick={() => handleTabChange('overview')}>Back</button>

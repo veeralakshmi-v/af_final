@@ -3893,39 +3893,230 @@ Part 3: Financial & Managerial Deliverables
       "Learn the 5 standard GST tax slabs (0%, 5%, 12%, 18%, 28%) and the concept of Input Tax Credit (ITC).",
       "Use AI to explain GST mechanics and classify real-world business transactions into exact tax buckets."
     ],
-    explanation: `Goods and Services Tax (GST) is a unified, destination-based indirect tax levied on the manufacture, sale, and consumption of goods and services throughout India. Replacing a complex web of cascading taxes (VAT, Service Tax, Excise, CST), GST operates on a dual-tier structure where both the Central and State Governments levy tax simultaneously on a common taxable base.`,
+    explanation: `Goods and Services Tax (GST) is India’s unified "One Nation, One Tax" indirect tax on goods (HSN) and services (SAC). Same-state sales split 50:50 into CGST + SGST (or CGST + UTGST), while cross-state sales charge 100% IGST.`,
     explanationSections: [
       {
-        type: 'intro',
-        title: '1. What is GST & The Dual Model Structure?',
-        content: '• One Nation, One Tax: GST replaced multiple indirect taxes with a transparent value-added tax system across India.\n• The Dual GST Architecture:\n  1. Intra-State Supply (Within the same State/UT): Both Central and State Governments share the tax equally.\n     → CGST (Central GST): Revenue collected by the Central Government.\n     → SGST (State GST): Revenue collected by the State Government.\n     → UTGST (Union Territory GST): Replaces SGST in Union Territories without legislatures (e.g., Andaman & Nicobar, Chandigarh, Ladakh).\n  2. Inter-State Supply (Between two different States or Import/SEZ):\n     → IGST (Integrated GST): Collected by the Central Government and apportioned between Centre and destination State.',
-        icon: 'TrendingUp',
+        type: 'tally_path_cards',
+        title: '1. Dual GST Structure (Which Tax Applies?)',
+        color: '#2563eb',
+        summary: 'Pick CGST + SGST, CGST + UTGST, or IGST based on the Seller’s State and Buyer’s State:',
+        cards: [
+          {
+            heading: 'Intra-State (Same State)',
+            path: 'CGST (50%) + SGST (50%)',
+            desc: 'Seller & Buyer in the same state (e.g. Chennai → Madurai, Tamil Nadu). 18% GST splits into 9% CGST + 9% SGST.',
+            accent: '#059669'
+          },
+          {
+            heading: 'Inter-State (Cross-State)',
+            path: 'IGST (100%)',
+            desc: 'Seller & Buyer in different states or Imports (e.g. Chennai TN → Bengaluru KA). 18% GST stays combined as 18% IGST.',
+            accent: '#2563eb'
+          },
+          {
+            heading: 'Union Territory (No Legislature)',
+            path: 'CGST (50%) + UTGST (50%)',
+            desc: 'Local sale inside UTs without legislature (Chandigarh, Ladakh, Andaman). 5% GST splits into 2.5% CGST + 2.5% UTGST.',
+            accent: '#7c3aed'
+          }
+        ]
+      },
+      {
+        type: 'tally_table',
+        title: '2. 5 GST Tax Slabs & 50:50 Split Reference',
+        path: 'Standard Indian GST Slabs (CBIC)',
+        subtitle: 'Check how each GST slab divides between Intra-State (CGST + SGST) and Inter-State (IGST) on a ₹10,000 item:',
+        color: '#059669',
+        headers: ['GST Slab', 'CGST + SGST (Same State)', 'IGST (Other State)', 'Common Business Examples', 'Tax on ₹10,000'],
+        rows: [
+          ['0% (Exempt)', '0% + 0%', '0%', 'Fresh Milk, Grains, Healthcare, Books', '₹0'],
+          ['5% (Essential)', '2.5% + 2.5%', '5%', 'Tea/Coffee, Sugar, Economy Transport, Solar', '₹500'],
+          ['12% (Standard Low)', '6% + 6%', '12%', 'Processed Food, Medical Equipment', '₹1,200'],
+          ['18% (Standard IT)', '9% + 9%', '18%', 'Laptops, Monitors, Software, Repair Services', '₹1,800'],
+          ['28% (Luxury)', '14% + 14%', '28%', 'Air Conditioners, Cars, Luxury Appliances', '₹2,800']
+        ]
+      },
+      {
+        type: 'comparison',
+        title: '3. HSN Code (Goods) vs SAC Code (Services)',
+        leftTitle: 'HSN — Physical Goods & Stock',
+        leftDesc: '• Harmonized System of Nomenclature (8-digit international code).\n• Turnover > ₹5 Cr → Mandatory 6-digit HSN.\n• Turnover ≤ ₹5 Cr → 4-digit HSN on B2B bills.\n• Examples: 8471 (Laptops/PCs), 8528 (Monitors & TVs).',
+        rightTitle: 'SAC — Intangible Services',
+        rightDesc: '• Services Accounting Code (6-digit CBIC code).\n• Always begins with prefix "99".\n• Examples: 9983 (IT & Software Services), 9965 (Freight), 9972 (Rent).\n• Mandatory on all service invoices in Tally.',
+        icon: 'RefreshCw',
         color: '#2563eb',
         bgColor: 'rgba(37, 99, 235, 0.03)'
       },
       {
-        type: 'card',
-        title: '2. Tax Rate Slabs & The 50:50 Intra-State Rule',
-        content: '• Common GST Tax Slabs in India:\n  • 0% (Nil Rated / Exempt): Essential food grains, fresh milk, unbranded staples, healthcare.\n  • 5%: Packaged foods, transport services, economy footwear, tea/coffee, solar panels.\n  • 12%: Processed foods, business class air travel, medical instruments, computers.\n  • 18% (Standard Rate): IT hardware, electronics, telecom, restaurants, software, capital machinery.\n  • 28% (Luxury / Demerit): Motor vehicles, air conditioners, tobacco, aerated drinks.\n• The 50:50 Division Rule for Intra-State Sales:\n  → If GST rate is 18%: 9% CGST + 9% SGST\n  → If GST rate is 28%: 14% CGST + 14% SGST\n  → If GST rate is 5%: 2.5% CGST + 2.5% SGST.',
-        icon: 'Percent',
-        color: '#059669',
-        bgColor: 'rgba(5, 150, 105, 0.03)'
+        type: 'gst_interactive_lab',
+        title: '4. Live GST & Input Tax Credit (ITC) Calculator Sandbox',
+        subtitle: 'Test any Taxable Value, State Route, and GST Slab — or calculate Net Tax Payable after ITC live below:'
       },
       {
-        type: 'comparison',
-        title: '3. HSN vs SAC Classification Codes',
-        leftTitle: 'HSN (Harmonized System of Nomenclature)',
-        leftDesc: '• Used for Goods and physical inventory items.\n• Globally recognized 8-digit international coding system.\n• In India, businesses quote 4, 6, or 8 digits based on annual turnover:\n  → Turnover > ₹5 Crore: Mandatory 6-digit HSN on all B2B invoices.\n  → Turnover <= ₹5 Crore: 4-digit HSN on B2B invoices.\n• Example: HSN 8471 (Computers & Laptops), HSN 8528 (Monitors & TVs).',
-        rightTitle: 'SAC (Services Accounting Code)',
-        rightDesc: '• Used exclusively for Services (intangible offerings).\n• 6-digit classification issued by the Central Board of Indirect Taxes & Customs (CBIC).\n• Always begins with the prefix 99 (e.g. 9983 for Information Technology & Software Consulting, 9972 for Real Estate services, 9965 for Freight transport).\n• Mandatory on all service billing invoices.'
-      },
-      {
-        type: 'tip',
-        title: '4. Understanding Input Tax Credit (ITC)',
-        content: '• Input Tax Credit (ITC) allows a business to deduct the GST paid on purchases (Input GST) from the GST collected on sales (Output GST).\n• Formula: Net GST Payable to Government = Output GST Collected minus Eligible Input Tax Credit.\n• Condition: Both buyer and seller must report valid GSTIN, file returns, and match invoices on the GST Portal.',
-        icon: 'ShieldCheck',
+        type: 'tally_table',
+        title: '5. Quick Invoice & ITC Settlement Reference',
+        path: 'Net GST Payable = Output GST − Input Tax Credit (ITC)',
+        subtitle: 'See how Input GST paid on stock reduces the Output GST collected from customers:',
         color: '#7c3aed',
-        bgColor: 'rgba(124, 58, 237, 0.03)'
+        headers: ['Scenario', 'Taxable Value', 'Tax Applied', 'Final / Net Payable'],
+        rows: [
+          ['Local Sale (Chennai → Madurai)', '₹10,000 @ 18%', 'CGST ₹900 + SGST ₹900', 'Total Invoice = ₹11,800'],
+          ['Inter-State Sale (Chennai → Bengaluru)', '₹10,000 @ 18%', 'IGST ₹1,800', 'Total Invoice = ₹11,800'],
+          ['Monthly ITC Settlement', 'Output ₹50,000 − Input ₹32,000', 'Adjusted via Input Tax Credit', 'Pay Govt = ₹18,000 Net']
+        ]
+      }
+    ],
+    interactiveSums: [
+      {
+        id: 'gst_sum_1',
+        badge: 'Intra-State • 18%',
+        title: 'Chennai → Madurai Laptop Sale',
+        problem: 'Alpha Fly Traders (Chennai, TN) sells 1 Laptop to a college in Madurai (Tamil Nadu) for ₹40,000 + 18% GST.',
+        choiceLabel: '1. Pick Applicable GST Routing',
+        options: ['CGST + SGST', 'IGST', 'CGST + UTGST'],
+        correctOption: 'CGST + SGST',
+        fields: [
+          { key: 'tax1', label: 'CGST (9%) ₹', answer: 3600 },
+          { key: 'tax2', label: 'SGST (9%) ₹', answer: 3600 },
+          { key: 'total', label: 'Grand Total ₹', answer: 47200 }
+        ],
+        steps: [
+          'Chennai and Madurai are both in Tamil Nadu → Intra-State Supply (CGST + SGST).',
+          'CGST (9% of ₹40,000) = ₹3,600 | SGST (9% of ₹40,000) = ₹3,600.',
+          'Grand Invoice Total = ₹40,000 + ₹3,600 + ₹3,600 = ₹47,200.'
+        ]
+      },
+      {
+        id: 'gst_sum_2',
+        badge: 'Inter-State • 18%',
+        title: 'Chennai (TN) → Bengaluru (KA) Printer Sale',
+        problem: 'Alpha Fly Traders (Tamil Nadu) ships Laser Printers worth ₹60,000 to a buyer in Bengaluru (Karnataka) at 18% GST.',
+        choiceLabel: '1. Pick Applicable GST Routing',
+        options: ['CGST + SGST', 'IGST', 'CGST + UTGST'],
+        correctOption: 'IGST',
+        fields: [
+          { key: 'igst', label: 'IGST (18%) ₹', answer: 10800 },
+          { key: 'total', label: 'Grand Total ₹', answer: 70800 }
+        ],
+        steps: [
+          'Tamil Nadu to Karnataka crosses state borders → Inter-State Supply (100% IGST).',
+          'IGST (18% of ₹60,000) = ₹10,800 (CGST & SGST are ₹0).',
+          'Grand Invoice Total = ₹60,000 + ₹10,800 = ₹70,800.'
+        ]
+      },
+      {
+        id: 'gst_sum_3',
+        badge: 'Union Territory • 5%',
+        title: 'Chandigarh Local Essential Supply',
+        problem: 'A distributor in Chandigarh (Union Territory without legislature) supplies essential packaged goods locally for ₹20,000 + 5% GST.',
+        choiceLabel: '1. Pick Applicable GST Routing',
+        options: ['CGST + SGST', 'IGST', 'CGST + UTGST'],
+        correctOption: 'CGST + UTGST',
+        fields: [
+          { key: 'cgst', label: 'CGST (2.5%) ₹', answer: 500 },
+          { key: 'utgst', label: 'UTGST (2.5%) ₹', answer: 500 },
+          { key: 'total', label: 'Grand Total ₹', answer: 21000 }
+        ],
+        steps: [
+          'Chandigarh is a UT without a legislature → CGST + UTGST (50:50 split).',
+          '2.5% CGST on ₹20,000 = ₹500 | 2.5% UTGST on ₹20,000 = ₹500.',
+          'Grand Invoice Total = ₹20,000 + ₹500 + ₹500 = ₹21,000.'
+        ]
+      },
+      {
+        id: 'gst_sum_4',
+        badge: 'Luxury Slab • 28%',
+        title: 'Same-State Air Conditioner Sale (28% Slab)',
+        problem: 'An electronics showroom in Coimbatore (TN) sells an AC unit to a customer in Salem (TN) for ₹50,000 + 28% GST.',
+        choiceLabel: '1. Pick Applicable GST Routing',
+        options: ['CGST + SGST', 'IGST', 'CGST + UTGST'],
+        correctOption: 'CGST + SGST',
+        fields: [
+          { key: 'cgst', label: 'CGST (14%) ₹', answer: 7000 },
+          { key: 'sgst', label: 'SGST (14%) ₹', answer: 7000 },
+          { key: 'total', label: 'Grand Total ₹', answer: 64000 }
+        ],
+        steps: [
+          'Coimbatore to Salem is within Tamil Nadu → 28% splits into 14% CGST + 14% SGST.',
+          '14% of ₹50,000 = ₹7,000 CGST + ₹7,000 SGST = ₹14,000 total GST.',
+          'Grand Total = ₹50,000 + ₹14,000 = ₹64,000.'
+        ]
+      },
+      {
+        id: 'gst_sum_5',
+        badge: 'Service Invoice • SAC 9983',
+        title: 'Cross-State Software Consulting Bill',
+        problem: 'A Bengaluru (KA) IT company bills ₹1,50,000 for cloud setup services (SAC 9983, 18% GST) to a client in Pune (Maharashtra).',
+        choiceLabel: '1. Pick Code & GST Routing',
+        options: ['SAC 9983 + IGST', 'HSN 8471 + CGST/SGST', 'SAC 9983 + CGST/SGST'],
+        correctOption: 'SAC 9983 + IGST',
+        fields: [
+          { key: 'igst', label: 'IGST (18%) ₹', answer: 27000 },
+          { key: 'total', label: 'Grand Total ₹', answer: 177000 }
+        ],
+        steps: [
+          'Software Consulting is a service → SAC 9983. Karnataka to Maharashtra → Inter-State IGST.',
+          'IGST (18% of ₹1,50,000) = ₹27,000.',
+          'Grand Invoice Total = ₹1,50,000 + ₹27,000 = ₹1,77,000.'
+        ]
+      },
+      {
+        id: 'gst_sum_6',
+        badge: 'Multi-Qty • HSN 8528',
+        title: 'Quantity × Rate Invoice Sum (5 Monitors)',
+        problem: 'Sold 5 Dell 24" Monitors (HSN 8528) @ ₹12,000 each within Tamil Nadu at 18% GST. Find Taxable Value, CGST, SGST & Total.',
+        choiceLabel: '1. Pick Applicable GST Routing',
+        options: ['CGST + SGST', 'IGST', 'CGST + UTGST'],
+        correctOption: 'CGST + SGST',
+        fields: [
+          { key: 'base', label: 'Taxable Value (5×12,000) ₹', answer: 60000 },
+          { key: 'cgst', label: 'CGST (9%) ₹', answer: 5400 },
+          { key: 'sgst', label: 'SGST (9%) ₹', answer: 5400 },
+          { key: 'total', label: 'Grand Total ₹', answer: 70800 }
+        ],
+        steps: [
+          'Taxable Base Value = 5 × ₹12,000 = ₹60,000.',
+          'Same State (TN) @ 18% → CGST 9% = ₹5,400 | SGST 9% = ₹5,400.',
+          'Grand Invoice Total = ₹60,000 + ₹5,400 + ₹5,400 = ₹70,800.'
+        ]
+      },
+      {
+        id: 'gst_sum_7',
+        badge: 'Input Tax Credit (ITC)',
+        title: 'Compute Net GST Payable Using ITC',
+        problem: 'A shop bought laptops for ₹1,00,000 (paid 18% Input GST) and sold them to customers for ₹1,50,000 (collected 18% Output GST). Calculate Net Cash Payable to Government.',
+        choiceLabel: '1. Select Correct ITC Formula',
+        options: ['Output GST − Input ITC', 'Output GST + Input ITC', 'Input ITC − Output GST'],
+        correctOption: 'Output GST − Input ITC',
+        fields: [
+          { key: 'input', label: 'Input GST Paid (18%) ₹', answer: 18000 },
+          { key: 'output', label: 'Output GST Collected (18%) ₹', answer: 27000 },
+          { key: 'net', label: 'Net GST Payable to Govt ₹', answer: 9000 }
+        ],
+        steps: [
+          'Input GST paid on ₹1,00,000 purchase @ 18% = ₹18,000 (ITC Credit).',
+          'Output GST collected on ₹1,50,000 sale @ 18% = ₹27,000.',
+          'Net Cash Payable = ₹27,000 − ₹18,000 = ₹9,000 (which is 18% on the ₹50,000 profit margin!).'
+        ]
+      },
+      {
+        id: 'gst_sum_8',
+        badge: 'Inter-State Purchase + Local Sale ITC',
+        title: 'IGST Input Credit vs Local CGST/SGST Output',
+        problem: 'Shop bought ₹20,000 stock from Bengaluru (paid 18% IGST) and sold it locally in Madurai (TN) for ₹30,000 (collected 18% GST = 9% CGST + 9% SGST). Find Net GST Payable.',
+        choiceLabel: '1. Can Input IGST offset Local CGST/SGST?',
+        options: ['Yes — ITC Set-off Allowed', 'No — Must Pay Full ₹5,400'],
+        correctOption: 'Yes — ITC Set-off Allowed',
+        fields: [
+          { key: 'input', label: 'Input IGST (18% of 20k) ₹', answer: 3600 },
+          { key: 'output', label: 'Output GST (18% of 30k) ₹', answer: 5400 },
+          { key: 'net', label: 'Net GST Payable ₹', answer: 1800 }
+        ],
+        steps: [
+          'Input IGST Credit available = 18% of ₹20,000 = ₹3,600.',
+          'Output GST collected (₹2,700 CGST + ₹2,700 SGST) = ₹5,400.',
+          'Net Cash Payable = ₹5,400 − ₹3,600 = ₹1,800.'
+        ]
       }
     ],
     demonstration: `GST Practical Math & Tax Calculation Mechanics:
