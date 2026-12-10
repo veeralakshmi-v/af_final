@@ -1,5 +1,6 @@
 // Detailed 41-day course database for the Complete Accounting Practice course
 import gstSetupGuideImg from '../../assets/tally_day24_gst_setup_guide.jpg';
+import gstWorkflowImg from '../../assets/tally_day24_gst_workflow.jpg';
 
 export const tallyDaysData = {
   day1: {
@@ -4519,6 +4520,72 @@ Please provide a detailed classification table:
         color: '#059669',
         image: gstSetupGuideImg,
         alt: 'GST Setup in TallyPrime - Quick 3-Step Configuration Guide'
+      }
+    ],
+    gstWorkflowSections: [
+      {
+        type: 'image_card',
+        title: 'GST Workflow in TallyPrime (Complete 8-Step Guide • எளிய முறை வழிகாட்டி)',
+        subtitle: 'Follow these 8 connected steps end-to-end — from enabling GST in F11 Features to filing GSTR-1 & GSTR-3B returns:',
+        color: '#0f766e',
+        image: gstWorkflowImg,
+        alt: 'GST Workflow in TallyPrime - Complete Step-by-Step Guide'
+      },
+      {
+        type: 'tally_path_cards',
+        title: 'Step-by-Step Bilingual Summary (Steps 1 to 8)',
+        color: '#059669',
+        summary: 'Quick English + தமிழ் reference for every stage of the TallyPrime GST Workflow:',
+        cards: [
+          {
+            heading: '1. Enable GST in Company',
+            path: 'F11 Features → GST = Yes & GSTIN',
+            desc: 'Turn on GST in F11 Features & enter GSTIN.\nதமிழ்: F11-ல் GST-ஐ ஆன் செய்து GSTIN-ஐ உள்ளிடவும்.',
+            accent: '#059669'
+          },
+          {
+            heading: '2. Create GST Ledgers',
+            path: 'Create > Ledger (Duties & Taxes)',
+            desc: 'Create CGST, SGST, IGST, Sales & Purchase ledgers.\nதமிழ்: CGST, SGST, IGST, விற்பனை & கொள்முதல் லெட்ஜர்கள்.',
+            accent: '#059669'
+          },
+          {
+            heading: '3. Create Stock Items',
+            path: 'Create > Stock Item (HSN & Rate)',
+            desc: 'Enter Product Name, HSN Code & GST Rate %.\nதமிழ்: பொருள் பெயர், HSN குறியீடு மற்றும் GST வரி விகிதம்.',
+            accent: '#059669'
+          },
+          {
+            heading: '4. Create Party Ledgers',
+            path: 'Create > Ledger (Debtors / Creditors)',
+            desc: 'Enter Customer & Supplier State, Type & GSTIN.\nதமிழ்: வாடிக்கையாளர் மற்றும் சப்ளையர் GST விவரங்கள்.',
+            accent: '#059669'
+          },
+          {
+            heading: '5. Enter Purchase Voucher (F9)',
+            path: 'Vouchers > F9 Purchase',
+            desc: 'Record buying goods with Input GST.\nதமிழ்: GST உடன் கொள்முதல் ரசீது பதிவு.',
+            accent: '#2563eb'
+          },
+          {
+            heading: '6. Enter Sales Voucher (F8)',
+            path: 'Vouchers > F8 Sales',
+            desc: 'Record selling goods with Output GST.\nதமிழ்: GST உடன் விற்பனை ரசீது பதிவு.',
+            accent: '#2563eb'
+          },
+          {
+            heading: '7. Check GST Reports',
+            path: 'Display > Statutory Reports > GST',
+            desc: 'Verify Input GST, Output GST & Net Tax Liability.\nதமிழ்: உள்வரும்/வெளிவரும் வரி மற்றும் வரிப் பொறுப்பு சரிபார்ப்பு.',
+            accent: '#7c3aed'
+          },
+          {
+            heading: '8. File GST Returns',
+            path: 'GSTR-1 (11th) & GSTR-3B (20th)',
+            desc: 'Export JSON and file GSTR-1 & GSTR-3B.\nதமிழ்: GSTR-1 மற்றும் GSTR-3B வரிக் கணக்கு தாக்கல்.',
+            accent: '#7c3aed'
+          }
+        ]
       }
     ],
     demonstration: `Step-by-Step GST Setup Blueprint in Tally Prime:

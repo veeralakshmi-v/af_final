@@ -928,6 +928,7 @@ export const tallyCourseData = [
     title: 'Day 24 — GST Setup in Tally',
       items: [
         { id: 'overview', label: 'Overview & Concept', icon: <BookOpen size={18} /> },
+        { id: 'gst_workflow', label: 'GST Workflow (8 Steps)', icon: <GitBranch size={18} /> },
         { id: 'practical', label: 'Tally Practical', icon: <Settings size={18} /> },
         { id: 'assignment', label: 'Assignment', icon: <FileText size={18} /> },
         { id: 'quiz', label: 'Quick Quiz', icon: <CheckCircle size={18} /> },

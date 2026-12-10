@@ -354,7 +354,16 @@ export default function TallyCourseDay({
                 { id: 'quiz', label: '5. Quick Quiz' },
                 { id: 'reflection', label: '6. Self Check' }
               ]
-            : [
+            : Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0
+              ? [
+                  { id: 'overview', label: '1. Visual Concept' },
+                  { id: 'gst_workflow', label: '2. GST Workflow (8 Steps)' },
+                  { id: 'practical', label: '3. Tally Practical' },
+                  { id: 'assignment', label: '4. Assignment' },
+                  { id: 'quiz', label: '5. Quick Quiz' },
+                  { id: 'reflection', label: '6. Self Check' }
+                ]
+              : [
                 { id: 'overview', label: '1. Visual Concept' },
                 { id: 'practical', label: '2. Tally Practical' },
                 { id: 'assignment', label: '3. Assignment' },
@@ -1363,8 +1372,90 @@ export default function TallyCourseDay({
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
-              <button className="btn btn-primary" onClick={() => handleTabChange(Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0 ? 'gst_forms' : 'practical')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                {Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0 ? 'Next: Taxable Types, GSTIN & Returns' : 'Proceed to Practical'} <ArrowRight size={16} />
+              <button
+                className="btn btn-primary"
+                onClick={() => handleTabChange(
+                  Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0
+                    ? 'gst_forms'
+                    : Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0
+                      ? 'gst_workflow'
+                      : 'practical'
+                )}
+                style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+              >
+                {Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0
+                  ? 'Next: Taxable Types, GSTIN & Returns'
+                  : Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0
+                    ? 'Next: GST Workflow (8 Steps)'
+                    : 'Proceed to Practical'} <ArrowRight size={16} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* TAB 1C: GST WORKFLOW IN TALLYPRIME (Shown when dayData.gstWorkflowSections exists) */}
+        {activeTab === 'gst_workflow' && Array.isArray(dayData.gstWorkflowSections) && (
+          <motion.div
+            key="gst_workflow"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.2 }}
+            className="learning-card"
+          >
+            <div style={{ marginBottom: '1.5rem' }}>
+              <h3 style={{ color: '#0f172a', margin: '0 0 0.4rem 0', fontSize: '1.22rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <RefreshCw size={21} color="#059669" /> GST Workflow in TallyPrime (8-Step End-to-End Guide)
+              </h3>
+              <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem' }}>
+                Visual workflow showing every step from Company GST Setup (F11) to Purchase/Sales Vouchers and GSTR-1 / GSTR-3B filing.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gap: '1.35rem' }}>
+              {dayData.gstWorkflowSections.map((sec, idx) => {
+                if (sec.type === 'image_card') {
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: `4px solid ${sec.color || '#059669'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                      <h4 style={{ margin: '0 0 0.45rem 0', color: '#0f172a', fontWeight: 900, fontSize: '1.12rem' }}>{sec.title}</h4>
+                      {sec.subtitle && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.88rem', lineHeight: 1.55 }}>{sec.subtitle}</p>}
+                      <div style={{ display: 'flex', justifyContent: 'center', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.85rem' }}>
+                        <img
+                          src={sec.image}
+                          alt={sec.alt || sec.title}
+                          style={{ maxWidth: '640px', width: '100%', height: 'auto', borderRadius: '10px', boxShadow: '0 6px 18px rgba(15,23,42,0.08)', display: 'block' }}
+                        />
+                      </div>
+                    </div>
+                  );
+                }
+                if (sec.type === 'tally_path_cards') {
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#059669'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+                      <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+                      {sec.summary && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.9rem', lineHeight: 1.55 }}>{sec.summary}</p>}
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
+                        {(sec.cards || []).map((c, cIdx) => (
+                          <div key={cIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: `4px solid ${c.accent || sec.color || '#059669'}`, borderRadius: '12px', padding: '0.95rem' }}>
+                            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>{c.heading}</div>
+                            {c.path && (
+                              <div style={{ background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.74rem', padding: '4px 8px', borderRadius: '6px', marginBottom: '0.45rem', lineHeight: 1.4 }}>{c.path}</div>
+                            )}
+                            <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{c.desc}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+                return null;
+              })}
+            </div>
+
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.75rem' }}>
+              <button className="btn btn-outline" onClick={() => handleTabChange('overview')}>Back to Overview</button>
+              <button className="btn btn-primary" onClick={() => handleTabChange('practical')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                Proceed to Tally Practical <ArrowRight size={16} />
               </button>
             </div>
           </motion.div>
