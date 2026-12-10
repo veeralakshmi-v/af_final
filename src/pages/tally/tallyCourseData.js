@@ -4155,8 +4155,43 @@ Part 3: Financial & Managerial Deliverables
         ]
       },
       {
+        type: 'tally_gst_reports_menu',
+        title: '7. Tally Prime Menu: Statutory Reports → GST Reports',
+        path: 'Gateway of Tally > Display More Reports (D) > Statutory Reports (O) > GST Reports (G)',
+        subtitle: 'Click any option in this Tally Prime GST Reports screen (or check its blue shortcut letter) to see what it shows and when to use it:',
+        defaultSelected: 'gstr_3b',
+        menuGroups: [
+          {
+            heading: 'GST RETURNS / COMPUTATIONS',
+            items: [
+              { id: 'track', prefix: 'T', keyChar: 'R', suffix: 'ack GST Return Activities', path: 'D → O → G → R', summary: 'One dashboard tracking all pending/signed/exported returns, uncertain transactions needing HSN or GSTIN fixes, and filing status.' },
+              { id: 'gstr_1', prefix: 'GSTR-', keyChar: '1', suffix: '', path: 'D → O → G → 1', summary: 'Shows all Sales Bills (B2B, B2C Large/Small, Credit/Debit Notes, HSN Summary) ready to export as JSON for monthly GSTR-1 upload.' },
+              { id: 'gstr_3b', prefix: 'GSTR-', keyChar: '3', suffix: 'B', path: 'D → O → G → 3', summary: 'Computes Total Output GST minus Eligible Input Tax Credit (ITC) and shows your Net Cash Tax Payable to Government via Challan.' },
+              { id: 'annual', prefix: '', keyChar: 'A', suffix: 'nnual Computation', path: 'D → O → G → A', summary: 'Full-year summary of outward supplies, inward ITC, HSN summary, and tax paid across 12 months for preparing GSTR-9 Annual Return.' }
+            ]
+          },
+          {
+            heading: 'RECONCILIATION REPORTS',
+            items: [
+              { id: 'gstr1_rec', prefix: '', keyChar: 'G', suffix: 'STR-1 Reconciliation', path: 'D → O → G → G', summary: 'Matches your Tally Sales Register against the GST Portal GSTR-1 to catch missing, mismatched, or cancelled invoices.' },
+              { id: 'gstr2a_rec', prefix: 'GSTR-', keyChar: '2', suffix: 'A Reconciliation', path: 'D → O → G → 2', summary: 'Imports supplier-uploaded purchase JSON (GSTR-2A) and highlights bills missing in Tally or where supplier did not upload.' },
+              { id: 'gstr2b_rec', prefix: 'GSTR-', keyChar: 'B', suffix: '', displayParts: ['GSTR-2', 'B', ' Reconciliation'], path: 'D → O → G → B', summary: 'Reconciles your Purchase Vouchers with the static monthly GSTR-2B ITC statement before claiming ITC in GSTR-3B.' },
+              { id: 'challan_rec', prefix: '', keyChar: 'C', suffix: 'hallan Reconciliation', path: 'D → O → G → C', summary: 'Tracks GST tax payment challans (PMT-06 / CPIN) and verifies bank payment dates against portal tax ledgers.' }
+            ]
+          },
+          {
+            heading: 'SYSTEM, UTILITIES & OTHER REPORTS',
+            items: [
+              { id: 'ims', prefix: 'Invoice ', keyChar: 'M', suffix: 'anagement System (IMS)', path: 'D → O → G → M', summary: 'Allows you to Accept, Reject, or keep Pending supplier invoices synced from the GST Portal Invoice Management System.' },
+              { id: 'utilities', prefix: 'GST ', keyChar: 'U', suffix: 'tilities', path: 'D → O → G → U', summary: 'Verify party GSTIN/HSN validity online, update HSN/Rate details, and access e-Way Bill / e-Invoice portal utilities.' },
+              { id: 'other', prefix: '', keyChar: 'O', suffix: 'ther Reports', path: 'D → O → G → O', summary: 'Opens GST Rate Setup, e-Way Bill Register, e-Invoice Register, and CMP-08 (Composition) / GSTR-4 reports.' }
+            ]
+          }
+        ]
+      },
+      {
         type: 'practical_sums',
-        title: '7. Worked Sums: Taxable Type, GSTR-1 & GSTR-3B Filing Calculation',
+        title: '8. Worked Sums: Taxable Type, GSTR-1 & GSTR-3B Filing Calculation',
         subtitle: 'See how real monthly sales and purchases flow from GSTR-1 and GSTR-2B into GSTR-3B Tax Payment:',
         color: '#059669',
         sums: [

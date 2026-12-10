@@ -179,6 +179,7 @@ export default function TallyCourseDay({
   const [itcBuyPrice, setItcBuyPrice] = useState('30000');
   const [itcSellPrice, setItcSellPrice] = useState('40000');
   const [gstinInput, setGstinInput] = useState('33AAACA1234A1Z5');
+  const [selectedGstMenu, setSelectedGstMenu] = useState('gstr_3b');
   const [interactiveInputs, setInteractiveInputs] = useState({});
   const [interactiveChecked, setInteractiveChecked] = useState({});
   const [interactiveShowSteps, setInteractiveShowSteps] = useState({});
@@ -760,7 +761,109 @@ export default function TallyCourseDay({
                       );
                     }
 
-                    if (sec.type === 'practical_sums') {
+                    if (sec.type === 'tally_gst_reports_menu') {
+                  const allItems = (sec.menuGroups || []).flatMap(grp => grp.items || []);
+                  const activeItem = allItems.find(it => it.id === selectedGstMenu) || allItems.find(it => it.id === sec.defaultSelected) || allItems[0];
+
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #1d5fa7', borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.45rem' }}>
+                        <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 900, fontSize: '1.12rem' }}>{sec.title}</h4>
+                        {sec.path && (
+                          <span style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', color: '#334155', fontSize: '0.75rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px', fontFamily: 'monospace' }}>
+                            📍 {sec.path}
+                          </span>
+                        )}
+                      </div>
+                      {sec.subtitle && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.1rem', alignItems: 'start' }}>
+                        {/* Authentic Tally Prime Blue/Yellow GST Reports Menu */}
+                        <div style={{ border: '2px solid #93c5fd', borderRadius: '10px', overflow: 'hidden', background: '#edf4fc', fontFamily: 'system-ui, -apple-system, sans-serif', boxShadow: '0 4px 12px rgba(29,95,167,0.08)' }}>
+                          <div style={{ background: '#1d5fa7', color: '#ffffff', padding: '6px 14px', fontSize: '0.86rem', fontWeight: 700, letterSpacing: '0.01em' }}>
+                            <div style={{ fontSize: '0.7rem', color: '#bfdbfe', fontStyle: 'italic' }}>Statutory Reports</div>
+                            GST Reports
+                          </div>
+                          <div style={{ padding: '0.55rem 0' }}>
+                            {(sec.menuGroups || []).map((grp, gIdx) => (
+                              <div key={grp.heading} style={{ marginTop: gIdx > 0 ? '0.65rem' : '0.15rem' }}>
+                                <div style={{ padding: '2px 16px', fontSize: '0.7rem', fontWeight: 800, color: '#608ec2', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                                  {grp.heading}
+                                </div>
+                                {(grp.items || []).map((item) => {
+                                  const isSelected = activeItem?.id === item.id;
+                                  return (
+                                    <button
+                                      key={item.id}
+                                      type="button"
+                                      onClick={() => setSelectedGstMenu(item.id)}
+                                      style={{
+                                        width: '100%',
+                                        textAlign: 'left',
+                                        border: 'none',
+                                        background: isSelected ? '#fbbf24' : 'transparent',
+                                        padding: '4px 16px',
+                                        fontSize: '0.86rem',
+                                        fontWeight: isSelected ? 700 : 500,
+                                        color: '#0f172a',
+                                        cursor: 'pointer',
+                                        display: 'block'
+                                      }}
+                                    >
+                                      {Array.isArray(item.displayParts) ? (
+                                        <>
+                                          {item.displayParts[0]}
+                                          <strong style={{ color: isSelected ? '#0f172a' : '#1d5fa7' }}>{item.displayParts[1]}</strong>
+                                          {item.displayParts[2]}
+                                        </>
+                                      ) : (
+                                        <>
+                                          {item.prefix}
+                                          <strong style={{ color: isSelected ? '#0f172a' : '#1d5fa7' }}>{item.keyChar}</strong>
+                                          {item.suffix}
+                                        </>
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ))}
+                            <div style={{ marginTop: '0.75rem', padding: '4px 16px', fontSize: '0.85rem', color: '#475569' }}>
+                              <strong style={{ color: '#1d5fa7' }}>Q</strong>uit (Esc)
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Right Side: Interactive Detail Card for Selected Menu Option */}
+                        {activeItem && (
+                          <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '1.15rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.6rem' }}>
+                              <span style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fcd34d', padding: '3px 10px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 800 }}>
+                                SELECTED MENU ITEM
+                              </span>
+                              <span style={{ background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.75rem', fontWeight: 700, padding: '3px 9px', borderRadius: '6px' }}>
+                                Shortcut: {activeItem.path}
+                              </span>
+                            </div>
+                            <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '1.05rem', fontWeight: 900, color: '#0f172a' }}>
+                              {Array.isArray(activeItem.displayParts)
+                                ? activeItem.displayParts.join('')
+                                : `${activeItem.prefix}${activeItem.keyChar}${activeItem.suffix}`}
+                            </h5>
+                            <p style={{ margin: '0 0 0.9rem 0', fontSize: '0.9rem', color: '#334155', lineHeight: 1.6 }}>
+                              {activeItem.summary}
+                            </p>
+                            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.65rem 0.8rem', fontSize: '0.8rem', color: '#1e40af', fontWeight: 700 }}>
+                              💡 Tip: From Gateway of Tally, press <strong>D → O → G</strong> to open GST Reports, then press <strong style={{ fontFamily: 'monospace' }}>{activeItem.keyChar}</strong> directly!
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
+                if (sec.type === 'practical_sums') {
                       return (
                         <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#2563eb'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
@@ -1423,6 +1526,108 @@ export default function TallyCourseDay({
                     </div>
                   );
                 }
+                if (sec.type === 'tally_gst_reports_menu') {
+                  const allItems = (sec.menuGroups || []).flatMap(grp => grp.items || []);
+                  const activeItem = allItems.find(it => it.id === selectedGstMenu) || allItems.find(it => it.id === sec.defaultSelected) || allItems[0];
+
+                  return (
+                    <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #1d5fa7', borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.04)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.45rem' }}>
+                        <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 900, fontSize: '1.12rem' }}>{sec.title}</h4>
+                        {sec.path && (
+                          <span style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', color: '#334155', fontSize: '0.75rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px', fontFamily: 'monospace' }}>
+                            📍 {sec.path}
+                          </span>
+                        )}
+                      </div>
+                      {sec.subtitle && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.1rem', alignItems: 'start' }}>
+                        {/* Authentic Tally Prime Blue/Yellow GST Reports Menu */}
+                        <div style={{ border: '2px solid #93c5fd', borderRadius: '10px', overflow: 'hidden', background: '#edf4fc', fontFamily: 'system-ui, -apple-system, sans-serif', boxShadow: '0 4px 12px rgba(29,95,167,0.08)' }}>
+                          <div style={{ background: '#1d5fa7', color: '#ffffff', padding: '6px 14px', fontSize: '0.86rem', fontWeight: 700, letterSpacing: '0.01em' }}>
+                            <div style={{ fontSize: '0.7rem', color: '#bfdbfe', fontStyle: 'italic' }}>Statutory Reports</div>
+                            GST Reports
+                          </div>
+                          <div style={{ padding: '0.55rem 0' }}>
+                            {(sec.menuGroups || []).map((grp, gIdx) => (
+                              <div key={grp.heading} style={{ marginTop: gIdx > 0 ? '0.65rem' : '0.15rem' }}>
+                                <div style={{ padding: '2px 16px', fontSize: '0.7rem', fontWeight: 800, color: '#608ec2', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                                  {grp.heading}
+                                </div>
+                                {(grp.items || []).map((item) => {
+                                  const isSelected = activeItem?.id === item.id;
+                                  return (
+                                    <button
+                                      key={item.id}
+                                      type="button"
+                                      onClick={() => setSelectedGstMenu(item.id)}
+                                      style={{
+                                        width: '100%',
+                                        textAlign: 'left',
+                                        border: 'none',
+                                        background: isSelected ? '#fbbf24' : 'transparent',
+                                        padding: '4px 16px',
+                                        fontSize: '0.86rem',
+                                        fontWeight: isSelected ? 700 : 500,
+                                        color: '#0f172a',
+                                        cursor: 'pointer',
+                                        display: 'block'
+                                      }}
+                                    >
+                                      {Array.isArray(item.displayParts) ? (
+                                        <>
+                                          {item.displayParts[0]}
+                                          <strong style={{ color: isSelected ? '#0f172a' : '#1d5fa7' }}>{item.displayParts[1]}</strong>
+                                          {item.displayParts[2]}
+                                        </>
+                                      ) : (
+                                        <>
+                                          {item.prefix}
+                                          <strong style={{ color: isSelected ? '#0f172a' : '#1d5fa7' }}>{item.keyChar}</strong>
+                                          {item.suffix}
+                                        </>
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ))}
+                            <div style={{ marginTop: '0.75rem', padding: '4px 16px', fontSize: '0.85rem', color: '#475569' }}>
+                              <strong style={{ color: '#1d5fa7' }}>Q</strong>uit (Esc)
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Right Side: Interactive Detail Card for Selected Menu Option */}
+                        {activeItem && (
+                          <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '1.15rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.6rem' }}>
+                              <span style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fcd34d', padding: '3px 10px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 800 }}>
+                                SELECTED MENU ITEM
+                              </span>
+                              <span style={{ background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.75rem', fontWeight: 700, padding: '3px 9px', borderRadius: '6px' }}>
+                                Shortcut: {activeItem.path}
+                              </span>
+                            </div>
+                            <h5 style={{ margin: '0 0 0.5rem 0', fontSize: '1.05rem', fontWeight: 900, color: '#0f172a' }}>
+                              {Array.isArray(activeItem.displayParts)
+                                ? activeItem.displayParts.join('')
+                                : `${activeItem.prefix}${activeItem.keyChar}${activeItem.suffix}`}
+                            </h5>
+                            <p style={{ margin: '0 0 0.9rem 0', fontSize: '0.9rem', color: '#334155', lineHeight: 1.6 }}>
+                              {activeItem.summary}
+                            </p>
+                            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', padding: '0.65rem 0.8rem', fontSize: '0.8rem', color: '#1e40af', fontWeight: 700 }}>
+                              💡 Tip: From Gateway of Tally, press <strong>D → O → G</strong> to open GST Reports, then press <strong style={{ fontFamily: 'monospace' }}>{activeItem.keyChar}</strong> directly!
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
                 if (sec.type === 'practical_sums') {
                   return (
                     <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#2563eb'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
