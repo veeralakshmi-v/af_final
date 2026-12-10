@@ -173,11 +173,11 @@ export default function TallyCourseDay({
   const [groupFilter, setGroupFilter] = useState('all');
 
   // Interactive GST Lab & Interactive Practice Sums State
-  const [gstCalcAmount, setGstCalcAmount] = useState(40000);
+  const [gstCalcAmount, setGstCalcAmount] = useState('40000');
   const [gstCalcRate, setGstCalcRate] = useState(18);
   const [gstCalcSupply, setGstCalcSupply] = useState('intra'); // 'intra' | 'inter' | 'ut'
-  const [itcOutputAmt, setItcOutputAmt] = useState(72000);
-  const [itcInputAmt, setItcInputAmt] = useState(45000);
+  const [itcBuyPrice, setItcBuyPrice] = useState('30000');
+  const [itcSellPrice, setItcSellPrice] = useState('40000');
   const [interactiveInputs, setInteractiveInputs] = useState({});
   const [interactiveChecked, setInteractiveChecked] = useState({});
   const [interactiveShowSteps, setInteractiveShowSteps] = useState({});
@@ -781,14 +781,19 @@ export default function TallyCourseDay({
                     }
 
                     if (sec.type === 'gst_interactive_lab') {
+                      const cleanAmtStr = (v) => v.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
                       const base = Number(gstCalcAmount) || 0;
                       const rate = Number(gstCalcRate) || 0;
                       const totalTax = Math.round((base * rate) / 100);
                       const halfTax = Math.round((base * (rate / 2)) / 100);
                       const grandTotal = base + totalTax;
-                      const outVal = Number(itcOutputAmt) || 0;
-                      const inVal = Number(itcInputAmt) || 0;
-                      const netPayable = outVal - inVal;
+
+                      const buyBase = Number(itcBuyPrice) || 0;
+                      const sellBase = Number(itcSellPrice) || 0;
+                      const inputGstPaid = Math.round((buyBase * rate) / 100);
+                      const outputGstColl = Math.round((sellBase * rate) / 100);
+                      const netPayable = outputGstColl - inputGstPaid;
+                      const shopProfit = sellBase - buyBase;
 
                       return (
                         <div key={idx} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderTop: '4px solid #059669', borderRadius: '16px', padding: '1.45rem', boxShadow: '0 6px 18px rgba(15,23,42,0.04)' }}>
@@ -804,31 +809,32 @@ export default function TallyCourseDay({
                             {/* Left: Live GST Invoice Calculator */}
                             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.15rem' }}>
                               <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0f172a', marginBottom: '0.75rem' }}>
-                                🧾 1. Live Tax Invoice Split Calculator
+                                🧾 1. How GST Splits on One Bill
                               </div>
 
                               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                                Taxable Value (₹)
+                                Bill Amount Before Tax (₹)
                               </label>
                               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                                 <input
-                                  type="number"
-                                  min="0"
+                                  type="text"
+                                  inputMode="numeric"
                                   value={gstCalcAmount}
-                                  onChange={(e) => setGstCalcAmount(Math.max(0, Number(e.target.value) || 0))}
+                                  onChange={(e) => setGstCalcAmount(cleanAmtStr(e.target.value))}
+                                  placeholder="0"
                                   style={{ flex: '1 1 120px', padding: '0.5rem 0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.92rem', fontWeight: 700, background: '#ffffff' }}
                                 />
                                 {[10000, 40000, 150000].map(preset => (
                                   <button
                                     key={preset}
                                     type="button"
-                                    onClick={() => setGstCalcAmount(preset)}
+                                    onClick={() => setGstCalcAmount(String(preset))}
                                     style={{
                                       padding: '4px 9px',
                                       borderRadius: '7px',
-                                      border: gstCalcAmount === preset ? '1.5px solid #059669' : '1px solid #cbd5e1',
-                                      background: gstCalcAmount === preset ? '#d1fae5' : '#ffffff',
-                                      color: gstCalcAmount === preset ? '#065f46' : '#475569',
+                                      border: Number(gstCalcAmount) === preset ? '1.5px solid #059669' : '1px solid #cbd5e1',
+                                      background: Number(gstCalcAmount) === preset ? '#d1fae5' : '#ffffff',
+                                      color: Number(gstCalcAmount) === preset ? '#065f46' : '#475569',
                                       fontSize: '0.75rem',
                                       fontWeight: 700,
                                       cursor: 'pointer'
@@ -840,7 +846,7 @@ export default function TallyCourseDay({
                               </div>
 
                               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                                Supply Type (Transaction Route)
+                                Where is the Customer?
                               </label>
                               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                                 {[
@@ -870,7 +876,7 @@ export default function TallyCourseDay({
                               </div>
 
                               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                                GST Slab (%)
+                                GST Rate (%)
                               </label>
                               <div style={{ display: 'flex', gap: '6px', marginBottom: '0.9rem' }}>
                                 {[5, 12, 18, 28].map(r => (
@@ -898,83 +904,123 @@ export default function TallyCourseDay({
                               {/* Output Bill Breakdown */}
                               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.8rem 0.95rem', fontSize: '0.85rem' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#475569' }}>
-                                  <span>Taxable Base Value</span>
+                                  <span>Item Price (Base Value)</span>
                                   <strong>₹{base.toLocaleString('en-IN')}</strong>
                                 </div>
                                 {gstCalcSupply === 'inter' ? (
                                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#2563eb', fontWeight: 700 }}>
-                                    <span>IGST @ {rate}%</span>
+                                    <span>IGST @ {rate}% (Full tax in 1 head)</span>
                                     <span>₹{totalTax.toLocaleString('en-IN')}</span>
                                   </div>
                                 ) : (
                                   <>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#059669', fontWeight: 700 }}>
-                                      <span>CGST @ {rate / 2}%</span>
+                                      <span>CGST @ {rate / 2}% (Half to Centre)</span>
                                       <span>₹{halfTax.toLocaleString('en-IN')}</span>
                                     </div>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#059669', fontWeight: 700 }}>
-                                      <span>{gstCalcSupply === 'ut' ? 'UTGST' : 'SGST'} @ {rate / 2}%</span>
+                                      <span>{gstCalcSupply === 'ut' ? 'UTGST' : 'SGST'} @ {rate / 2}% (Half to {gstCalcSupply === 'ut' ? 'UT' : 'State'})</span>
                                       <span>₹{halfTax.toLocaleString('en-IN')}</span>
                                     </div>
                                   </>
                                 )}
                                 <div style={{ borderTop: '1.5px dashed #cbd5e1', paddingTop: '6px', marginTop: '6px', display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: '0.94rem', color: '#0f172a' }}>
-                                  <span>Grand Invoice Total</span>
+                                  <span>Final Bill Customer Pays</span>
                                   <span style={{ color: '#047857' }}>₹{grandTotal.toLocaleString('en-IN')}</span>
                                 </div>
                               </div>
                             </div>
 
-                            {/* Right: Live Input Tax Credit (ITC) Set-off Simulator */}
+                            {/* Right: Ultra-Simple Buy vs Sell Input Tax Credit (ITC) Simulator */}
                             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.15rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                               <div>
-                                <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0f172a', marginBottom: '0.75rem' }}>
-                                  ⚖️ 2. Interactive Input Tax Credit (ITC) Simulator
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '0.5rem' }}>
+                                  <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0f172a' }}>
+                                    ⚖️ 2. How ITC Saves Double Tax (Buy → Sell)
+                                  </div>
+                                  <div style={{ display: 'flex', gap: '4px' }}>
+                                    {[
+                                      { label: '₹30k→₹40k', b: '30000', s: '40000' },
+                                      { label: '₹1L→₹1.5L', b: '100000', s: '150000' }
+                                    ].map(ex => (
+                                      <button
+                                        key={ex.label}
+                                        type="button"
+                                        onClick={() => { setItcBuyPrice(ex.b); setItcSellPrice(ex.s); }}
+                                        style={{
+                                          padding: '2px 7px',
+                                          borderRadius: '6px',
+                                          border: itcBuyPrice === ex.b && itcSellPrice === ex.s ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                                          background: itcBuyPrice === ex.b && itcSellPrice === ex.s ? '#eff6ff' : '#ffffff',
+                                          color: '#1e40af',
+                                          fontSize: '0.72rem',
+                                          fontWeight: 700,
+                                          cursor: 'pointer'
+                                        }}
+                                      >
+                                        {ex.label}
+                                      </button>
+                                    ))}
+                                  </div>
                                 </div>
                                 <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>
-                                  Change Output GST collected on sales and Input GST paid on purchases to see Net GST Payable to Government:
+                                  In business, you <strong>subtract</strong> the GST you already paid while buying from the GST you collected while selling (using <strong>{rate}%</strong> GST):
                                 </p>
 
-                                <div style={{ display: 'grid', gap: '0.65rem', marginBottom: '0.9rem' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', marginBottom: '0.85rem' }}>
                                   <div>
-                                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
-                                      Output GST Collected on Sales (₹)
+                                    <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
+                                      1. Bought Stock For (₹)
                                     </label>
                                     <input
-                                      type="number"
-                                      min="0"
-                                      value={itcOutputAmt}
-                                      onChange={(e) => setItcOutputAmt(Math.max(0, Number(e.target.value) || 0))}
-                                      style={{ width: '100%', padding: '0.48rem 0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700, background: '#ffffff', boxSizing: 'border-box' }}
+                                      type="text"
+                                      inputMode="numeric"
+                                      value={itcBuyPrice}
+                                      onChange={(e) => setItcBuyPrice(cleanAmtStr(e.target.value))}
+                                      placeholder="0"
+                                      style={{ width: '100%', padding: '0.48rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700, background: '#ffffff', boxSizing: 'border-box' }}
                                     />
+                                    <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 700, marginTop: '3px' }}>
+                                      Paid Input GST ({rate}%): ₹{inputGstPaid.toLocaleString('en-IN')}
+                                    </div>
                                   </div>
                                   <div>
-                                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
-                                      Input GST Paid on Purchases — ITC Credit (₹)
+                                    <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: '#475569', marginBottom: '3px' }}>
+                                      2. Sold Stock For (₹)
                                     </label>
                                     <input
-                                      type="number"
-                                      min="0"
-                                      value={itcInputAmt}
-                                      onChange={(e) => setItcInputAmt(Math.max(0, Number(e.target.value) || 0))}
-                                      style={{ width: '100%', padding: '0.48rem 0.7rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700, background: '#ffffff', boxSizing: 'border-box' }}
+                                      type="text"
+                                      inputMode="numeric"
+                                      value={itcSellPrice}
+                                      onChange={(e) => setItcSellPrice(cleanAmtStr(e.target.value))}
+                                      placeholder="0"
+                                      style={{ width: '100%', padding: '0.48rem 0.65rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 700, background: '#ffffff', boxSizing: 'border-box' }}
                                     />
+                                    <div style={{ fontSize: '0.74rem', color: '#059669', fontWeight: 700, marginTop: '3px' }}>
+                                      Collected Output ({rate}%): ₹{outputGstColl.toLocaleString('en-IN')}
+                                    </div>
                                   </div>
                                 </div>
                               </div>
 
-                              <div style={{ background: netPayable >= 0 ? '#ecfdf5' : '#eff6ff', border: `1px solid ${netPayable >= 0 ? '#a7f3d0' : '#bfdbfe'}`, borderRadius: '10px', padding: '0.85rem 0.95rem' }}>
-                                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', marginBottom: '4px' }}>
-                                  Formula: Output GST − Input ITC = Net Payable
+                              <div style={{ background: netPayable >= 0 ? '#ecfdf5' : '#eff6ff', border: `1px solid ${netPayable >= 0 ? '#a7f3d0' : '#bfdbfe'}`, borderRadius: '10px', padding: '0.8rem 0.95rem', fontSize: '0.84rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#334155', marginBottom: '3px' }}>
+                                  <span>Tax Collected on Sale (Output):</span>
+                                  <strong>₹{outputGstColl.toLocaleString('en-IN')}</strong>
                                 </div>
-                                <div style={{ fontSize: '0.86rem', color: '#334155', marginBottom: '6px', fontFamily: 'monospace' }}>
-                                  ₹{outVal.toLocaleString('en-IN')} − ₹{inVal.toLocaleString('en-IN')} = <strong>{netPayable >= 0 ? `₹${netPayable.toLocaleString('en-IN')}` : `-₹${Math.abs(netPayable).toLocaleString('en-IN')}`}</strong>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', color: '#2563eb', marginBottom: '5px' }}>
+                                  <span>Less Tax Paid on Buy (ITC Credit):</span>
+                                  <strong>− ₹{inputGstPaid.toLocaleString('en-IN')}</strong>
                                 </div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 900, color: netPayable >= 0 ? '#065f46' : '#1d4ed8' }}>
-                                  {netPayable >= 0
-                                    ? `✅ Net Cash Payable to Govt: ₹${netPayable.toLocaleString('en-IN')}`
-                                    : `💡 Excess ITC Carry-Forward Credit: ₹${Math.abs(netPayable).toLocaleString('en-IN')} (₹0 Cash Payable!)`}
+                                <div style={{ borderTop: '1px dashed #94a3b8', paddingTop: '6px', display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: '0.92rem', color: netPayable >= 0 ? '#065f46' : '#1d4ed8' }}>
+                                  <span>{netPayable >= 0 ? '✅ Pay Only Balance to Govt:' : '💡 Saved ITC Credit for Next Month:'}</span>
+                                  <span>₹{Math.abs(netPayable).toLocaleString('en-IN')}</span>
                                 </div>
+                                {shopProfit > 0 && (
+                                  <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '4px' }}>
+                                    (Notice: ₹{netPayable.toLocaleString('en-IN')} is just {rate}% GST on your ₹{shopProfit.toLocaleString('en-IN')} profit!)
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </div>
