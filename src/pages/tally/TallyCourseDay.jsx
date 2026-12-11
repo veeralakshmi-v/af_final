@@ -199,6 +199,7 @@ export default function TallyCourseDay({
     setQuizChecked({});
     setReflectionChecks({});
     setRevealedSums({});
+    setGstStepFilter('all');
     setInteractiveInputs({});
     setInteractiveChecked({});
     setInteractiveShowSteps({});
@@ -360,14 +361,23 @@ export default function TallyCourseDay({
                   { id: 'overview', label: '1. Visual Concept' },
                   { id: 'gst_workflow', label: '2. GST Workflow (8 Steps)' },
                   ...(Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
-                    ? [{ id: 'gst_setup_steps', label: '3. Step 1–4 Setup Visuals' }]
+                    ? [{ id: 'gst_setup_steps', label: `3. ${dayData.gstSetupStepsMeta?.tabLabel || 'Step 1–4 Setup Visuals'}` }]
                     : []),
                   { id: 'practical', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '4. Tally Practical' : '3. Tally Practical' },
                   { id: 'assignment', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '5. Assignment' : '4. Assignment' },
                   { id: 'quiz', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '6. Quick Quiz' : '5. Quick Quiz' },
                   { id: 'reflection', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '7. Self Check' : '6. Self Check' }
                 ]
-              : [
+              : Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
+                ? [
+                    { id: 'overview', label: '1. Visual Concept' },
+                    { id: 'gst_setup_steps', label: `2. ${dayData.gstSetupStepsMeta?.tabLabel || 'Step 5–8 Billing & Returns Visuals'}` },
+                    { id: 'practical', label: '3. Tally Practical' },
+                    { id: 'assignment', label: '4. Assignment' },
+                    { id: 'quiz', label: '5. Quick Quiz' },
+                    { id: 'reflection', label: '6. Self Check' }
+                  ]
+                : [
                 { id: 'overview', label: '1. Visual Concept' },
                 { id: 'practical', label: '2. Tally Practical' },
                 { id: 'assignment', label: '3. Assignment' },
@@ -1383,7 +1393,9 @@ export default function TallyCourseDay({
                     ? 'gst_forms'
                     : Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0
                       ? 'gst_workflow'
-                      : 'practical'
+                      : Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
+                        ? 'gst_setup_steps'
+                        : 'practical'
                 )}
                 style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
               >
@@ -1391,7 +1403,9 @@ export default function TallyCourseDay({
                   ? 'Next: Taxable Types, GSTIN & Returns'
                   : Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0
                     ? 'Next: GST Workflow (8 Steps)'
-                    : 'Proceed to Practical'} <ArrowRight size={16} />
+                    : Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
+                      ? `Next: ${dayData.gstSetupStepsMeta?.tabLabel || 'Visual Step Guides'}`
+                      : 'Proceed to Practical'} <ArrowRight size={16} />
               </button>
             </div>
           </motion.div>
@@ -1482,19 +1496,19 @@ export default function TallyCourseDay({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '1.5rem' }}>
               <div>
                 <h3 style={{ color: '#0f172a', margin: '0 0 0.35rem 0', fontSize: '1.22rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <BookOpen size={21} color="#0f766e" /> TallyPrime GST Setup — Steps 1 to 4 Visual Guides
+                  <BookOpen size={21} color="#0f766e" /> {dayData.gstSetupStepsMeta?.heading || 'TallyPrime GST Setup — Steps 1 to 4 Visual Guides'}
                 </h3>
                 <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem' }}>
-                  Step-by-step illustrated setup posters for Company GST Activation (Step 1), Tax Ledgers (Step 2), Stock Items &amp; HSN (Step 3), and Party Ledgers (Step 4).
+                  {dayData.gstSetupStepsMeta?.subheading || 'Step-by-step illustrated setup posters for Company GST Activation (Step 1), Tax Ledgers (Step 2), Stock Items & HSN (Step 3), and Party Ledgers (Step 4).'}
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                 {[
-                  { id: 'all', label: 'All Steps (1–4)' },
-                  { id: 'step1', label: 'Step 1: Enable GST' },
-                  { id: 'step2', label: 'Step 2: Tax Ledgers' },
-                  { id: 'step3', label: 'Step 3: Stock Items' },
-                  { id: 'step4', label: 'Step 4: Party Ledgers' }
+                  { id: 'all', label: dayData.gstSetupStepsMeta?.allLabel || 'All Steps (1–4)' },
+                  ...dayData.gstSetupStepsSections.map(s => ({
+                    id: s.stepId,
+                    label: s.filterLabel || (s.stepId === 'step1' ? 'Step 1: Enable GST' : s.stepId === 'step2' ? 'Step 2: Tax Ledgers' : s.stepId === 'step3' ? 'Step 3: Stock Items' : s.stepId === 'step4' ? 'Step 4: Party Ledgers' : s.title)
+                  }))
                 ].map(fBtn => (
                   <button
                     key={fBtn.id}
@@ -1543,7 +1557,12 @@ export default function TallyCourseDay({
             </div>
 
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.75rem' }}>
-              <button className="btn btn-outline" onClick={() => handleTabChange('gst_workflow')}>Back to GST Workflow</button>
+              <button
+                className="btn btn-outline"
+                onClick={() => handleTabChange(Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0 ? 'gst_workflow' : 'overview')}
+              >
+                {Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0 ? 'Back to GST Workflow' : 'Back to Overview'}
+              </button>
               <button className="btn btn-primary" onClick={() => handleTabChange('practical')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 Proceed to Tally Practical <ArrowRight size={16} />
               </button>

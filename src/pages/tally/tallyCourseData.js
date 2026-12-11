@@ -5,6 +5,10 @@ import gstStep1Img from '../../assets/tally_day24_gst_step1_enable.jpg';
 import gstStep2Img from '../../assets/tally_day24_gst_step2_ledgers.jpg';
 import gstStep3Img from '../../assets/tally_day24_gst_step3_items.jpg';
 import gstStep4Img from '../../assets/tally_day24_gst_step4_parties.jpg';
+import gstStep5Img from '../../assets/tally_day25_gst_step5_purchase.jpg';
+import gstStep6Img from '../../assets/tally_day25_gst_step6_sales.jpg';
+import gstStep7Img from '../../assets/tally_day25_gst_step7_reports.jpg';
+import gstStep8Img from '../../assets/tally_day25_gst_step8_returns.jpg';
 
 export const tallyDaysData = {
   day1: {
@@ -4782,6 +4786,54 @@ Please create a complete GST Master Setup Blueprint containing:
             accent: '#dc2626'
           }
         ]
+      }
+    ],
+    gstSetupStepsMeta: {
+      tabLabel: 'Step 5–8 Billing & Returns Visuals',
+      heading: 'TallyPrime GST Billing & Filing — Steps 5 to 8 Visual Guides',
+      subheading: 'Step-by-step illustrated workflow posters for Purchase Vouchers (Step 5), Sales Vouchers (Step 6), GST Reports (Step 7), and GST Returns Filing (Step 8).',
+      allLabel: 'All Steps (5–8)'
+    },
+    gstSetupStepsSections: [
+      {
+        stepId: 'step5',
+        filterLabel: 'Step 5: Purchase (F9)',
+        badge: 'Step 5 of 8',
+        title: 'Step 5: Enter Purchase Voucher (F9)',
+        subtitle: 'Open Vouchers > F9 Purchase, enter Supplier Invoice No. & Date, select GST Purchase Ledger & Stock Items, apply Input CGST+SGST / IGST automatically, and press Ctrl + A to reflect in GSTR-2B / 3B.',
+        color: '#0f766e',
+        image: gstStep5Img,
+        alt: 'Step 5: Enter Purchase Voucher (F9) - TallyPrime GST Setup Guide'
+      },
+      {
+        stepId: 'step6',
+        filterLabel: 'Step 6: Sales (F8)',
+        badge: 'Step 6 of 8',
+        title: 'Step 6: Enter Sales Voucher (F8)',
+        subtitle: 'Open Vouchers > F8 Sales, select Customer Party Ledger, choose GST Sales & Stock Items, apply Output CGST+SGST / IGST, audit via Alt + A Tax Analysis, and press Ctrl + A / Ctrl + P.',
+        color: '#0f766e',
+        image: gstStep6Img,
+        alt: 'Step 6: Enter Sales Voucher (F8) - TallyPrime GST Setup Guide'
+      },
+      {
+        stepId: 'step7',
+        filterLabel: 'Step 7: GST Reports',
+        badge: 'Step 7 of 8',
+        title: 'Step 7: Check GST Reports',
+        subtitle: 'Open Display > Statutory Reports > GST Reports (D → O → G), verify GSTR-1 output tax, reconcile GSTR-2A/2B Input Tax Credit, and check Net GST Payable in GSTR-3B summary.',
+        color: '#0f766e',
+        image: gstStep7Img,
+        alt: 'Step 7: Check GST Reports - TallyPrime GST Setup Guide'
+      },
+      {
+        stepId: 'step8',
+        filterLabel: 'Step 8: File Returns',
+        badge: 'Step 8 of 8',
+        title: 'Step 8: File GST Returns',
+        subtitle: 'Export GSTR-1 JSON (Alt + E) and upload on www.gst.gov.in by 11th, pay Net GST Challan (PMT-06), and file GSTR-3B Summary Return by 20th of next month.',
+        color: '#0f766e',
+        image: gstStep8Img,
+        alt: 'Step 8: File GST Returns - TallyPrime GST Setup Guide'
       }
     ],
     demonstration: `Executing Local and Interstate GST Invoices in Tally Prime:

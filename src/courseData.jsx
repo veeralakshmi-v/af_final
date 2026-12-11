@@ -941,6 +941,7 @@ export const tallyCourseData = [
     title: 'Day 25 — GST Purchase & Sales',
       items: [
         { id: 'overview', label: 'Overview & Concept', icon: <BookOpen size={18} /> },
+        { id: 'gst_setup_steps', label: 'Step 5–8 Billing & Returns Visuals', icon: <Layers size={18} /> },
         { id: 'practical', label: 'Tally Practical', icon: <ShoppingCart size={18} /> },
         { id: 'assignment', label: 'Assignment', icon: <FileText size={18} /> },
         { id: 'quiz', label: 'Quick Quiz', icon: <CheckCircle size={18} /> },
