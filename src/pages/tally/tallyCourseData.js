@@ -1,6 +1,9 @@
 // Detailed 41-day course database for the Complete Accounting Practice course
 import gstSetupGuideImg from '../../assets/tally_day24_gst_setup_guide.jpg';
 import gstWorkflowImg from '../../assets/tally_day24_gst_workflow.jpg';
+import gstStep1Img from '../../assets/tally_day24_gst_step1_enable.jpg';
+import gstStep2Img from '../../assets/tally_day24_gst_step2_ledgers.jpg';
+import gstStep3Img from '../../assets/tally_day24_gst_step3_items.jpg';
 
 export const tallyDaysData = {
   day1: {
@@ -4586,6 +4589,35 @@ Please provide a detailed classification table:
             accent: '#7c3aed'
           }
         ]
+      }
+    ],
+    gstSetupStepsSections: [
+      {
+        stepId: 'step1',
+        badge: 'Step 1 of 8',
+        title: 'Step 1: Enable GST in Company (F11)',
+        subtitle: 'Activate Goods & Services Tax inside F11 Company Features, enter State & Regular Registration, save 15-digit GSTIN, and press Ctrl + A.',
+        color: '#0f766e',
+        image: gstStep1Img,
+        alt: 'Step 1: Enable GST in Company (F11) - TallyPrime GST Setup Guide'
+      },
+      {
+        stepId: 'step2',
+        badge: 'Step 2 of 8',
+        title: 'Step 2: Create GST Tax Ledgers',
+        subtitle: 'Create CGST, SGST, and IGST ledgers under Duties & Taxes (with 0% rate so Tally auto-computes per item), plus GST Sales & GST Purchases ledgers.',
+        color: '#0f766e',
+        image: gstStep2Img,
+        alt: 'Step 2: Create GST Tax Ledgers - TallyPrime GST Setup Guide'
+      },
+      {
+        stepId: 'step3',
+        badge: 'Step 3 of 8',
+        title: 'Step 3: Create Stock Items (Inventory)',
+        subtitle: 'Create Units of Measure (UQC), create Stock Items, configure HSN Code & GST Tax Rate %, and press Ctrl + A to save (service-only businesses can skip to Step 4).',
+        color: '#0f766e',
+        image: gstStep3Img,
+        alt: 'Step 3: Create Stock Items (Inventory) - TallyPrime GST Setup Guide'
       }
     ],
     demonstration: `Step-by-Step GST Setup Blueprint in Tally Prime:
