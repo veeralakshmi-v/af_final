@@ -499,34 +499,6 @@ export default function TallyCourseDay({
         </div>
       </div>
 
-      {/* Visual Tab Switcher Strip */}
-      <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '1.5rem', background: '#ffffff', padding: '0.6rem', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(15,23,42,0.03)' }}>
-        {dayTabs.map((tabItem) => {
-          const isAct = activeTab === tabItem.id;
-          return (
-            <button
-              key={tabItem.id}
-              type="button"
-              onClick={() => handleTabChange(tabItem.id)}
-              style={{
-                flex: '1 1 130px',
-                padding: '0.55rem 0.85rem',
-                borderRadius: '10px',
-                border: isAct ? '1.5px solid #059669' : '1px solid transparent',
-                background: isAct ? 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)' : '#f8fafc',
-                color: isAct ? '#065f46' : '#475569',
-                fontWeight: isAct ? 800 : 600,
-                fontSize: '0.86rem',
-                cursor: 'pointer',
-                transition: 'all 0.15s'
-              }}
-            >
-              {tabItem.numberedLabel}
-            </button>
-          );
-        })}
-      </div>
-
       {/* Main Content Area */}
       <AnimatePresence mode="wait">
         
