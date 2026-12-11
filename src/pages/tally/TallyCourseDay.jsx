@@ -360,7 +360,7 @@ export default function TallyCourseDay({
                   { id: 'overview', label: '1. Visual Concept' },
                   { id: 'gst_workflow', label: '2. GST Workflow (8 Steps)' },
                   ...(Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
-                    ? [{ id: 'gst_setup_steps', label: '3. Step 1–3 Setup Visuals' }]
+                    ? [{ id: 'gst_setup_steps', label: '3. Step 1–4 Setup Visuals' }]
                     : []),
                   { id: 'practical', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '4. Tally Practical' : '3. Tally Practical' },
                   { id: 'assignment', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '5. Assignment' : '4. Assignment' },
@@ -1463,13 +1463,13 @@ export default function TallyCourseDay({
                 onClick={() => handleTabChange(Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? 'gst_setup_steps' : 'practical')}
                 style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
               >
-                {Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? 'Next: Step 1–3 Setup Visuals' : 'Proceed to Tally Practical'} <ArrowRight size={16} />
+                {Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? 'Next: Step 1–4 Setup Visuals' : 'Proceed to Tally Practical'} <ArrowRight size={16} />
               </button>
             </div>
           </motion.div>
         )}
 
-        {/* TAB 1D: STEP 1–3 VISUAL SETUP GUIDES (Shown when dayData.gstSetupStepsSections exists) */}
+        {/* TAB 1D: STEP 1–4 VISUAL SETUP GUIDES (Shown when dayData.gstSetupStepsSections exists) */}
         {activeTab === 'gst_setup_steps' && Array.isArray(dayData.gstSetupStepsSections) && (
           <motion.div
             key="gst_setup_steps"
@@ -1482,18 +1482,19 @@ export default function TallyCourseDay({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '1.5rem' }}>
               <div>
                 <h3 style={{ color: '#0f172a', margin: '0 0 0.35rem 0', fontSize: '1.22rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <BookOpen size={21} color="#0f766e" /> TallyPrime GST Setup — Steps 1, 2 &amp; 3 Visual Guides
+                  <BookOpen size={21} color="#0f766e" /> TallyPrime GST Setup — Steps 1 to 4 Visual Guides
                 </h3>
                 <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem' }}>
-                  Step-by-step illustrated setup posters for Company GST Activation (Step 1), Tax Ledgers (Step 2), and Stock Items &amp; HSN (Step 3).
+                  Step-by-step illustrated setup posters for Company GST Activation (Step 1), Tax Ledgers (Step 2), Stock Items &amp; HSN (Step 3), and Party Ledgers (Step 4).
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                 {[
-                  { id: 'all', label: 'All Steps (1–3)' },
+                  { id: 'all', label: 'All Steps (1–4)' },
                   { id: 'step1', label: 'Step 1: Enable GST' },
                   { id: 'step2', label: 'Step 2: Tax Ledgers' },
-                  { id: 'step3', label: 'Step 3: Stock Items' }
+                  { id: 'step3', label: 'Step 3: Stock Items' },
+                  { id: 'step4', label: 'Step 4: Party Ledgers' }
                 ].map(fBtn => (
                   <button
                     key={fBtn.id}

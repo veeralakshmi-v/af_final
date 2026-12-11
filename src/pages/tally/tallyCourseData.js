@@ -4,6 +4,7 @@ import gstWorkflowImg from '../../assets/tally_day24_gst_workflow.jpg';
 import gstStep1Img from '../../assets/tally_day24_gst_step1_enable.jpg';
 import gstStep2Img from '../../assets/tally_day24_gst_step2_ledgers.jpg';
 import gstStep3Img from '../../assets/tally_day24_gst_step3_items.jpg';
+import gstStep4Img from '../../assets/tally_day24_gst_step4_parties.jpg';
 
 export const tallyDaysData = {
   day1: {
@@ -4618,6 +4619,15 @@ Please provide a detailed classification table:
         color: '#0f766e',
         image: gstStep3Img,
         alt: 'Step 3: Create Stock Items (Inventory) - TallyPrime GST Setup Guide'
+      },
+      {
+        stepId: 'step4',
+        badge: 'Step 4 of 8',
+        title: 'Step 4: Create Party Ledgers (Customers & Suppliers)',
+        subtitle: 'Create Suppliers under Sundry Creditors & Customers under Sundry Debtors, select State (for CGST+SGST vs IGST) and 15-digit GSTIN (Tip: press Alt + L to auto-fetch), and save with Ctrl + A.',
+        color: '#0f766e',
+        image: gstStep4Img,
+        alt: 'Step 4: Create Party Ledgers (Customers & Suppliers) - TallyPrime GST Setup Guide'
       }
     ],
     demonstration: `Step-by-Step GST Setup Blueprint in Tally Prime:
