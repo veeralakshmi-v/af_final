@@ -4652,6 +4652,145 @@ Please provide a detailed classification table:
    - Name: 'LaserJet Printer M100' -> Group: 'Printers' -> Unit: 'Nos'
    - GST Details: 'Specify Details Here' -> HSN: '8443' -> Taxability: 'Taxable' -> GST Rate: '18%'.`,
     realWorldExample: `Royal Tech Trading opens in Coimbatore. By configuring the company state as Tamil Nadu, creating generic CGST, SGST, and IGST ledgers with 0% calculation rate, and entering HSN 8471 with 18% tax on laptop items, the billing software automatically computes 9% CGST + 9% SGST for Tamil Nadu buyers and 18% IGST for Kerala buyers with zero manual tax selection.`,
+    practicalSums: [
+      {
+        title: 'Setup Sum 1: Company State & Generic 0% Tax Ledger Calculation',
+        problem: 'Royal Tech Trading (Tamil Nadu, GSTIN: 33AABCR1234M1Z8) sets CGST, SGST, IGST ledgers at 0% rate and enters 18% GST on LaserJet Printer M100 (HSN 8443). What tax splits automatically when selling 10 Printers @ ₹12,000 in (a) Coimbatore (TN) vs (b) Kochi (Kerala)?',
+        tallyPath: 'F11 Features > GST = Yes  |  Create > Stock Item > HSN 8443 (18%)',
+        steps: [
+          'Taxable Base Value = 10 × ₹12,000 = ₹1,20,000.',
+          '(a) Buyer in Coimbatore (Tamil Nadu = Same State) → Tally splits 18% into CGST 9% = ₹10,800 + SGST 9% = ₹10,800 (Total ₹1,41,600).',
+          '(b) Buyer in Kochi (Kerala = Different State) → Tally calculates IGST 18% = ₹21,600 (Total ₹1,41,600).'
+        ],
+        answer: '(a) CGST ₹10,800 + SGST ₹10,800 = ₹1,41,600  |  (b) IGST ₹21,600 = ₹1,41,600'
+      },
+      {
+        title: 'Setup Sum 2: Party Registration Type Mapping (Regular vs Consumer)',
+        problem: 'Company creates 3 Parties for a ₹50,000 sale (18% GST): (1) Murugan Infotech (TN, Regular, 33AAACM5555K1Z2), (2) Kaveri Traders (Karnataka, Regular, 29AAACK1111B1Z4), (3) Retail Walk-in Customer (TN, Consumer, No GSTIN). Identify Ledgers & GSTR-1 Table.',
+        tallyPath: 'Gateway of Tally > Masters > Create > Ledger > Sundry Debtors',
+        steps: [
+          '(1) Murugan Infotech (Same State Regular B2B) → CGST ₹4,500 + SGST ₹4,500 → Goes to GSTR-1 B2B table (can claim ITC).',
+          '(2) Kaveri Traders (Other State Regular B2B) → IGST ₹9,000 → Goes to GSTR-1 B2B table.',
+          '(3) Walk-in Consumer (Local Unregistered B2C) → CGST ₹4,500 + SGST ₹4,500 → Goes to GSTR-1 B2C Small table.'
+        ],
+        answer: 'Total Tax Collected = ₹27,000 (B2B = ₹18,000 | B2C = ₹9,000)'
+      },
+      {
+        title: 'Setup Sum 3: Item-Level Multi-Rate Stock Setup Check',
+        problem: 'Instead of fixing 18% at Company level, accountant keeps Company rate blank and sets Item rates: Mouse ₹2,000 (18%), Blood Pressure Monitor ₹10,000 (12%), Air Purifier ₹5,000 (28%). Sold 1 of each within Tamil Nadu. Find Total GST.',
+        tallyPath: 'Create > Stock Item > GST Rate Details = Specify Details Here',
+        steps: [
+          'Mouse ₹2,000 @ 18% → CGST ₹180 + SGST ₹180 = ₹360.',
+          'BP Monitor ₹10,000 @ 12% → CGST ₹600 + SGST ₹600 = ₹1,200.',
+          'Air Purifier ₹5,000 @ 28% → CGST ₹700 + SGST ₹700 = ₹1,400.'
+        ],
+        answer: 'Total CGST = ₹1,480 + Total SGST = ₹1,480 | Grand Bill = ₹19,960'
+      },
+      {
+        title: 'Setup Sum 4: Regular vs Composition Registration Comparison',
+        problem: 'Shop A (Regular) and Shop B (Composition @ 1% flat) both sell ₹2,00,000 of electronics after buying stock for ₹1,20,000 (both @ 18% GST). Compare Net Cash GST paid by each.',
+        tallyPath: 'F11 Features > Registration Type: Regular vs Composition',
+        steps: [
+          'Shop A (Regular): Collects 18% Output GST ₹36,000 − Input ITC ₹21,600 (18% of ₹1,20,000) = Pays ₹14,400 Net (collected from customer).',
+          'Shop B (Composition @ 1%): Cannot charge GST on customer bills (₹0) & NO ITC → Pays flat 1% of ₹2,00,000 = ₹2,000 via CMP-08.'
+        ],
+        answer: 'Regular Net Tax = ₹14,400 (via ITC)  |  Composition Flat Tax = ₹2,000 (No ITC)'
+      }
+    ],
+    interactiveSums: [
+      {
+        id: 'd24_s1',
+        badge: 'Stock Item Rate • 18%',
+        title: 'Dell Monitor Setup & Local Sale',
+        problem: 'Created Stock Item Dell Monitor (HSN 8528, GST 18%) under a Tamil Nadu company. Sold 2 Nos @ ₹15,000 to a local TN buyer. Calculate Taxable Value, CGST, SGST & Total.',
+        choiceLabel: '1. Select Tax Ledger Split',
+        options: ['CGST + SGST (9% + 9%)', 'IGST (18%)', 'No GST (0%)'],
+        correctOption: 'CGST + SGST (9% + 9%)',
+        fields: [
+          { key: 'base', label: 'Taxable Value (2×15,000) ₹', answer: 30000 },
+          { key: 'cgst', label: 'CGST (9%) ₹', answer: 2700 },
+          { key: 'sgst', label: 'SGST (9%) ₹', answer: 2700 },
+          { key: 'total', label: 'Grand Total ₹', answer: 35400 }
+        ],
+        steps: [
+          'Taxable Value = 2 × ₹15,000 = ₹30,000.',
+          'Seller (TN) and Buyer (TN) in same state → 18% splits into 9% CGST (₹2,700) + 9% SGST (₹2,700).',
+          'Grand Total = ₹30,000 + ₹2,700 + ₹2,700 = ₹35,400.'
+        ]
+      },
+      {
+        id: 'd24_s2',
+        badge: 'Party State Setup • Inter-State',
+        title: 'Party Ledger State = Karnataka (Code 29)',
+        problem: 'Company State is Tamil Nadu (33). Customer "Bengaluru Tech Hub" State is set to Karnataka (29). Selling Laptops worth ₹50,000 at 18% GST. Compute Tax & Total.',
+        choiceLabel: '1. Which Tax Ledger Calculates in Tally?',
+        options: ['IGST (18%)', 'CGST + SGST', 'UTGST'],
+        correctOption: 'IGST (18%)',
+        fields: [
+          { key: 'igst', label: 'IGST (18%) ₹', answer: 9000 },
+          { key: 'total', label: 'Grand Total ₹', answer: 59000 }
+        ],
+        steps: [
+          'Company State (Tamil Nadu) ≠ Party State (Karnataka) → Inter-State Supply.',
+          'Only IGST Ledger (18%) calculates = ₹50,000 × 18% = ₹9,000.',
+          'Grand Total = ₹50,000 + ₹9,000 = ₹59,000.'
+        ]
+      },
+      {
+        id: 'd24_s3',
+        badge: 'GSTIN State Code Check • 12%',
+        title: 'Spot State from Party GSTIN (29ABCDE1234F1Z5)',
+        problem: 'Seller is in Chennai (State Code 33). Buyer gives GSTIN 29ABCDE1234F1Z5 for a ₹80,000 Medical Device order (HSN 9018, 12% GST). Identify Supply Type, Tax & Total.',
+        choiceLabel: '1. Check First 2 Digits (33 vs 29)',
+        options: ['Inter-State (IGST 12%)', 'Intra-State (CGST+SGST)', 'Exempt (0%)'],
+        correctOption: 'Inter-State (IGST 12%)',
+        fields: [
+          { key: 'igst', label: 'IGST (12%) ₹', answer: 9600 },
+          { key: 'total', label: 'Grand Total ₹', answer: 89600 }
+        ],
+        steps: [
+          'GSTIN starts with 29 = Karnataka, whereas Seller is 33 = Tamil Nadu → Inter-State Supply.',
+          'IGST @ 12% on ₹80,000 = ₹9,600.',
+          'Grand Total = ₹80,000 + ₹9,600 = ₹89,600.'
+        ]
+      },
+      {
+        id: 'd24_s4',
+        badge: 'Tax Ledger Rate Rule • 0% Master',
+        title: 'Correct Ledger Setup After Rate Fix',
+        problem: 'Accountant sets CGST & SGST Ledger calculation rates correctly to 0% (auto) so Item rate 18% works on a ₹20,000 local sale in Tamil Nadu. Enter the exact auto-calculated amounts.',
+        choiceLabel: '1. Recommended Rate in CGST/SGST Ledger',
+        options: ['0% (Auto-reads Stock Item rate)', '18% Fixed in Tax Ledger', '50% Fixed'],
+        correctOption: '0% (Auto-reads Stock Item rate)',
+        fields: [
+          { key: 'cgst', label: 'CGST (9%) ₹', answer: 1800 },
+          { key: 'sgst', label: 'SGST (9%) ₹', answer: 1800 },
+          { key: 'total', label: 'Grand Total ₹', answer: 23600 }
+        ],
+        steps: [
+          'Always set Percentage of Calculation = 0% inside CGST, SGST & IGST ledgers.',
+          'For ₹20,000 @ 18% local sale → CGST 9% = ₹1,800 | SGST 9% = ₹1,800.',
+          'Grand Total = ₹20,000 + ₹1,800 + ₹1,800 = ₹23,600.'
+        ]
+      },
+      {
+        id: 'd24_s5',
+        badge: 'Composition Scheme • 1%',
+        title: 'Composition Trader Quarterly Tax Sum',
+        problem: 'A registered Composition Trader (1% flat GST) sells goods worth ₹1,50,000 on a Bill of Supply. How much GST is collected from the customer vs paid by the trader via CMP-08?',
+        choiceLabel: '1. Can Composition Trader Charge GST on Bill?',
+        options: ['No — Issues Bill of Supply (0% on Bill)', 'Yes — Charges 18% on Bill'],
+        correctOption: 'No — Issues Bill of Supply (0% on Bill)',
+        fields: [
+          { key: 'charged', label: 'GST Charged on Customer Bill ₹', answer: 0 },
+          { key: 'paid', label: '1% Tax Paid by Trader (CMP-08) ₹', answer: 1500 }
+        ],
+        steps: [
+          'Composition dealers issue a "Bill of Supply" (₹0 GST shown/collected from customer).',
+          'Trader pays 1% flat turnover tax out of business margin = 1% of ₹1,50,000 = ₹1,500.'
+        ]
+      }
+    ],
     aiActivity: `AI Prompt: Generate a Complete GST Setup Checklist & Master Data Blueprint
 
 Copy and paste this prompt into your AI Assistant:
@@ -4859,6 +4998,170 @@ Please create a complete GST Master Setup Blueprint containing:
    - Tax: Select 'IGST' (auto ₹24,300 @ 18%) -> Total: ₹1,59,300.
 5. Press Alt+A in voucher to view the comprehensive Tax Analysis report.`,
     realWorldExample: `Murugan Electronics in Salem, Tamil Nadu sells computer systems. In a single morning, they raise a local B2B invoice to a Salem engineering college (charging CGST ₹18,000 + SGST ₹18,000) and an interstate invoice to a software development company in Bengaluru, Karnataka (charging IGST ₹36,000). Tally calculates the taxes instantly and prints standardized GST tax invoices with HSN 8471 summaries.`,
+    practicalSums: [
+      {
+        title: 'Voucher Sum 1: Local Intra-State Purchase Entry (F9 — CGST + SGST)',
+        problem: 'Sunlight Electronics (Chennai, TN) supplies 20 Dell 24" Monitors @ ₹10,000 each (HSN 8528, 18% GST) to your Tamil Nadu company. Write the exact F9 Purchase Voucher amounts.',
+        tallyPath: 'Gateway of Tally > Vouchers > F9 Purchase (Item Invoice)',
+        steps: [
+          'Step 1 (Item Taxable Value): 20 × ₹10,000 = ₹2,00,000 (Debit GST Purchases).',
+          'Step 2 (Same State TN → TN): Input CGST @ 9% = ₹18,000 Dr | Input SGST @ 9% = ₹18,000 Dr.',
+          'Step 3 (Total Supplier Credit): Credit Sunlight Electronics = ₹2,36,000.'
+        ],
+        answer: 'Dr Purchases ₹2,00,000 + Dr CGST ₹18,000 + Dr SGST ₹18,000 | Cr Sunlight ₹2,36,000'
+      },
+      {
+        title: 'Voucher Sum 2: Inter-State Purchase Entry (F9 — IGST)',
+        problem: 'Logitech India (Mumbai, Maharashtra) supplies 50 Wireless Keyboard Combos @ ₹1,200 each (18% GST) to your Tamil Nadu company. Compute F9 Purchase entry & IGST.',
+        tallyPath: 'Gateway of Tally > Vouchers > F9 Purchase (Item Invoice)',
+        steps: [
+          'Step 1 (Taxable Value): 50 × ₹1,200 = ₹60,000 (Debit GST Purchases).',
+          'Step 2 (Maharashtra → Tamil Nadu): Apply Input IGST @ 18% = ₹10,800 Dr.',
+          'Step 3 (Total Supplier Credit): Credit Logitech India = ₹70,800.'
+        ],
+        answer: 'Dr Purchases ₹60,000 + Dr IGST ₹10,800 | Cr Logitech India ₹70,800'
+      },
+      {
+        title: 'Voucher Sum 3: Mixed-Rate F8 Sales Bill Using Tax Analysis (Alt + A)',
+        problem: 'City Digital Solutions (Madurai, TN) buys two items on ONE local F8 Sales Invoice: Item A ₹10,000 (12% GST) and Item B ₹20,000 (18% GST). Use Alt + A breakdown to find total CGST, SGST & Invoice Total.',
+        tallyPath: 'Vouchers > F8 Sales > Press Alt + A (Tax Analysis) > Alt + F1',
+        steps: [
+          'Item A (₹10,000 @ 12%): CGST 6% = ₹600 | SGST 6% = ₹600.',
+          'Item B (₹20,000 @ 18%): CGST 9% = ₹1,800 | SGST 9% = ₹1,800.',
+          'Combined Invoice Tax: CGST = ₹600 + ₹1,800 = ₹2,400 | SGST = ₹2,400.'
+        ],
+        answer: 'Taxable ₹30,000 + CGST ₹2,400 + SGST ₹2,400 = Grand Bill ₹34,800'
+      },
+      {
+        title: 'Voucher Sum 4: Monthly Input ITC vs Output GST Settlement',
+        problem: 'From Sum 1 & Sum 2 Purchases, Total Input ITC = ₹36,000 (CGST/SGST) + ₹10,800 (IGST) = ₹46,800. During the month, total F8 Sales collected ₹60,000 Output GST. Find Net Tax Payable in GSTR-3B.',
+        tallyPath: 'Display More Reports > Statutory Reports > GST Reports > GSTR-3B',
+        steps: [
+          'Total Input ITC Available (F9 Purchases) = ₹36,000 + ₹10,800 = ₹46,800.',
+          'Total Output GST Liability (F8 Sales) = ₹60,000.',
+          'Net Cash GST Payable = ₹60,000 − ₹46,800 = ₹13,200.'
+        ],
+        answer: 'Total Input ITC = ₹46,800 | Net Cash GST Payable to Govt = ₹13,200 ✅'
+      }
+    ],
+    interactiveSums: [
+      {
+        id: 'd25_s1',
+        badge: 'F9 Local Purchase • 18%',
+        title: 'Chennai Supplier SSD Purchase (F9)',
+        problem: 'Bought 10 NVMe SSDs @ ₹4,000 each from a Chennai (TN) supplier for your Tamil Nadu shop (18% GST). Calculate Taxable Value, CGST, SGST & Total Supplier Bill.',
+        choiceLabel: '1. Pick Voucher & Tax Type',
+        options: ['F9 Purchase (CGST + SGST)', 'F9 Purchase (IGST)', 'F8 Sales (CGST + SGST)'],
+        correctOption: 'F9 Purchase (CGST + SGST)',
+        fields: [
+          { key: 'base', label: 'Taxable Value (10×4,000) ₹', answer: 40000 },
+          { key: 'cgst', label: 'Input CGST (9%) ₹', answer: 3600 },
+          { key: 'sgst', label: 'Input SGST (9%) ₹', answer: 3600 },
+          { key: 'total', label: 'Total Purchase Bill ₹', answer: 47200 }
+        ],
+        steps: [
+          'Taxable Value = 10 × ₹4,000 = ₹40,000.',
+          'Same State (TN → TN) Purchase → F9 with Input CGST (9% = ₹3,600) + Input SGST (9% = ₹3,600).',
+          'Total Purchase Bill payable to Supplier = ₹40,000 + ₹7,200 = ₹47,200.'
+        ]
+      },
+      {
+        id: 'd25_s2',
+        badge: 'F9 Inter-State Purchase • 18%',
+        title: 'Mumbai Supplier USB Drive Purchase (F9)',
+        problem: 'Bought 100 USB Drives @ ₹500 each from a Mumbai (Maharashtra) distributor to Tamil Nadu (18% GST). Calculate Taxable Value, IGST & Total Bill.',
+        choiceLabel: '1. Pick Voucher & Tax Type',
+        options: ['F9 Purchase (IGST 18%)', 'F9 Purchase (CGST+SGST)', 'F8 Sales (IGST 18%)'],
+        correctOption: 'F9 Purchase (IGST 18%)',
+        fields: [
+          { key: 'base', label: 'Taxable Value (100×500) ₹', answer: 50000 },
+          { key: 'igst', label: 'Input IGST (18%) ₹', answer: 9000 },
+          { key: 'total', label: 'Total Purchase Bill ₹', answer: 59000 }
+        ],
+        steps: [
+          'Taxable Value = 100 × ₹500 = ₹50,000.',
+          'Maharashtra to Tamil Nadu crosses state border → F9 Purchase with 18% IGST = ₹9,000.',
+          'Total Bill = ₹50,000 + ₹9,000 = ₹59,000.'
+        ]
+      },
+      {
+        id: 'd25_s3',
+        badge: 'F8 Local Sale • 18%',
+        title: 'Madurai Buyer Laptop Invoice (F8)',
+        problem: 'Sold 4 Laptops @ ₹35,000 each to a registered buyer in Madurai (TN → TN) at 18% GST. Compute Taxable Value, CGST, SGST & Invoice Total.',
+        choiceLabel: '1. Pick Voucher & Tax Type',
+        options: ['F8 Sales (CGST + SGST)', 'F8 Sales (IGST)', 'F9 Purchase (CGST + SGST)'],
+        correctOption: 'F8 Sales (CGST + SGST)',
+        fields: [
+          { key: 'base', label: 'Taxable Value (4×35,000) ₹', answer: 140000 },
+          { key: 'cgst', label: 'Output CGST (9%) ₹', answer: 12600 },
+          { key: 'sgst', label: 'Output SGST (9%) ₹', answer: 12600 },
+          { key: 'total', label: 'Total Sales Invoice ₹', answer: 165200 }
+        ],
+        steps: [
+          'Taxable Value = 4 × ₹35,000 = ₹1,40,000.',
+          'Same State (TN → TN) → Output CGST 9% = ₹12,600 | Output SGST 9% = ₹12,600.',
+          'Grand Invoice Total = ₹1,40,000 + ₹25,200 = ₹1,65,200.'
+        ]
+      },
+      {
+        id: 'd25_s4',
+        badge: 'F8 Inter-State Sale • 18%',
+        title: 'Bengaluru Buyer Printer Invoice (F8)',
+        problem: 'Sold 5 Laser Printers @ ₹16,000 each from Chennai (TN) to Bengaluru (Karnataka) at 18% GST. Compute Taxable Value, IGST & Grand Invoice Total.',
+        choiceLabel: '1. Pick Voucher & Tax Type',
+        options: ['F8 Sales (IGST 18%)', 'F8 Sales (CGST + SGST)', 'F5 Payment'],
+        correctOption: 'F8 Sales (IGST 18%)',
+        fields: [
+          { key: 'base', label: 'Taxable Value (5×16,000) ₹', answer: 80000 },
+          { key: 'igst', label: 'Output IGST (18%) ₹', answer: 14400 },
+          { key: 'total', label: 'Total Sales Invoice ₹', answer: 94400 }
+        ],
+        steps: [
+          'Taxable Value = 5 × ₹16,000 = ₹80,000.',
+          'Tamil Nadu to Karnataka → Output IGST @ 18% = ₹14,400.',
+          'Total Invoice = ₹80,000 + ₹14,400 = ₹94,400.'
+        ]
+      },
+      {
+        id: 'd25_s5',
+        badge: 'Mixed Slab F8 • Alt + A',
+        title: 'Multi-Rate Local Sales Invoice Check',
+        problem: 'On ONE local Tamil Nadu F8 Sales Invoice: Item A ₹20,000 (12% GST) + Item B ₹30,000 (18% GST). Find total GST on Item A, total GST on Item B & Grand Total.',
+        choiceLabel: '1. Shortcut to Check Item-wise Tax in Tally?',
+        options: ['Alt + A (Tax Analysis)', 'F4 Contra', 'Alt + D'],
+        correctOption: 'Alt + A (Tax Analysis)',
+        fields: [
+          { key: 'taxA', label: 'Item A Total GST (12%) ₹', answer: 2400 },
+          { key: 'taxB', label: 'Item B Total GST (18%) ₹', answer: 5400 },
+          { key: 'total', label: 'Grand Invoice Total ₹', answer: 57800 }
+        ],
+        steps: [
+          'Item A Tax (12% of ₹20,000) = ₹2,400 (₹1,200 CGST + ₹1,200 SGST).',
+          'Item B Tax (18% of ₹30,000) = ₹5,400 (₹2,700 CGST + ₹2,700 SGST).',
+          'Grand Total = ₹20,000 + ₹30,000 + ₹2,400 + ₹5,400 = ₹57,800.'
+        ]
+      },
+      {
+        id: 'd25_s6',
+        badge: 'GSTR-3B Net Tax Check',
+        title: 'Combine Sum 1–4 Purchases vs Sales ITC',
+        problem: 'From Sums 1–4 above: Input GST paid on F9 Purchases = ₹7,200 (Sum 1) + ₹9,000 (Sum 2). Output GST collected on F8 Sales = ₹25,200 (Sum 3) + ₹14,400 (Sum 4). Find Net Payable.',
+        choiceLabel: '1. Select Net Liability Formula',
+        options: ['Output GST − Input ITC', 'Input ITC + Output GST', 'Only Sales Tax Paid'],
+        correctOption: 'Output GST − Input ITC',
+        fields: [
+          { key: 'input', label: 'Total Input ITC (7,200+9,000) ₹', answer: 16200 },
+          { key: 'output', label: 'Total Output GST (25,200+14,400) ₹', answer: 39600 },
+          { key: 'net', label: 'Net Cash GST Payable ₹', answer: 23400 }
+        ],
+        steps: [
+          'Total Input ITC (F9 Purchases) = ₹7,200 + ₹9,000 = ₹16,200.',
+          'Total Output GST (F8 Sales) = ₹25,200 + ₹14,400 = ₹39,600.',
+          'Net Cash GST Payable = ₹39,600 − ₹16,200 = ₹23,400.'
+        ]
+      }
+    ],
     aiActivity: `AI Task: Determine whether a transaction is local/interstate based on the given details.
 
 Copy and paste this prompt into your AI Assistant:
