@@ -5080,42 +5080,36 @@ Please create a complete GST Master Setup Blueprint containing:
       },
       {
         type: 'comparison',
-        title: '4. GST Adjustment Entry (F7 + Alt + J) & Statutory ITC Set-Off Rules',
+        title: '4. GST Adjustment (F7 + Alt + J) — Simple Meaning & Steps',
         icon: 'ClipboardList',
         color: '#0f766e',
-        leftTitle: 'Rule 88A: Legal Order of ITC Utilization',
-        leftDesc: 'Follow this strict government priority when offsetting Output Tax with Input ITC:\n1. Use INPUT IGST First:\n   → Offset Output IGST first.\n   → Remaining Input IGST can offset Output CGST & Output SGST in ANY order!\n2. Use INPUT CGST Next:\n   → Offset Output CGST first, then Output IGST.\n   → ❌ NEVER use Input CGST to pay Output SGST!\n3. Use INPUT SGST Last:\n   → Offset Output SGST first, then Output IGST.\n   → ❌ NEVER use Input SGST to pay Output CGST!',
-        rightTitle: 'Recording GST Adjustment in Tally (F7 + Alt + J)',
-        rightDesc: 'Pathway: Vouchers > F7 Journal > Press Alt + J (Stat Adjustment)\n• Type of Duty/Tax: GST\n• Nature of Adjustment: Decrease of Tax Liability (or Set-off of Input Tax Credit)\n• Sample Journal Entry:\n  Dr Output CGST A/c .... ₹18,000\n  Dr Output SGST A/c .... ₹18,000\n  Dr Output IGST A/c .... ₹10,800\n     Cr Input CGST A/c .... ₹18,000\n     Cr Input SGST A/c .... ₹18,000\n     Cr Input IGST A/c .... ₹10,800\n• Clears Input Tax balances so only Net Cash Tax remains in Output ledgers!'
+        leftTitle: 'What is GST Adjustment? (Easy Example)',
+        leftDesc: 'Suppose this month:\n• GST collected on Sales (Output) = ₹10,000 (CGST ₹5,000 + SGST ₹5,000)\n• GST already paid on Purchases (Input) = ₹7,000 (CGST ₹3,500 + SGST ₹3,500)\n→ Balance payable to Govt = ₹10,000 − ₹7,000 = ₹3,000.\n\n"Adjustment" simply cancels your ₹7,000 Input GST against ₹10,000 Output GST in Tally so only ₹3,000 remains!\n\nSimple Matching Rule:\n• IGST credit → can pay IGST, CGST, or SGST.\n• CGST credit → pays CGST (or IGST) ❌ never SGST.\n• SGST credit → pays SGST (or IGST) ❌ never CGST.',
+        rightTitle: 'How to Pass Adjustment in Tally (4 Easy Steps)',
+        rightDesc: '1. Open Gateway > Vouchers > F7 (Journal).\n2. Press Alt + J (Stat Adjustment) → select GST → Set-off of ITC.\n3. Enter the ₹7,000 you are cancelling:\n   Dr Output CGST A/c .... ₹3,500\n   Dr Output SGST A/c .... ₹3,500\n      Cr Input CGST A/c .... ₹3,500\n      Cr Input SGST A/c .... ₹3,500\n4. Press Ctrl + A to save.\n→ Tally now clears Input GST and shows only ₹3,000 left to pay!'
       },
       {
         type: 'tally_path_cards',
-        title: '5. GST Payment Process (PMT-06 Challan & F5 + Alt + S in Tally)',
+        title: '5. GST Payment (Pay Balance ₹3,000 & Enter F5 in Tally)',
         color: '#d97706',
-        summary: 'After ITC adjustment in F7, pay the remaining balance to the Government and record it in Tally:',
+        summary: 'After F7 Adjustment, pay ONLY the remaining cash balance (₹3,000) to the Government in 3 simple steps:',
         cards: [
           {
-            heading: 'Step 1: Fix "Uncertain Transactions"',
-            path: 'GSTR-1 / 3B > Drill down Errors',
-            desc: 'Before calculating tax, open Uncertain Transactions (Corrections Needed), fix missing HSN/GSTIN/State, so count = 0.',
-            accent: '#dc2626'
-          },
-          {
-            heading: 'Step 2: Create PMT-06 Challan',
-            path: 'gst.gov.in > Services > Payments > Challan',
-            desc: 'Enter Tax (CGST, SGST, IGST) net cash amounts, generate 14-digit CPIN, and pay via Net Banking / NEFT / UPI.',
+            heading: 'Step 1: Pay on GST Portal (PMT-06)',
+            path: 'gst.gov.in > Services > Payments > Create Challan',
+            desc: 'Enter the remaining ₹3,000 (CGST ₹1,500 + SGST ₹1,500) in PMT-06 Challan and pay online via UPI or Net Banking.',
             accent: '#2563eb'
           },
           {
-            heading: 'Step 3: Tally Stat Payment (F5)',
+            heading: 'Step 2: Record Payment in Tally (F5)',
             path: 'Vouchers > F5 Payment > Press Alt + S',
-            desc: 'Select Tax Type: GST | Period: Month Dates | Payment Type: Regular. Dr Tax Ledgers (CGST/SGST/IGST) | Cr Bank A/c. Enter CPIN/CIN in GST details.',
+            desc: 'Press Alt + S (Stat Payment) → Tax: GST → Month Dates → Dr Output CGST ₹1,500 + Dr Output SGST ₹1,500 | Cr Bank A/c ₹3,000 → Ctrl + A.',
             accent: '#059669'
           },
           {
-            heading: 'Step 4: Late Fee & Interest Rule',
-            path: 'Due: 11th (GSTR-1) & 20th (GSTR-3B)',
-            desc: 'Late GSTR-3B filing attracts ₹50/day late fee (₹20/day for Nil returns) + 18% p.a. interest on net cash tax paid late!',
+            heading: 'Step 3: Check Balance = ₹0 & File',
+            path: 'D → O → G → GSTR-3B (Due: 20th)',
+            desc: 'Open GSTR-3B in Tally — balance payable is now ₹0! Always pay & file by the 20th of next month to avoid ₹50/day late fee.',
             accent: '#d97706'
           }
         ]
