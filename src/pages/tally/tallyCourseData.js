@@ -4866,11 +4866,11 @@ Please create a complete GST Master Setup Blueprint containing:
     title: "Day 25 — GST Purchase & Sales: Local vs Interstate Invoicing & Tax Computation",
     objectives: [
       "Record Local Intra-State Purchases (F9) with automatic Input CGST + SGST computation.",
-      "Record Interstate Purchases (F9) with automatic Input IGST computation.",
-      "Record Local Intra-State Sales Invoices (F8) with Output CGST + SGST billing.",
-      "Record Interstate Sales Invoices (F8) with Output IGST billing.",
-      "Use the GST Tax Analysis Tool (Alt + A / Alt + F10) to audit line-item tax breakdowns.",
-      "Use AI to analyze transaction details and classify local vs interstate tax requirements."
+      "Record Interstate Purchases & Sales (F9/F8) with IGST, Bill-to Ship-to & Place of Supply rules.",
+      "Understand Composition Scheme limits, flat rates (1%/5%/6%), Bill of Supply & CMP-08 vs Regular GST.",
+      "Generate compliant GST Tax Invoices, Bill of Supply, Credit/Debit Notes, E-Way Bills & E-Invoices.",
+      "Audit GSTR-1 & GSTR-3B tables, resolve Uncertain Transactions, pass ITC Adjustments (F7 + Alt+J) & GST Payments (F5 + Alt+S).",
+      "Use the GST Tax Analysis Tool (Alt + A / Alt + F10) to audit line-item tax breakdowns."
     ],
     explanation: `Executing GST purchases and sales in Tally Prime is fully automated when masters are configured correctly. By selecting the party, items, and tax ledgers, Tally dynamically matches the Place of Supply against the Company Registration State to compute exact CGST/SGST or IGST taxes, generating GST-compliant tax invoices with HSN summaries.`,
     explanationSections: [
@@ -4973,6 +4973,251 @@ Please create a complete GST Master Setup Blueprint containing:
         color: '#0f766e',
         image: gstStep8Img,
         alt: 'Step 8: File GST Returns - TallyPrime GST Setup Guide'
+      }
+    ],
+    gstBillingModesSections: [
+      {
+        type: 'intro',
+        title: '1. Inter-State Supply & Place of Supply Rules (IGST vs CGST + SGST)',
+        content: '• Golden Rule: GST is a destination-based consumption tax. Tally Prime checks Company State (F11) vs Party Ledger State / Place of Supply:\n  → Same State (e.g. Chennai TN → Madurai TN) = Intra-State → CGST (50%) + SGST (50%).\n  → Different State (e.g. Chennai TN → Bengaluru KA) = Inter-State → IGST (100%).\n  → Union Territory without legislature (Chandigarh, Ladakh) = CGST (50%) + UTGST (50%).\n• Bill-to Ship-to & Counter Delivery Cases:\n  → Bill-to Ship-to: Billed to Tamil Nadu buyer, delivered directly to Karnataka warehouse → IGST applies based on ship-to / billing state rules.\n  → Counter Delivery (Ex-Works): A Bengaluru visitor walks into your Chennai store and collects goods at the counter → Place of Supply is Chennai (TN) → CGST + SGST!\n• Tally Trap: Never use CGST/SGST ledgers for an interstate party — Tally shows ₹0.00 tax automatically because state codes mismatch.',
+        icon: 'Briefcase',
+        color: '#2563eb',
+        bgColor: 'rgba(37, 99, 235, 0.03)'
+      },
+      {
+        type: 'tally_table',
+        title: '2. Regular Scheme vs Composition Scheme — Complete Comparison',
+        path: 'F11 Features > GST > Registration Type',
+        subtitle: 'Small shops & restaurants with lower annual turnover can opt for the Composition Scheme instead of Regular GST:',
+        color: '#059669',
+        headers: ['Feature', 'Regular Scheme', 'Composition Scheme (Sec 10)'],
+        rows: [
+          ['Turnover Limit', 'Mandatory > ₹40L (Goods) / ₹20L (Services)', 'Up to ₹1.5 Cr Goods (₹75L Special States) | ₹50L Services'],
+          ['Tax Rate', 'Item-wise slabs: 0%, 5%, 12%, 18%, 28%', 'Flat Turnover Rate: 1% Traders/Mfg | 5% Restaurant | 6% Service Mix'],
+          ['Bill Issued to Customer', 'Tax Invoice (Collects GST separately)', 'Bill of Supply (Cannot collect GST from customer)'],
+          ['Input Tax Credit (ITC)', 'Allowed (Purchase GST offsets Sales GST)', 'NOT Allowed (GST paid on purchases becomes business cost)'],
+          ['Inter-State Sales', 'Fully Allowed (using IGST)', 'NOT Allowed (Can buy interstate, CANNOT sell outside state)'],
+          ['Returns Filed', 'GSTR-1 (Monthly/QRMP) & GSTR-3B', 'CMP-08 (Quarterly Tax Payment by 18th) + GSTR-4 (Annual 30 Apr)'],
+          ['Tally Billing Output', 'F8 prints "TAX INVOICE" with HSN & GST split', 'F8 prints "BILL OF SUPPLY" with ₹0 tax lines']
+        ]
+      },
+      {
+        type: 'tally_path_cards',
+        title: '3. Composition Scheme Rules & Setup in Tally Prime',
+        color: '#0f766e',
+        summary: 'Key compliance rules every Composition Dealer must configure inside Tally Prime:',
+        cards: [
+          {
+            heading: '1. Enable Composition in F11',
+            path: 'F11 > GST > Registration Type: Composition',
+            desc: 'Set Turnover Tax Rate (1% for Traders/Manufacturers = 0.5% CGST + 0.5% SGST; 5% Non-AC Restaurants; 6% Mixed Services).',
+            accent: '#059669'
+          },
+          {
+            heading: '2. Bill of Supply Rule',
+            path: 'F8 Sales > Prints "BILL OF SUPPLY"',
+            desc: 'Composition dealers CANNOT charge GST on bills. Invoice header must state: "Composition Taxable Person, not eligible to collect tax on supplies".',
+            accent: '#0284c7'
+          },
+          {
+            heading: '3. No ITC & Inter-State Restriction',
+            path: 'Local Sales Only (Same State)',
+            desc: 'You cannot claim ITC on stock purchases, nor sell goods to other states or via e-commerce operators.',
+            accent: '#d97706'
+          },
+          {
+            heading: '4. CMP-08 & GSTR-4 in Tally',
+            path: 'Display > Statutory Reports > GST > CMP-08',
+            desc: 'View quarterly taxable turnover, pay flat 1% / 5% / 6% via CMP-08 by 18th after quarter-end, and file annual GSTR-4 by 30th April.',
+            accent: '#7c3aed'
+          }
+        ]
+      },
+      {
+        type: 'tally_table',
+        title: '4. GST Invoice Types & Statutory Billing Documents in Tally',
+        path: 'Vouchers > F8 / F9 / Alt+F5 / Alt+F6 | Ctrl+P',
+        subtitle: 'Select the right GST document type depending on registration, returns, price corrections, or transport value:',
+        color: '#7c3aed',
+        headers: ['Document Type', 'When Used', 'Tally Key / Path', 'Mandatory Fields & Rule'],
+        rows: [
+          ['Tax Invoice', 'Regular dealer selling taxable goods or services', 'Vouchers > F8 Sales', 'Seller & Buyer GSTIN, Inv No., Date, HSN/SAC, Taxable Value, CGST/SGST/IGST, Total, Sign'],
+          ['Bill of Supply', 'Composition dealer OR Exempt / 0% GST items', 'F8 Sales (Bill of Supply)', 'No GST tax split on bill; titled "BILL OF SUPPLY"'],
+          ['Credit Note', 'Sales Return by customer OR post-sale discount', 'Vouchers > Alt + F6', 'Reduces Output Tax liability & auto-updates GSTR-1 Table 9B'],
+          ['Debit Note', 'Purchase Return to supplier OR extra charge', 'Vouchers > Alt + F5', 'Reduces Input ITC or adjusts supplier balance automatically'],
+          ['E-Way Bill', 'Transporting goods worth > ₹50,000', 'F8 > Provide e-Way Bill = Yes', 'Transporter ID, Vehicle No., Distance (km); valid 1 day per 200 km'],
+          ['E-Invoice (IRN)', 'B2B sales by firms > ₹5 Cr turnover', 'Alt + E > e-Invoicing (IRP)', 'Generates unique 64-char IRN & QR Code printed directly on Tally invoice']
+        ]
+      },
+      {
+        type: 'comparison',
+        title: '5. Quick Reference: Tax Invoice (16-Point Check) vs Credit / Debit Note',
+        icon: 'ClipboardList',
+        color: '#2563eb',
+        leftTitle: 'Mandatory Checklist on Every B2B Tax Invoice (Ctrl + P)',
+        leftDesc: '1. Word "TAX INVOICE" clearly printed at top\n2. Unique consecutive Invoice Serial Number (max 16 chars)\n3. Date of issue, Supplier Name, Address & 15-digit GSTIN\n4. Buyer Name, State Name & State Code + GSTIN (for B2B)\n5. Place of Supply (crucial for Inter-State IGST)\n6. HSN/SAC Code (4 digits up to ₹5 Cr; 6 digits above ₹5 Cr)\n7. Quantity, Rate, Discount, Taxable Value & Tax split\n8. Authorised Digital / Physical Signature.',
+        rightTitle: 'Adjusting Invoices with Credit Note & Debit Note',
+        rightDesc: '• Sales Return / Rate Reduction → Issue CREDIT NOTE (Alt + F6):\n  → Reduces Seller Output GST payable in GSTR-1 & GSTR-3B.\n  → Original Invoice No. & Date must be linked in "Provide GST Details".\n• Purchase Return → Issue DEBIT NOTE (Alt + F5):\n  → Reverses Input ITC earlier claimed on F9 Purchase.\n• Remember: Never delete a saved GST invoice with IRN/E-Way Bill — cancel within 24 hrs or issue Credit Note!'
+      },
+      {
+        type: 'practical_sums',
+        title: '6. Worked Sums: Inter-State, Composition & Credit Note Invoice Adjustments',
+        subtitle: 'Master how amounts change across Inter-State, Composition, and Sales Return scenarios:',
+        color: '#2563eb',
+        sums: [
+          {
+            title: 'Sum 1: Same-State vs Inter-State vs Counter Pickup (18% GST)',
+            problem: 'Alpha Electronics (Chennai, TN) sells 2 Laptops @ ₹45,000 (₹90,000) at 18% GST to: (A) Coimbatore Buyer (TN), (B) Bengaluru Buyer shipped to Karnataka, (C) Bengaluru visitor picking up at Chennai counter. Identify Tax & Total.',
+            steps: [
+              'Case A (Coimbatore, TN → TN): Intra-State → CGST 9% (₹8,100) + SGST 9% (₹8,100) = Total ₹1,06,200.',
+              'Case B (Shipped to Bengaluru, KA): Inter-State → IGST 18% = ₹16,200 = Total ₹1,06,200.',
+              'Case C (Counter Delivery in Chennai): Delivery ends at Chennai counter → Place of Supply is TN → CGST ₹8,100 + SGST ₹8,100!'
+            ],
+            answer: 'A & C: CGST ₹8,100 + SGST ₹8,100 | B: IGST ₹16,200 (All Grand Total ₹1,06,200)'
+          },
+          {
+            title: 'Sum 2: Composition Trader Tax Calculation (1% CMP-08)',
+            problem: 'Sri Murugan Traders opts for Composition Scheme (1% flat tax). In Q1, they purchased ₹2,00,000 goods (+18% GST ₹36,000 paid = ₹2,36,000) and sold goods locally for ₹3,00,000. Find Bill Total, ITC & CMP-08 Tax.',
+            steps: [
+              'Customer Bill of Supply: ₹3,00,000 (₹0 GST charged on invoice).',
+              'Input Tax Credit (ITC): ₹0 (Composition dealers cannot claim the ₹36,000 purchase GST — it adds to cost).',
+              'Quarterly Tax Payable (CMP-08): 1% of ₹3,00,000 = ₹3,000 (0.5% CGST ₹1,500 + 0.5% SGST ₹1,500).'
+            ],
+            answer: 'Customer Bill = ₹3,00,000 (No GST) | ITC = ₹0 | Tax Paid via CMP-08 = ₹3,000'
+          },
+          {
+            title: 'Sum 3: Sales Return Credit Note (Alt + F6) Tax Reversal',
+            problem: 'You sold 10 Monitors @ ₹12,000 (₹1,20,000 + 18% CGST/SGST = ₹1,41,600) locally. Customer returns 2 defective Monitors. Pass Credit Note & find revised net Output GST.',
+            steps: [
+              'Returned Taxable Value: 2 × ₹12,000 = ₹24,000.',
+              'Tax Reversed on Credit Note (Alt+F6): CGST 9% = ₹2,160 + SGST 9% = ₹2,160 (Total Credit Note ₹28,320).',
+              'Original Output GST (₹21,600) − Reversed Tax (₹4,320) = Revised Net Output GST ₹17,280.'
+            ],
+            answer: 'Credit Note = ₹28,320 (Tax Reversed ₹4,320) | Net Output GST = ₹17,280'
+          }
+        ]
+      }
+    ],
+    gstReturnsPaymentSections: [
+      {
+        type: 'intro',
+        title: '1. Monthly GST Filing & Tax Settlement Workflow (D → O → G)',
+        content: '• Every Regular GST business follows 5 monthly steps in sequence:\n  1. Up to 11th of Next Month — File GSTR-1: Report all F8 Sales invoices (B2B, B2CL, B2CS, Credit/Debit Notes, HSN).\n  2. 14th of Next Month — Verify GSTR-2B: Check auto-drafted Input Tax Credit (ITC) uploaded by your suppliers.\n  3. End of Month — Pass Adjustment Entry (F7 + Alt+J): Adjust Output GST against eligible Input ITC in Tally.\n  4. Before 20th — Pay Net Cash GST (PMT-06 + F5 Alt+S): Deposit remaining tax (Output − ITC) via Bank.\n  5. By 20th of Next Month — File GSTR-3B: Submit monthly summary return after tax payment (Zero balance!).',
+        icon: 'RefreshCw',
+        color: '#059669',
+        bgColor: 'rgba(5, 150, 105, 0.03)'
+      },
+      {
+        type: 'tally_table',
+        title: '2. GSTR-1 Complete Report Tables (Outward Sales Return)',
+        path: 'Gateway of Tally > D > O > G > GSTR-1 | Alt + E',
+        subtitle: 'GSTR-1 only reports SALES (Outward Supplies) & Credit/Debit Notes. Verify Uncertain Transactions = 0 before exporting JSON:',
+        color: '#2563eb',
+        headers: ['GSTR-1 Table', 'Supply Category', 'Tally Condition', 'Example'],
+        rows: [
+          ['Table 4A / 4B (B2B)', 'Sales to Registered Dealers (with GSTIN)', 'Party Type = Regular & valid 15-digit GSTIN', 'Sale ₹50,000 + GST to Murugan Tech (33...)'],
+          ['Table 5A (B2C Large)', 'Inter-State Unregistered Sales > ₹2,50,000', 'Consumer/Unreg + Different State + Inv > ₹2.5L', 'TN shop sells ₹3,00,000 TV to Kerala individual'],
+          ['Table 7 (B2C Small)', 'All Local Consumer Sales + Inter-State ≤ ₹2.5L', 'Consumer / Cash / Unregistered party', 'Retail counter sale ₹15,000 in Chennai'],
+          ['Table 9B (CDNR / CDNUR)', 'Credit Notes (Sales Returns) & Debit Notes', 'Alt + F6 Credit Note / Alt + F5 Debit Note', 'Customer returns 2 Monitors worth ₹24,000'],
+          ['Table 8 (Nil / Exempt)', '0% Tax, Exempt & Non-GST Sales', 'Item Taxability = Exempt / Nil Rated', 'Selling printed educational books (0%)'],
+          ['Table 12 (HSN Summary)', 'Quantity & Tax Totals grouped by HSN/SAC', 'Auto-pulled from Stock Item HSN master', 'HSN 8528 — 25 Monitors — ₹3,00,000']
+        ]
+      },
+      {
+        type: 'tally_table',
+        title: '3. GSTR-3B Monthly Summary Tables (Liability, ITC & Payment)',
+        path: 'Gateway of Tally > D > O > G > GSTR-3B',
+        subtitle: 'GSTR-3B combines your Sales Tax Liability, Purchase ITC Credit, and Net Cash Paid in one summary return:',
+        color: '#7c3aed',
+        headers: ['GSTR-3B Table', 'What It Shows', 'Tally Source', 'Action Check'],
+        rows: [
+          ['Table 3.1 (Outward Supplies)', 'Total Taxable Sales & Output IGST / CGST / SGST', 'All F8 Sales & Alt+F6 Credit Notes', 'Must match GSTR-1 total tax exactly'],
+          ['Table 3.2 (Inter-State B2C/Comp)', 'Breakup of Inter-state Unregistered & Composition sales', 'Inter-state Consumer F8 vouchers', 'Subset of Table 3.1 (auto-filled)'],
+          ['Table 4 (Eligible ITC)', 'Input IGST / CGST / SGST Credit minus Reversals', 'F9 Purchases + GSTR-2B match', 'Blocked ITC u/s 17(5) (e.g. food/cars) excluded'],
+          ['Table 5 (Exempt Purchases)', 'Purchases from Composition / Exempt / Nil dealers', 'F9 Exempt / Composition bills', 'No ITC claimed on these bills'],
+          ['Table 6.1 (Payment of Tax)', 'Tax paid via ITC Set-off vs Cash Challan (PMT-06)', 'F7 Adjustment + F5 Stat Payment', 'After F5 payment, Net Payable = ₹0']
+        ]
+      },
+      {
+        type: 'comparison',
+        title: '4. GST Adjustment Entry (F7 + Alt + J) & Statutory ITC Set-Off Rules',
+        icon: 'ClipboardList',
+        color: '#0f766e',
+        leftTitle: 'Rule 88A: Legal Order of ITC Utilization',
+        leftDesc: 'Follow this strict government priority when offsetting Output Tax with Input ITC:\n1. Use INPUT IGST First:\n   → Offset Output IGST first.\n   → Remaining Input IGST can offset Output CGST & Output SGST in ANY order!\n2. Use INPUT CGST Next:\n   → Offset Output CGST first, then Output IGST.\n   → ❌ NEVER use Input CGST to pay Output SGST!\n3. Use INPUT SGST Last:\n   → Offset Output SGST first, then Output IGST.\n   → ❌ NEVER use Input SGST to pay Output CGST!',
+        rightTitle: 'Recording GST Adjustment in Tally (F7 + Alt + J)',
+        rightDesc: 'Pathway: Vouchers > F7 Journal > Press Alt + J (Stat Adjustment)\n• Type of Duty/Tax: GST\n• Nature of Adjustment: Decrease of Tax Liability (or Set-off of Input Tax Credit)\n• Sample Journal Entry:\n  Dr Output CGST A/c .... ₹18,000\n  Dr Output SGST A/c .... ₹18,000\n  Dr Output IGST A/c .... ₹10,800\n     Cr Input CGST A/c .... ₹18,000\n     Cr Input SGST A/c .... ₹18,000\n     Cr Input IGST A/c .... ₹10,800\n• Clears Input Tax balances so only Net Cash Tax remains in Output ledgers!'
+      },
+      {
+        type: 'tally_path_cards',
+        title: '5. GST Payment Process (PMT-06 Challan & F5 + Alt + S in Tally)',
+        color: '#d97706',
+        summary: 'After ITC adjustment in F7, pay the remaining balance to the Government and record it in Tally:',
+        cards: [
+          {
+            heading: 'Step 1: Fix "Uncertain Transactions"',
+            path: 'GSTR-1 / 3B > Drill down Errors',
+            desc: 'Before calculating tax, open Uncertain Transactions (Corrections Needed), fix missing HSN/GSTIN/State, so count = 0.',
+            accent: '#dc2626'
+          },
+          {
+            heading: 'Step 2: Create PMT-06 Challan',
+            path: 'gst.gov.in > Services > Payments > Challan',
+            desc: 'Enter Tax (CGST, SGST, IGST) net cash amounts, generate 14-digit CPIN, and pay via Net Banking / NEFT / UPI.',
+            accent: '#2563eb'
+          },
+          {
+            heading: 'Step 3: Tally Stat Payment (F5)',
+            path: 'Vouchers > F5 Payment > Press Alt + S',
+            desc: 'Select Tax Type: GST | Period: Month Dates | Payment Type: Regular. Dr Tax Ledgers (CGST/SGST/IGST) | Cr Bank A/c. Enter CPIN/CIN in GST details.',
+            accent: '#059669'
+          },
+          {
+            heading: 'Step 4: Late Fee & Interest Rule',
+            path: 'Due: 11th (GSTR-1) & 20th (GSTR-3B)',
+            desc: 'Late GSTR-3B filing attracts ₹50/day late fee (₹20/day for Nil returns) + 18% p.a. interest on net cash tax paid late!',
+            accent: '#d97706'
+          }
+        ]
+      },
+      {
+        type: 'practical_sums',
+        title: '6. Worked Sums: GSTR-1, GSTR-3B, ITC Adjustment (F7) & Payment (F5)',
+        subtitle: 'Practice end-to-end ITC cross-utilization, F7 journal adjustment, F5 payment, and penalty math:',
+        color: '#059669',
+        sums: [
+          {
+            title: 'Sum 1: Full ITC Cross-Utilization Set-Off, F7 Entry & F5 Net Cash Payment',
+            problem: 'For April, Output Tax collected on Sales = IGST ₹18,000, CGST ₹25,000, SGST ₹25,000. Eligible Input ITC on Purchases = IGST ₹30,000, CGST ₹10,000, SGST ₹10,000. Compute ITC Adjustment (F7) and Net Cash Payable (F5).',
+            steps: [
+              'Step 1 (Exhaust Input IGST ₹30,000): Pays ₹18,000 Output IGST completely (Balance Input IGST = ₹12,000 left). Split remaining ₹12,000 equally: ₹6,000 to Output CGST + ₹6,000 to Output SGST.',
+              'Step 2 (Apply Input CGST ₹10,000 & SGST ₹10,000): Output CGST remaining = ₹25,000 − ₹6,000 (IGST) − ₹10,000 (CGST) = ₹9,000 Cash. Output SGST remaining = ₹25,000 − ₹6,000 (IGST) − ₹10,000 (SGST) = ₹9,000 Cash.',
+              'Step 3 (F7 + Alt+J Adjustment): Dr Output IGST ₹18,000 + Dr Output CGST ₹16,000 + Dr Output SGST ₹16,000 | Cr Input IGST ₹30,000 + Cr Input CGST ₹10,000 + Cr Input SGST ₹10,000 (Total ITC Set-off = ₹50,000).',
+              'Step 4 (F5 + Alt+S Payment): Dr Output CGST ₹9,000 + Dr Output SGST ₹9,000 | Cr Bank A/c ₹18,000.'
+            ],
+            answer: 'ITC Adjusted (F7) = ₹50,000 | Net Cash Paid via PMT-06 / F5 = ₹18,000 (CGST ₹9,000 + SGST ₹9,000)'
+          },
+          {
+            title: 'Sum 2: Classify Invoices into Correct GSTR-1 Tables',
+            problem: 'A TN dealer raises 3 invoices in May: (1) ₹1,00,000 + 18% GST to B2B Registered Chennai buyer, (2) ₹3,00,000 + 18% GST to an Unregistered individual in Bengaluru, (3) ₹18,000 + 18% GST walk-in cash retail sale in Madurai. Place each in GSTR-1.',
+            steps: [
+              'Invoice 1 (Registered B2B with GSTIN): Goes to Table 4 (B2B Invoices) — Taxable ₹1,00,000, Tax ₹18,000.',
+              'Invoice 2 (Inter-State Unregistered > ₹2.5L): Goes to Table 5A (B2C Large) — Taxable ₹3,00,000, IGST ₹54,000.',
+              'Invoice 3 (Local Consumer Retail): Goes to Table 7 (B2C Small) — Taxable ₹18,000, Tax ₹3,240.'
+            ],
+            answer: 'GSTR-1 Total Outward Taxable = ₹4,18,000 | Total Output Tax = ₹75,240 (Also reported in GSTR-3B Table 3.1)'
+          },
+          {
+            title: 'Sum 3: Late Filing Fee & 18% Interest on Delayed GST Payment',
+            problem: 'Net Cash GST payable for April is ₹40,000 (Due date: 20th May). Business files GSTR-3B and pays tax 5 days late on 25th May. Compute Late Fee & Interest (rounded to nearest rupee).',
+            steps: [
+              'Late Fee (5 days × ₹50/day for normal taxable return): 5 × ₹50 = ₹250 (₹125 CGST + ₹125 SGST).',
+              'Interest u/s 50 (18% p.a. on Net Cash Tax ₹40,000 for 5 days): ₹40,000 × 18% × (5 / 365) = ₹98.63 ≈ ₹99.',
+              'Total Extra Penalty Paid in Cash Ledger = ₹250 + ₹99 = ₹349.'
+            ],
+            answer: 'Late Fee = ₹250 + Interest = ₹99 → Total Extra Cash Outflow = ₹349 (Recorded under Interest & Late Fee in F5)'
+          }
+        ]
       }
     ],
     demonstration: `Executing Local and Interstate GST Invoices in Tally Prime:

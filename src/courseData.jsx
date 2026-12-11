@@ -942,6 +942,8 @@ export const tallyCourseData = [
       items: [
         { id: 'overview', label: 'Overview & Concept', icon: <BookOpen size={18} /> },
         { id: 'gst_setup_steps', label: 'Step 5–8 Billing & Returns Visuals', icon: <Layers size={18} /> },
+        { id: 'gst_billing_modes', label: 'Interstate, Composition & Invoice', icon: <Globe size={18} /> },
+        { id: 'gst_returns_payment', label: 'GSTR-1, GSTR-3B, Adjustment & Payment', icon: <FileSpreadsheet size={18} /> },
         { id: 'practical', label: 'Tally Practical', icon: <ShoppingCart size={18} /> },
         { id: 'assignment', label: 'Assignment', icon: <FileText size={18} /> },
         { id: 'quiz', label: 'Quick Quiz', icon: <CheckCircle size={18} /> },

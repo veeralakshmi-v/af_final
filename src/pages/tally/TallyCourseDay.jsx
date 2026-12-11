@@ -318,6 +318,167 @@ export default function TallyCourseDay({
   const nextModTitle = moduleConfig?.nextModuleTitle || 'Next Day';
   const isNextLocked = nextModId ? isModuleLocked('tally_prime', nextModId, validations, currentUser) : false;
 
+  // Dynamic ordered tabs for the active day (keeps Sidebar & top tab strip in sync)
+  const dayTabs = (() => {
+    const list = [{ id: 'overview', label: 'Visual Concept' }];
+    if (effectiveDayId !== 'day1') {
+      if (Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0) {
+        list.push({ id: 'gst_forms', label: 'Taxable Types, GSTIN & Returns' });
+      }
+      if (Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0) {
+        list.push({ id: 'gst_workflow', label: 'GST Workflow (8 Steps)' });
+      }
+      if (Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0) {
+        list.push({ id: 'gst_setup_steps', label: dayData.gstSetupStepsMeta?.tabLabel || 'Step 1–4 Setup Visuals' });
+      }
+      if (Array.isArray(dayData.gstBillingModesSections) && dayData.gstBillingModesSections.length > 0) {
+        list.push({ id: 'gst_billing_modes', label: 'Interstate, Composition & Invoice' });
+      }
+      if (Array.isArray(dayData.gstReturnsPaymentSections) && dayData.gstReturnsPaymentSections.length > 0) {
+        list.push({ id: 'gst_returns_payment', label: 'GSTR-1, GSTR-3B, Adjustment & Payment' });
+      }
+    }
+    list.push({ id: 'practical', label: 'Tally Practical' });
+    if (effectiveDayId !== 'day1') {
+      list.push({ id: 'assignment', label: 'Assignment' });
+    }
+    list.push({ id: 'quiz', label: 'Quick Quiz' });
+    list.push({ id: 'reflection', label: 'Self Check' });
+    return list.map((t, idx) => ({ ...t, numberedLabel: `${idx + 1}. ${t.label}` }));
+  })();
+
+  const getAdjacentTab = (tabId, offset) => {
+    const idx = dayTabs.findIndex(t => t.id === tabId);
+    if (idx === -1) return null;
+    return dayTabs[idx + offset] || null;
+  };
+
+  // Shared renderer for rich GST subtopic sections (intro, comparison, tally_path_cards, tally_table, practical_sums)
+  const renderRichSectionCard = (sec, idx) => {
+    if (sec.type === 'tally_path_cards') {
+      return (
+        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#3b82f6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+          <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+          {sec.summary && <p style={{ margin: '0 0 1rem 0', color: '#475569', fontSize: '0.9rem', lineHeight: 1.55 }}>{sec.summary}</p>}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.85rem' }}>
+            {(sec.cards || []).map((c, cIdx) => (
+              <div key={cIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderLeft: `4px solid ${c.accent || sec.color || '#3b82f6'}`, borderRadius: '12px', padding: '0.95rem' }}>
+                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>{c.heading}</div>
+                {c.path && (
+                  <div style={{ background: '#0f172a', color: '#fde047', fontFamily: 'monospace', fontSize: '0.75rem', padding: '5px 8px', borderRadius: '6px', marginBottom: '0.45rem', lineHeight: 1.4 }}>{c.path}</div>
+                )}
+                <div style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{c.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (sec.type === 'tally_table') {
+      return (
+        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#8b5cf6'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+            <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+            {sec.path && (
+              <span style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', color: '#334155', fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '8px', fontFamily: 'monospace' }}>📍 {sec.path}</span>
+            )}
+          </div>
+          {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+          <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
+            <table style={{ width: '100%', minWidth: '620px', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
+              <thead>
+                <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#1e293b' }}>
+                  {(sec.headers || []).map((h, hIdx) => (
+                    <th key={hIdx} style={{ padding: '0.7rem 0.9rem', fontWeight: 800 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {(sec.rows || []).map((row, rIdx) => (
+                  <tr key={rIdx} style={{ borderBottom: '1px solid #f1f5f9', background: rIdx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                    {row.map((cell, cIdx) => (
+                      <td key={cIdx} style={{ padding: '0.6rem 0.9rem', color: cIdx === 0 ? '#0f172a' : '#334155', fontWeight: cIdx === 0 ? 800 : 500, whiteSpace: cIdx === 0 ? 'nowrap' : 'normal' }}>{cell || '—'}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    }
+    if (sec.type === 'comparison') {
+      return (
+        <div key={idx} style={{ background: sec.bgColor || 'white', border: `1px solid ${sec.color}25`, borderRadius: '14px', padding: '1.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
+          <h4 style={{ margin: '0 0 1rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {renderSectionIcon(sec.icon, sec.color)} {sec.title}
+          </h4>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+            <div style={{ background: 'white', padding: '1.2rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+              <strong style={{ color: sec.color, display: 'block', marginBottom: '0.5rem', fontSize: '1rem' }}>{sec.leftTitle}</strong>
+              <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{sec.leftDesc}</p>
+            </div>
+            <div style={{ background: 'white', padding: '1.2rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+              <strong style={{ color: '#059669', display: 'block', marginBottom: '0.5rem', fontSize: '1rem' }}>{sec.rightTitle}</strong>
+              <p style={{ margin: 0, color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{sec.rightDesc}</p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    if (sec.type === 'practical_sums') {
+      return (
+        <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sec.color || '#2563eb'}`, borderRadius: '16px', padding: '1.4rem', boxShadow: '0 4px 14px rgba(15,23,42,0.03)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+            <h4 style={{ margin: 0, color: '#0f172a', fontWeight: 800, fontSize: '1.12rem' }}>{sec.title}</h4>
+            <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', fontSize: '0.74rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>Worked Sums</span>
+          </div>
+          {sec.subtitle && <p style={{ margin: '0 0 0.9rem 0', color: '#475569', fontSize: '0.88rem' }}>{sec.subtitle}</p>}
+          <div style={{ display: 'grid', gap: '0.85rem' }}>
+            {(sec.sums || []).map((sm, smIdx) => (
+              <div key={smIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.95rem 1.1rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#1e40af', marginBottom: '0.3rem' }}>{sm.title}</div>
+                <div style={{ fontSize: '0.88rem', color: '#0f172a', fontWeight: 600, marginBottom: '0.5rem', lineHeight: 1.5 }}>{sm.problem}</div>
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.55rem 0.75rem', marginBottom: '0.5rem' }}>
+                  {(sm.steps || []).map((st, stI) => (
+                    <div key={stI} style={{ fontSize: '0.83rem', color: '#334155', lineHeight: 1.5, marginBottom: stI < sm.steps.length - 1 ? '0.25rem' : 0 }}>• {st}</div>
+                  ))}
+                </div>
+                <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.45rem 0.75rem', fontSize: '0.85rem', color: '#065f46', fontWeight: 800 }}>✅ Answer: {sm.answer}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div key={idx} style={{ display: 'flex', gap: '1.2rem', background: sec.bgColor || 'white', border: `1px solid ${sec.color || '#059669'}20`, borderRadius: '14px', padding: '1.4rem', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
+        <div style={{ background: `${sec.color || '#059669'}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '42px', height: '42px', borderRadius: '10px', flexShrink: 0 }}>
+          {renderSectionIcon(sec.icon, sec.color || '#059669')}
+        </div>
+        <div>
+          <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800, fontSize: '1.1rem' }}>{sec.title}</h4>
+          <p style={{ margin: 0, color: '#475569', fontSize: '0.94rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{sec.content}</p>
+        </div>
+      </div>
+    );
+  };
+
+  const extraSubtopicConfigs = {
+    gst_billing_modes: {
+      sections: dayData.gstBillingModesSections,
+      title: 'Inter-State Supply, Composition Scheme & GST Invoice Types',
+      subtitle: 'Master Place of Supply (IGST vs CGST+SGST), Composition Scheme limits & CMP-08, Tax Invoice vs Bill of Supply, Credit/Debit Notes, E-Way Bill & E-Invoicing.',
+      icon: <Briefcase size={21} color="#2563eb" />
+    },
+    gst_returns_payment: {
+      sections: dayData.gstReturnsPaymentSections,
+      title: 'GSTR-1, GSTR-3B, GST Adjustment (F7) & Payment (F5)',
+      subtitle: 'Navigate GSTR-1 & GSTR-3B tables, apply Rule 88A ITC cross-utilization in F7 (Alt + J), and record PMT-06 statutory tax payments in F5 (Alt + S).',
+      icon: <ClipboardList size={21} color="#059669" />
+    }
+  };
+
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%', paddingBottom: '5rem' }}>
       
@@ -340,51 +501,7 @@ export default function TallyCourseDay({
 
       {/* Visual Tab Switcher Strip */}
       <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '1.5rem', background: '#ffffff', padding: '0.6rem', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(15,23,42,0.03)' }}>
-        {(effectiveDayId === 'day1'
-          ? [
-              { id: 'overview', label: '1. Visual Concept' },
-              { id: 'practical', label: '2. Tally Practical' },
-              { id: 'quiz', label: '3. Quick Quiz' },
-              { id: 'reflection', label: '4. Self Check' }
-            ]
-          : Array.isArray(dayData.gstFormsSections) && dayData.gstFormsSections.length > 0
-            ? [
-                { id: 'overview', label: '1. Visual Concept' },
-                { id: 'gst_forms', label: '2. Taxable Types, GSTIN & Returns' },
-                { id: 'practical', label: '3. Tally Practical' },
-                { id: 'assignment', label: '4. Assignment' },
-                { id: 'quiz', label: '5. Quick Quiz' },
-                { id: 'reflection', label: '6. Self Check' }
-              ]
-            : Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0
-              ? [
-                  { id: 'overview', label: '1. Visual Concept' },
-                  { id: 'gst_workflow', label: '2. GST Workflow (8 Steps)' },
-                  ...(Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
-                    ? [{ id: 'gst_setup_steps', label: `3. ${dayData.gstSetupStepsMeta?.tabLabel || 'Step 1–4 Setup Visuals'}` }]
-                    : []),
-                  { id: 'practical', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '4. Tally Practical' : '3. Tally Practical' },
-                  { id: 'assignment', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '5. Assignment' : '4. Assignment' },
-                  { id: 'quiz', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '6. Quick Quiz' : '5. Quick Quiz' },
-                  { id: 'reflection', label: Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0 ? '7. Self Check' : '6. Self Check' }
-                ]
-              : Array.isArray(dayData.gstSetupStepsSections) && dayData.gstSetupStepsSections.length > 0
-                ? [
-                    { id: 'overview', label: '1. Visual Concept' },
-                    { id: 'gst_setup_steps', label: `2. ${dayData.gstSetupStepsMeta?.tabLabel || 'Step 5–8 Billing & Returns Visuals'}` },
-                    { id: 'practical', label: '3. Tally Practical' },
-                    { id: 'assignment', label: '4. Assignment' },
-                    { id: 'quiz', label: '5. Quick Quiz' },
-                    { id: 'reflection', label: '6. Self Check' }
-                  ]
-                : [
-                { id: 'overview', label: '1. Visual Concept' },
-                { id: 'practical', label: '2. Tally Practical' },
-                { id: 'assignment', label: '3. Assignment' },
-                { id: 'quiz', label: '4. Quick Quiz' },
-                { id: 'reflection', label: '5. Self Check' }
-              ]
-        ).map((tabItem) => {
+        {dayTabs.map((tabItem) => {
           const isAct = activeTab === tabItem.id;
           return (
             <button
@@ -404,7 +521,7 @@ export default function TallyCourseDay({
                 transition: 'all 0.15s'
               }}
             >
-              {tabItem.label}
+              {tabItem.numberedLabel}
             </button>
           );
         })}
@@ -1559,12 +1676,57 @@ export default function TallyCourseDay({
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.75rem' }}>
               <button
                 className="btn btn-outline"
-                onClick={() => handleTabChange(Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0 ? 'gst_workflow' : 'overview')}
+                onClick={() => handleTabChange(getAdjacentTab('gst_setup_steps', -1)?.id || 'overview')}
               >
-                {Array.isArray(dayData.gstWorkflowSections) && dayData.gstWorkflowSections.length > 0 ? 'Back to GST Workflow' : 'Back to Overview'}
+                Back to {getAdjacentTab('gst_setup_steps', -1)?.label || 'Overview'}
               </button>
-              <button className="btn btn-primary" onClick={() => handleTabChange('practical')} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                Proceed to Tally Practical <ArrowRight size={16} />
+              <button
+                className="btn btn-primary"
+                onClick={() => handleTabChange(getAdjacentTab('gst_setup_steps', 1)?.id || 'practical')}
+                style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+              >
+                Next: {getAdjacentTab('gst_setup_steps', 1)?.label || 'Tally Practical'} <ArrowRight size={16} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* TAB 1E/1F: EXTRA GST SUBTOPICS (Inter-State/Composition/Invoice & GSTR-1/3B/Adjustment/Payment) */}
+        {extraSubtopicConfigs[activeTab] && Array.isArray(extraSubtopicConfigs[activeTab].sections) && (
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.2 }}
+            className="learning-card"
+          >
+            <div style={{ marginBottom: '1.75rem' }}>
+              <h3 style={{ color: '#0f172a', margin: '0 0 0.4rem 0', fontSize: '1.22rem', fontWeight: 900, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {extraSubtopicConfigs[activeTab].icon} {extraSubtopicConfigs[activeTab].title}
+              </h3>
+              <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem' }}>
+                {extraSubtopicConfigs[activeTab].subtitle}
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gap: '1.35rem' }}>
+              {extraSubtopicConfigs[activeTab].sections.map((sec, idx) => renderRichSectionCard(sec, idx))}
+            </div>
+
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.75rem' }}>
+              <button
+                className="btn btn-outline"
+                onClick={() => handleTabChange(getAdjacentTab(activeTab, -1)?.id || 'overview')}
+              >
+                Back to {getAdjacentTab(activeTab, -1)?.label || 'Overview'}
+              </button>
+              <button
+                className="btn btn-primary"
+                onClick={() => handleTabChange(getAdjacentTab(activeTab, 1)?.id || 'practical')}
+                style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+              >
+                Next: {getAdjacentTab(activeTab, 1)?.label || 'Tally Practical'} <ArrowRight size={16} />
               </button>
             </div>
           </motion.div>
