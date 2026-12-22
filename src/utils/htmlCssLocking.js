@@ -727,8 +727,8 @@ export function isModuleLocked(courseKeyOrModuleId, targetModuleIdOrValidations,
   // First module of any course is never locked for students
   if (index <= 0) return false;
 
-  // Before Tally – Accounting Fundamentals modules & Tally Prime Day 1 stay freely accessible to enrolled/verified students
-  if (targetModuleId && (targetModuleId.startsWith('before_tally_') || targetModuleId === 'tally_prime_module1')) {
+  // Before Tally – Accounting Fundamentals modules, Tally Prime Day 1 & GenAI/Agentic Induction stay freely accessible
+  if (targetModuleId && (targetModuleId.startsWith('before_tally_') || targetModuleId === 'tally_prime_module1' || targetModuleId === 'genai_agentic_induction')) {
     return false;
   }
 
@@ -808,7 +808,7 @@ export function getLockReason(courseKeyOrModuleId, targetModuleIdOrValidations, 
   const index = order.indexOf(targetModuleId);
   if (index <= 0) return null;
 
-  if (targetModuleId && (targetModuleId.startsWith('before_tally_') || targetModuleId === 'tally_prime_module1')) {
+  if (targetModuleId && (targetModuleId.startsWith('before_tally_') || targetModuleId === 'tally_prime_module1' || targetModuleId === 'genai_agentic_induction')) {
     return null;
   }
 

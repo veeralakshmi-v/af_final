@@ -39,6 +39,7 @@ const PowerBIProjects = lazy(() => import('./pages/powerbi/PowerBIProjects'));
 const AgenticAIDemo = lazy(() => import('./pages/agentic-ai/AgenticAIDemo'));
 const AgenticAIDay1 = lazy(() => import('./pages/agentic-ai/AgenticAIDay1'));
 const AgenticAIInductionDemo = lazy(() => import('./pages/agentic-ai/AgenticAIInductionDemo'));
+const GenAIAgenticInduction = lazy(() => import('./pages/ai/GenAIAgenticInduction'));
 const AgenticAIModule2Project = lazy(() => import('./pages/agentic-ai/AgenticAIModule2Project'));
 const AgenticAIDay2 = lazy(() => import('./pages/agentic-ai/AgenticAIDay2'));
 const AgenticAIDay3 = lazy(() => import('./pages/agentic-ai/AgenticAIDay3'));
@@ -1094,6 +1095,8 @@ function App() {
                 {activeNode.moduleId === 'agentic_ai_demo' && <AgenticAIInductionDemo activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}
 
                 {activeNode.moduleId === 'generative_ai_demo' && <GenerativeAIDemo activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}
+
+                {activeNode.moduleId === 'genai_agentic_induction' && <GenAIAgenticInduction activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}
 
                 {/* AI Python Full Stack Demo Rendering */}
                 {activeNode.moduleId === 'python_fullstack_demo' && <PythonFullStackDemo activeTab={activeNode.tabId} onNavigate={handleNavClick} openAITutor={openAITutor} />}

@@ -1095,6 +1095,20 @@ export const inductionCourseData = [
       { id: 'careers', label: 'Jobs & Salaries', icon: <Briefcase size={18} /> },
       { id: 'assignment', label: '📝 Assignment & Staff Review', icon: <PenTool size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_induction',
+    title: '5. Gen AI & Agentic AI (Induction)',
+    items: [
+      { id: 'intro', label: '1. Executive Introduction', icon: <Rocket size={18} /> },
+      { id: 'ai_foundations', label: '2. AI, ML & Deep Learning', icon: <Layers size={18} /> },
+      { id: 'genai_llms', label: '3. GenAI, LLMs & Transformers', icon: <Brain size={18} /> },
+      { id: 'agentic_ai', label: '4. Agentic AI & ReAct Loop', icon: <Bot size={18} /> },
+      { id: 'rag_security', label: '5. Hallucinations, Security & RAG', icon: <Shield size={18} /> },
+      { id: 'careers_roadmap', label: '6. Careers, Tracks & Placement', icon: <Briefcase size={18} /> },
+      { id: 'faq_quiz', label: '7. Interview Q&A & Self Check', icon: <HelpCircle size={18} /> },
+      { id: 'assignment', label: '📝 Assignment & Staff Review', icon: <PenTool size={18} /> }
+    ]
   }
 ];
 
