@@ -360,13 +360,13 @@ export default function CertGenAIAgenticDay2({
             <h1 style={{ margin: '0 0 0.85rem 0', fontSize: '1.85rem', fontWeight: 900, lineHeight: 1.25 }}>
               Day 2: {DAY2_METADATA.title}
             </h1>
-            <p style={{ margin: '0 0 1.25rem 0', color: '#dbeafe', fontSize: '1rem', lineHeight: 1.65, maxWidth: '840px' }}>
-              Now that you understand what AI, ML, Deep Learning, Generative AI, and Agentic AI are from Day 1, today you will explore real AI tools used across offices and classrooms, map how Indian industries automate work safely, and learn how to catch hallucinations, bias, and data privacy traps.
+            <p style={{ margin: '0 0 1.25rem 0', color: '#dbeafe', fontSize: '0.98rem', lineHeight: 1.6, maxWidth: '820px' }}>
+              Day 1 explained what AI and Agents are. Today in Day 2, you will learn which AI tool fits each job, how Indian businesses automate routine work safely, and how to catch mistakes, bias, and privacy leaks.
             </p>
 
             {/* Connection Between Day 1 and Day 2 */}
-            <div style={{ background: 'rgba(255,255,255,0.12)', borderRadius: '12px', padding: '0.9rem 1.1rem', marginBottom: '1.25rem', fontSize: '0.9rem', color: '#eff6ff', lineHeight: 1.55 }}>
-              <strong>How Day 1 Connects to Day 2:</strong> Day 1 answered <em>"What are AI, Generative AI, and AI Agents?"</em> Day 2 answers <em>"Which real AI tool solves my problem, how do businesses automate workflows safely, and when should I NOT trust AI?"</em>
+            <div style={{ background: 'rgba(255,255,255,0.12)', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '1.2rem', fontSize: '0.88rem', color: '#eff6ff' }}>
+              <strong>Day 1 → Day 2 Link:</strong> Day 1 = Core AI Concepts • Day 2 = Practical Tools, Business Uses &amp; Safety Rules.
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.75rem' }}>
@@ -472,7 +472,7 @@ export default function CertGenAIAgenticDay2({
               </button>
             </div>
 
-            <div style={{ display: 'grid', gap: '0.7rem' }}>
+            <div style={{ display: 'grid', gap: '0.65rem' }}>
               {AI_TOOL_CATEGORIES.map((cat) => {
                 const isOpen = expandAllCats || openCatId === cat.id;
                 return (
@@ -483,32 +483,29 @@ export default function CertGenAIAgenticDay2({
                         if (expandAllCats) setExpandAllCats(false);
                         setOpenCatId(isOpen && !expandAllCats ? '' : cat.id);
                       }}
-                      style={{ width: '100%', textAlign: 'left', border: 'none', background: isOpen ? '#eff6ff' : '#f8fafc', padding: '0.9rem 1.15rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
+                      style={{ width: '100%', textAlign: 'left', border: 'none', background: isOpen ? '#eff6ff' : '#f8fafc', padding: '0.85rem 1.1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
                     >
                       <div>
-                        <strong style={{ fontSize: '0.98rem', color: '#0f172a' }}>{cat.name}</strong>
-                        <span style={{ display: 'block', fontSize: '0.8rem', color: '#475569', marginTop: '2px' }}>{cat.popularTools}</span>
+                        <strong style={{ fontSize: '0.96rem', color: '#0f172a' }}>{cat.name}</strong>
+                        <span style={{ display: 'block', fontSize: '0.8rem', color: '#475569', marginTop: '2px' }}>{cat.what}</span>
                       </div>
                       {isOpen ? <ChevronUp size={18} color="#2563eb" /> : <ChevronDown size={18} color="#64748b" />}
                     </button>
 
                     {isOpen && (
-                      <div style={{ padding: '1rem 1.15rem', borderTop: '1px solid #e2e8f0', fontSize: '0.87rem', color: '#334155', lineHeight: 1.55, display: 'grid', gap: '0.55rem' }}>
-                        <div><strong>Definition:</strong> {cat.definition}</div>
-                        <div><strong>Purpose:</strong> {cat.purpose}</div>
-                        <div><strong>How It Works:</strong> {cat.howItWorks}</div>
-                        <div><strong>Popular Tools:</strong> <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{cat.popularTools}</span></div>
-                        <div><strong>Real-World Applications:</strong> {cat.applications}</div>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.65rem', marginTop: '0.25rem' }}>
-                          <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.65rem' }}>
-                            <strong style={{ color: '#166534' }}>Advantages:</strong> {cat.advantages}
+                      <div style={{ padding: '0.9rem 1.1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.85rem', color: '#334155', lineHeight: 1.5, display: 'grid', gap: '0.45rem' }}>
+                        <div><strong>How It Works:</strong> {cat.how}</div>
+                        <div><strong>Tools &amp; Uses:</strong> <span style={{ color: '#1d4ed8', fontWeight: 700 }}>{cat.tools}</span> — {cat.uses}</div>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.55rem' }}>
+                          <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.55rem 0.7rem' }}>
+                            <strong style={{ color: '#166534' }}>Pros:</strong> {cat.pros}
                           </div>
-                          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '0.65rem' }}>
-                            <strong style={{ color: '#991b1b' }}>Limitations:</strong> {cat.limitations}
+                          <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '0.55rem 0.7rem' }}>
+                            <strong style={{ color: '#991b1b' }}>Limit:</strong> {cat.limit}
                           </div>
                         </div>
-                        <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.65rem', color: '#0f172a' }}>
-                          <strong>Beginner Example:</strong> {cat.example}
+                        <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0.55rem 0.7rem', color: '#0f172a' }}>
+                          <strong>Example:</strong> {cat.example}
                         </div>
                       </div>
                     )}
@@ -523,8 +520,8 @@ export default function CertGenAIAgenticDay2({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem' }}>
               <SectionHeading
                 icon={Cpu}
-                title="Topic 2: 12 Popular AI Tools Explained in Detail"
-                subtitle="Includes purpose, key features, free vs paid access rules, copyable starter prompts, and official websites."
+                title="Topic 2: 12 Popular AI Tools (Quick Reference Cards)"
+                subtitle="What each tool does, free vs paid limits, copyable starter prompt, and official link."
               />
               <div style={{ position: 'relative', minWidth: '220px' }}>
                 <Search size={15} color="#64748b" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
@@ -538,53 +535,50 @@ export default function CertGenAIAgenticDay2({
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '0.95rem' }}>
               {DETAILED_AI_TOOLS.filter(t =>
-                `${t.name} ${t.category} ${t.applications}`.toLowerCase().includes(toolSearch.trim().toLowerCase())
+                `${t.name} ${t.category} ${t.bestFor} ${t.purpose}`.toLowerCase().includes(toolSearch.trim().toLowerCase())
               ).map((tool) => (
-                <div key={tool.name} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '14px', padding: '1.15rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.7rem' }}>
+                <div key={tool.name} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '14px', padding: '1.05rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.6rem' }}>
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', marginBottom: '0.35rem' }}>
-                      <h4 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#0f172a' }}>{tool.name}</h4>
+                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 900, color: '#0f172a' }}>{tool.name}</h4>
                       <span style={{ background: '#eff6ff', color: '#1d4ed8', fontSize: '0.71rem', fontWeight: 800, padding: '2px 8px', borderRadius: '999px' }}>
                         {tool.category}
                       </span>
                     </div>
-                    <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.84rem', color: '#334155', lineHeight: 1.5 }}>
-                      <strong>Purpose:</strong> {tool.purpose}
+                    <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.84rem', color: '#334155', lineHeight: 1.45 }}>
+                      {tool.purpose}
                     </p>
-                    <ul style={{ margin: '0 0 0.5rem 0', paddingLeft: '1.1rem', fontSize: '0.81rem', color: '#475569', lineHeight: 1.45 }}>
-                      {tool.features.map((f) => <li key={f}>{f}</li>)}
-                    </ul>
                     <div style={{ fontSize: '0.81rem', color: '#334155', marginBottom: '0.45rem' }}>
-                      <strong>Common Applications:</strong> {tool.applications}
+                      <strong>Best For:</strong> {tool.bestFor}
                     </div>
-                    <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', padding: '0.5rem 0.65rem', fontSize: '0.78rem', color: '#78350f', marginBottom: '0.5rem', lineHeight: 1.45 }}>
-                      <strong>Free vs Paid Access:</strong> {tool.pricingNote}
+                    <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', padding: '0.45rem 0.65rem', fontSize: '0.77rem', color: '#78350f', marginBottom: '0.45rem', lineHeight: 1.4 }}>
+                      <strong>Access:</strong> {tool.pricingNote}
                     </div>
-                    <div style={{ background: '#0f172a', color: '#e2e8f0', borderRadius: '8px', padding: '0.55rem 0.7rem', marginBottom: '0.5rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3px' }}>
-                        <span style={{ fontSize: '0.7rem', color: '#93c5fd', fontWeight: 800 }}>SAMPLE PROMPT</span>
+                    <div style={{ background: '#0f172a', color: '#e2e8f0', borderRadius: '8px', padding: '0.5rem 0.65rem', marginBottom: '0.45rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
+                        <span style={{ fontSize: '0.69rem', color: '#93c5fd', fontWeight: 800 }}>STARTER PROMPT</span>
                         <button
                           type="button"
                           onClick={() => handleCopy(tool.name, tool.samplePrompt)}
-                          style={{ background: 'rgba(255,255,255,0.12)', border: 'none', color: '#fff', borderRadius: '5px', padding: '2px 7px', fontSize: '0.7rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                          style={{ background: 'rgba(255,255,255,0.12)', border: 'none', color: '#fff', borderRadius: '5px', padding: '2px 7px', fontSize: '0.69rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                         >
                           {copiedId === tool.name ? <Check size={12} color="#4ade80" /> : <Copy size={12} />}
                           {copiedId === tool.name ? 'Copied' : 'Copy'}
                         </button>
                       </div>
-                      <div style={{ fontSize: '0.78rem', lineHeight: 1.45 }}>{tool.samplePrompt}</div>
+                      <div style={{ fontSize: '0.77rem', lineHeight: 1.4 }}>{tool.samplePrompt}</div>
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#065f46', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.45rem 0.65rem' }}>
-                      <strong>Practical Use Case:</strong> {tool.useCase}
+                    <div style={{ fontSize: '0.79rem', color: '#065f46', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.4rem 0.6rem' }}>
+                      <strong>Real Use:</strong> {tool.useCase}
                     </div>
                   </div>
                   <a
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', padding: '0.5rem 0.85rem', borderRadius: '8px', fontSize: '0.81rem', fontWeight: 700 }}
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', padding: '0.48rem 0.85rem', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}
                   >
                     Visit {tool.name.replace(/^\d+\.\s*/, '')} <ExternalLink size={13} />
                   </a>
@@ -627,19 +621,18 @@ export default function CertGenAIAgenticDay2({
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '0.95rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(275px, 1fr))', gap: '0.85rem' }}>
               {INDUSTRY_USE_CASES_13.filter(ind =>
                 `${ind.industry} ${ind.problem} ${ind.example}`.toLowerCase().includes(industrySearch.trim().toLowerCase())
               ).map((ind) => (
-                <div key={ind.industry} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderTop: '3px solid #2563eb', borderRadius: '12px', padding: '1rem', fontSize: '0.84rem', lineHeight: 1.5, color: '#334155', display: 'grid', gap: '0.4rem' }}>
-                  <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 900, color: '#0f172a' }}>{ind.industry}</h4>
+                <div key={ind.industry} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderTop: '3px solid #2563eb', borderRadius: '12px', padding: '0.9rem', fontSize: '0.82rem', lineHeight: 1.45, color: '#334155', display: 'grid', gap: '0.35rem' }}>
+                  <h4 style={{ margin: 0, fontSize: '0.96rem', fontWeight: 900, color: '#0f172a' }}>{ind.industry}</h4>
                   <div><strong>Problem:</strong> {ind.problem}</div>
-                  <div><strong>AI Solution:</strong> {ind.solution}</div>
-                  <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.5rem 0.65rem', color: '#1e3a8a' }}>
-                    <strong>Indian Example:</strong> {ind.example}
+                  <div><strong>AI Fix:</strong> {ind.solution}</div>
+                  <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '7px', padding: '0.4rem 0.55rem', color: '#1e3a8a' }}>
+                    <strong>Example:</strong> {ind.example}
                   </div>
-                  <div><strong style={{ color: '#059669' }}>Benefits:</strong> {ind.benefits}</div>
-                  <div><strong style={{ color: '#b91c1c' }}>Limitations:</strong> {ind.limitations}</div>
+                  <div style={{ color: '#991b1b' }}><strong>Watch Out:</strong> {ind.watchOut}</div>
                 </div>
               ))}
             </div>
@@ -751,36 +744,33 @@ export default function CertGenAIAgenticDay2({
       {/* SECTION 4: AI LIMITATIONS, RISKS & ETHICS (TOPICS 6 TO 11) */}
       {activeTab === 'd2_risks_ethics' && (
         <div>
-          {/* Topic 6: 11 AI Limitations */}
+          {/* Topic 6: 11 AI Limitations (Quick-Scan Table) */}
           <div style={BOX_STYLE}>
             <SectionHeading
               icon={AlertTriangle}
-              title="Topic 6: 11 AI Limitations & How to Verify Them"
-              subtitle="Click any limitation to learn what goes wrong and the exact verification habit to prevent mistakes."
+              title="Topic 6: 11 AI Limitations & How to Check Them"
+              subtitle="What can go wrong with AI—and the 1-line check every user should do."
               color="#d97706"
             />
-            <div style={{ display: 'grid', gap: '0.55rem' }}>
-              {AI_LIMITATIONS_LIST.map((lim, idx) => {
-                const isOpen = openLimitIdx === idx;
-                return (
-                  <div key={lim.title} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden' }}>
-                    <button
-                      type="button"
-                      onClick={() => setOpenLimitIdx(isOpen ? -1 : idx)}
-                      style={{ width: '100%', textAlign: 'left', border: 'none', background: isOpen ? '#fffbeb' : '#f8fafc', padding: '0.8rem 1.05rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
-                    >
-                      <strong style={{ color: '#0f172a', fontSize: '0.93rem' }}>{lim.title}</strong>
-                      {isOpen ? <ChevronUp size={17} color="#d97706" /> : <ChevronDown size={17} color="#64748b" />}
-                    </button>
-                    {isOpen && (
-                      <div style={{ padding: '0.8rem 1.05rem', borderTop: '1px solid #e2e8f0', fontSize: '0.86rem', color: '#334155', lineHeight: 1.55 }}>
-                        <div style={{ marginBottom: '0.35rem' }}><strong>Limitation:</strong> {lim.desc}</div>
-                        <div style={{ color: '#065f46', fontWeight: 700 }}>How Students Verify It: {lim.verify}</div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+            <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+              <table style={{ width: '100%', minWidth: '560px', borderCollapse: 'collapse', fontSize: '0.84rem', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ background: '#fffbeb', borderBottom: '2px solid #fde68a' }}>
+                    <th style={{ padding: '0.65rem 0.85rem', color: '#92400e' }}>Limitation</th>
+                    <th style={{ padding: '0.65rem 0.85rem', color: '#0f172a' }}>What Goes Wrong</th>
+                    <th style={{ padding: '0.65rem 0.85rem', color: '#065f46' }}>How to Verify</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {AI_LIMITATIONS_LIST.map((lim, idx) => (
+                    <tr key={lim.title} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                      <td style={{ padding: '0.6rem 0.85rem', fontWeight: 800, color: '#0f172a' }}>{lim.title}</td>
+                      <td style={{ padding: '0.6rem 0.85rem', color: '#475569' }}>{lim.desc}</td>
+                      <td style={{ padding: '0.6rem 0.85rem', color: '#065f46', fontWeight: 600 }}>{lim.verify}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
 
