@@ -1431,15 +1431,15 @@ export const generativeAiCourseData = [
 export const genaiAgenticAiCourseData = [
   {
     id: 'genai_agentic_m1',
-    title: 'Day 1 — Course Orientation, ML vs DL vs Gen AI & Real-World AI Stack',
+    title: 'Day 1 — Introduction to AI, ML, DL, Generative AI & Agentic AI',
     items: [
-      { id: 'orientation', label: 'Course Orientation & Roadmap', icon: <Compass size={18} /> },
-      { id: 'comparison', label: 'ML vs DL vs Gen AI', icon: <Scale size={18} /> },
-      { id: 'aistack', label: 'Real-World AI Stack', icon: <Server size={18} /> },
-      { id: 'simulator', label: 'Interactive Paradigm Simulator', icon: <Cpu size={18} /> },
-      { id: 'pythonready', label: 'Python API Readiness', icon: <Terminal size={18} /> },
-      { id: 'quiz', label: 'Knowledge Check Quiz', icon: <HelpCircle size={18} /> },
-      { id: 'assignment', label: '📝 Day 1 Assignment & Staff Review', icon: <PenTool size={18} /> }
+      { id: 'orientation', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'ai_fundamentals', label: '2. AI Fundamentals & Evolution', icon: <Clock size={18} /> },
+      { id: 'ai_ml_dl_genai_agentic', label: '3. AI, ML, DL, Gen AI & Agentic AI', icon: <Layers size={18} /> },
+      { id: 'tools_applications', label: '4. AI Tools & Real-World Apps', icon: <Cpu size={18} /> },
+      { id: 'practical_session', label: '5. Practical Session', icon: <Terminal size={18} /> },
+      { id: 'assignment_interview', label: '6. Assignment & Interview Prep', icon: <PenTool size={18} /> },
+      { id: 'quiz_summary', label: '7. MCQ Quiz & Day 1 Summary', icon: <HelpCircle size={18} /> }
     ]
   }
 ];

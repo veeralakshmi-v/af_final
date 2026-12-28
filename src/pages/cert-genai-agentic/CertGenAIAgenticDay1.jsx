@@ -1,1266 +1,997 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Brain, Cpu, Bot, Sparkles, Layers, Terminal, Database, Shield,
-  Workflow, Code, CheckCircle, Zap, Award, ArrowRight, HelpCircle,
-  Trophy, BookOpen, Clock, Calendar, Check, ExternalLink, RefreshCw,
-  ChevronRight, Play, Eye, FileCode, Server, Sliders, AlertCircle,
-  Coffee, Compass, Send, Lightbulb, MessageSquare, ShieldCheck,
-  Heart, ThumbsUp, ShoppingBag, Plane, GraduationCap, Utensils
+  BookOpen, CheckCircle, Clock, Cpu, Layers, Bot, Brain, Shield,
+  Terminal, PenTool, HelpCircle, ArrowRight, ArrowLeft, ExternalLink,
+  Copy, Check, ChevronDown, ChevronUp, AlertTriangle, Lightbulb,
+  Target, Award, Search, RotateCcw, Send, Sparkles, Compass
 } from 'lucide-react';
-import bannerImg from '../../assets/generative_ai_day1_banner.png';
-import mlImg from '../../assets/ml_patterns_diagram.png';
+import {
+  DAY1_SECTIONS,
+  DAY1_METADATA,
+  LEARNING_OBJECTIVES,
+  EVOLUTION_TIMELINE,
+  AI_COMPARISON_ROWS,
+  INDUSTRY_APPLICATIONS,
+  POPULAR_AI_TOOLS,
+  ETHICS_LIMITATIONS,
+  PRACTICAL_ACTIVITIES,
+  DAILY_ASSIGNMENT,
+  INTERVIEW_QA,
+  AI_GLOSSARY,
+  DAY1_MCQS,
+  DAY1_SUMMARY
+} from './day1Data';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
-  exit: { opacity: 0, transition: { duration: 0.15 } }
+const LEGACY_TAB_MAP = {
+  comparison: 'ai_ml_dl_genai_agentic',
+  aistack: 'ai_ml_dl_genai_agentic',
+  simulator: 'ai_ml_dl_genai_agentic',
+  pythonready: 'tools_applications',
+  quiz: 'quiz_summary',
+  assignment: 'assignment_interview'
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35 } }
+const BOX_STYLE = {
+  background: '#ffffff',
+  border: '1px solid #e2e8f0',
+  borderRadius: '14px',
+  padding: '1.5rem',
+  marginBottom: '1.5rem'
 };
 
-
-
-const QUIZ_QUESTIONS = [
-  {
-    q: 'In simple everyday words, what makes Generative AI different from traditional computer programs or Machine Learning?',
-    opts: [
-      'Generative AI can create brand-new, original content (writing poems, coding apps, drawing art) instead of just predicting a single number or checking a strict rule.',
-      'Generative AI is just a giant spreadsheet formula that adds numbers together.',
-      'Generative AI only works when there is no internet connection.',
-      'Traditional ML can talk like a human, while Generative AI can only output True or False.'
-    ],
-    ans: 0,
-    explanation: 'Exactly! While Traditional ML calculates probabilities or predicts numbers (like predicting tomorrow\'s temperature), Generative AI actually creates new, high-quality human-like text, code, images, and solutions!'
-  },
-  {
-    q: 'What is the easiest way to understand "Deep Learning" using a human senses analogy?',
-    opts: [
-      'It is like a calculator that only adds and subtracts numbers.',
-      'It acts like human eyes and ears: multi-layer neural networks that recognize faces in photos, understand spoken words, and detect patterns in complex raw data.',
-      'It is a special brand of computer monitor designed for video games.',
-      'It is a tool used strictly for sending automatic marketing emails.'
-    ],
-    ans: 1,
-    explanation: 'Spot on! Deep Learning mimics the layers of neurons in our brains to process rich sensory data like pictures (computer vision) and sound (speech recognition) without needing humans to hand-code every detail.'
-  },
-  {
-    q: 'What is the main difference between a standard Chatbot (like ChatGPT) and an "Agentic AI" system?',
-    opts: [
-      'Chatbots only speak English, while Agents only speak Python.',
-      'A chatbot gives you text answers, while an Agentic AI can actually take action in the real world: browsing web pages, using calculators, booking tickets, and calling external APIs.',
-      'There is zero difference; they are identical tools.',
-      'An Agentic AI does not use language models at all.'
-    ],
-    ans: 1,
-    explanation: 'You got it! A standard chatbot stops at answering your question. An Agentic AI takes action—it plans steps, checks databases, clicks buttons, and accomplishes the full goal for you autonomously!'
-  },
-  {
-    q: 'In the 6-Layer AI Stack, why do we need Layer 3 (Memory, Documents & Vector Databases / RAG)?',
-    opts: [
-      'To charge the battery of your laptop.',
-      'Because models like GPT-4 don\'t know your private company files or personal notes, so this layer gives the AI a searchable notebook of your private documents to read before answering.',
-      'To replace the computer keyboard with a microphone.',
-      'To delete all previous chat messages permanently.'
-    ],
-    ans: 1,
-    explanation: 'Perfect! Pre-trained models only know public internet data up to their cutoff date. This knowledge layer (RAG) feeds the AI your exact company PDFs, contracts, and documents so it answers with 100% accurate facts!'
-  },
-  {
-    q: 'What is the best analogy for an "API" in Python when working with AI models?',
-    opts: [
-      'A printer cable connected to your desk.',
-      'A waiter in a restaurant: your Python code gives the waiter your order (prompt), the waiter takes it to the kitchen (AI servers), and brings back your meal (the AI response).',
-      'A video game controller that only moves characters left and right.',
-      'A mathematical equation that solves quadratic roots.'
-    ],
-    ans: 1,
-    explanation: 'Great analogy! An API simply acts as the messenger (waiter) that connects your local Python code to giant supercomputers hosting OpenAI, Claude, or Google Gemini.'
-  }
-];
-
-const PARADIGM_EXAMPLES = {
-  food: {
-    title: 'Food Delivery & Restaurant App (Zomato / Swiggy)',
-    icon: <Utensils size={18} />,
-    problem: 'How do different AI technologies help you order and enjoy dinner?',
-    ml: {
-      title: 'Traditional ML (The Predictor / Calculator)',
-      concept: 'Predicts numbers based on past historical table data.',
-      action: 'Analyzes past traffic, distance, and restaurant prep times to predict: "Your delivery will arrive in 34 minutes."',
-      output: 'Estimated Delivery Time: 34 Mins (Confidence: 94%)'
-    },
-    dl: {
-      title: 'Deep Learning (The Human Eyes & Ears)',
-      concept: 'Understands images and messy sensory data.',
-      action: 'Scans customer photos of delivery packages or food dishes to verify quality and recognize menu items automatically.',
-      output: 'Image Recognized: "Crispy Paneer Butter Masala (99% Match)"'
-    },
-    genai: {
-      title: 'Generative AI (The Creative Chef & Writer)',
-      concept: 'Creates brand-new human-like text and customized ideas.',
-      action: 'You type: "I have eggs, spinach, and sourdough. Give me a 10-minute dinner recipe." It creates a gourmet recipe step-by-step.',
-      output: 'Creates: Custom "10-Minute Spinach & Poached Egg Bruschetta" with cooking instructions.'
-    },
-    agentic: {
-      title: 'Agentic AI (The Autonomous Personal Butler)',
-      concept: 'Takes multi-step actions and accomplishes goals across different apps.',
-      action: 'You say: "Order my favorite Thai curry dinner for 8 PM and pay using Google Pay." It finds the restaurant, selects the items, applies promo discounts, places the order, and updates your calendar.',
-      output: 'Done Autonomously: Order placed, $18.50 paid, delivery tracking link sent to your WhatsApp!'
-    }
-  },
-  vacation: {
-    title: 'Planning a Vacation Trip to Goa or Paris',
-    icon: <Plane size={18} />,
-    problem: 'How do different AI technologies help you plan a holiday?',
-    ml: {
-      title: 'Traditional ML (The Predictor / Calculator)',
-      concept: 'Forecasts prices and probabilities from historical trends.',
-      action: 'Scans 100,000 flight tickets from last year and alerts you: "Flight prices will rise by 25% next week. Book now!"',
-      output: 'Price Alert: "Buy now — lowest fare expected for July"'
-    },
-    dl: {
-      title: 'Deep Learning (The Human Eyes & Ears)',
-      concept: 'Processes visual scenes, passports, and sounds.',
-      action: 'Uses phone camera to scan your passport page, instantly extracting name, passport number, and expiry date without typing.',
-      output: 'Passport Verified & Auto-Filled in 0.2 seconds'
-    },
-    genai: {
-      title: 'Generative AI (The Creative Writer / Guide)',
-      concept: 'Writes detailed guides, advice, and ideas from scratch.',
-      action: 'Drafts a complete 4-day personalized travel itinerary with hidden cafes, photography spots, and packing checklists.',
-      output: 'Generates: "4-Day Sun & Heritage Goa Itinerary" tailored for families with kids.'
-    },
-    agentic: {
-      title: 'Agentic AI (The Full-Service Travel Agent)',
-      concept: 'Coordinates flights, hotels, and emails independently.',
-      action: 'You say: "Plan a 3-day weekend trip to Goa under $400." The agent searches Skyscanner for flights, selects a top-rated Airbnb, books both, and emails the hotel confirmation to your family.',
-      output: 'Done Autonomously: Flight booked, Airbnb reserved, receipts emailed, and calendar invites created!'
-    }
-  },
-  study: {
-    title: 'College Homework & Learning New Skills',
-    icon: <GraduationCap size={18} />,
-    problem: 'How do different AI technologies assist students in studying?',
-    ml: {
-      title: 'Traditional ML (The Predictor / Calculator)',
-      concept: 'Calculates performance scores and recommended study hours.',
-      action: 'Analyzes your quiz test scores over the last 3 months and predicts: "You have an 88% chance of scoring Grade A in Math."',
-      output: 'Progress Forecast: Grade A Expected (Review Chapter 4)'
-    },
-    dl: {
-      title: 'Deep Learning (The Human Eyes & Ears)',
-      concept: 'Reads messy handwriting and spoken teacher lectures.',
-      action: 'You take a photo of your messy handwritten chemistry notes; deep learning converts your handwriting into clean digital text.',
-      output: 'Handwritten Notes Transcribed to Clean PDF Document'
-    },
-    genai: {
-      title: 'Generative AI (The 24/7 Patient Tutor)',
-      concept: 'Explains complex topics in simple words and analogies.',
-      action: 'You ask: "Explain Quantum Physics like I am 8 years old." It creates a fun story with cartoon analogies and generates practice questions.',
-      output: 'Generates: Simple bedtime story explaining quantum superposition with magic coins.'
-    },
-    agentic: {
-      title: 'Agentic AI (The Autonomous Study Partner)',
-      concept: 'Conducts deep research, verifies facts, and schedules flashcards.',
-      action: 'You say: "Prepare me for tomorrow\'s Python exam." It searches Wikipedia, compiles a 5-page revision booklet, creates 20 flashcards, tests you, and marks what you got wrong.',
-      output: 'Done Autonomously: Study guide drafted, quiz administered, and weak spots reviewed!'
-    }
-  }
+const HIGHLIGHT_DEF_STYLE = {
+  background: '#eff6ff',
+  borderLeft: '4px solid #2563eb',
+  borderRadius: '10px',
+  padding: '1rem 1.25rem',
+  marginBottom: '1rem',
+  color: '#1e3a8a',
+  fontSize: '0.96rem',
+  lineHeight: 1.6
 };
 
-const AI_STACK_LAYERS_BEGINNER = [
-  {
-    layer: 6,
-    name: 'Layer 6: The User Interface (Apps & Chatbots)',
-    color: '#ec4899',
-    badge: 'The Steering Wheel',
-    layman: 'The friendly screen where everyday humans chat, click, and interact with AI.',
-    analogy: 'Like the touchscreen dashboard in a modern car. It is what you see and touch.',
-    example: 'ChatGPT web app, Claude.ai, mobile apps, WhatsApp bots, or internal company dashboards.',
-    tools: ['Streamlit', 'Next.js / React', 'WhatsApp / Slack Bots', 'Gradio']
-  },
-  {
-    layer: 5,
-    name: 'Layer 5: The Safety Inspector (Guardrails & Quality Check)',
-    color: '#8b5cf6',
-    badge: 'The Safety Belt',
-    layman: 'Makes sure the AI is polite, tells the truth, does not leak passwords, and does not invent fake facts.',
-    analogy: 'Like the quality control inspector at a food factory checking every snack before it leaves.',
-    example: 'Blocking a user from asking how to make computer viruses, or preventing an AI bank assistant from revealing someone else\'s account balance.',
-    tools: ['NeMo Guardrails', 'LangSmith', 'Prompt Shields', 'Content Filters']
-  },
-  {
-    layer: 4,
-    name: 'Layer 4: The Hands & Feet (Agent Tools & Frameworks)',
-    color: '#10b981',
-    badge: 'The Hands & Tools',
-    layman: 'Gives the AI hands so it can browse Google, use a calculator, run Python code, or send emails.',
-    analogy: 'A brain alone cannot type an email or open a door. This layer gives the AI brain arms and tools to do real work!',
-    example: 'An AI assistant using Google Search to check today\'s weather or querying your company SQL database to check today\'s sales.',
-    tools: ['LangChain', 'CrewAI', 'n8n', 'Flowise', 'Tool Calling APIs']
-  },
-  {
-    layer: 3,
-    name: 'Layer 3: The Memory & Files (Vector Databases & RAG)',
-    color: '#3b82f6',
-    badge: 'The Digital Notebook',
-    layman: 'Gives the AI a digital library containing your private company PDFs, manuals, and customer records.',
-    analogy: 'Imagine taking an open-book exam: the AI opens your exact PDF handbook to read the answer so it never makes things up.',
-    example: 'A university AI assistant that reads the entire 200-page college rulebook and answers tuition questions accurately.',
-    tools: ['Pinecone', 'ChromaDB', 'PDF Parsers', 'Embeddings (Text-to-Numbers)']
-  },
-  {
-    layer: 2,
-    name: 'Layer 2: The Brain (Foundation Models)',
-    color: '#f59e0b',
-    badge: 'The Intelligent Brain',
-    layman: 'The giant AI models trained on millions of books and internet pages that understand and speak human language.',
-    analogy: 'Like hiring an extraordinarily well-read genius who speaks 50 languages and understands coding, science, and history.',
-    example: 'OpenAI (GPT-4o), Anthropic (Claude 3.5 Sonnet), Google (Gemini 1.5), and Meta (Llama 3.3).',
-    tools: ['GPT-4o', 'Claude 3.5', 'Gemini 1.5', 'Llama 3', 'DeepSeek']
-  },
-  {
-    layer: 1,
-    name: 'Layer 1: The Engine & Power (Chips & Cloud Infrastructure)',
-    color: '#64748b',
-    badge: 'The Engine Powerhouse',
-    layman: 'The ultra-powerful computer chips (NVIDIA GPUs) and cloud servers that give AI the raw electric muscle to run.',
-    analogy: 'Like the high-performance V8 engine in a racecar or the electricity powering a major city.',
-    example: 'Thousands of NVIDIA H100 GPU chips running inside Microsoft Azure, Amazon AWS, or Google Cloud datacenters.',
-    tools: ['NVIDIA H100 / Blackwell GPUs', 'AWS Cloud', 'Microsoft Azure', 'Google Cloud']
-  }
-];
+const IMPORTANT_NOTE_STYLE = {
+  background: '#fffbeb',
+  border: '1px solid #fde68a',
+  borderLeft: '4px solid #d97706',
+  borderRadius: '10px',
+  padding: '0.95rem 1.2rem',
+  color: '#78350f',
+  fontSize: '0.9rem',
+  lineHeight: 1.55
+};
 
-export default function CertGenAIAgenticDay1({ activeTab: propActiveTab = 'orientation', onNavigate, openAITutor }) {
-  const [activeTab, setActiveTab] = useState(propActiveTab || 'orientation');
+function SectionHeading({ icon: Icon, title, subtitle, color = '#2563eb' }) {
+  return (
+    <div style={{ marginBottom: '1.25rem' }}>
+      <h2 style={{ margin: '0 0 0.35rem 0', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {Icon && <Icon size={22} color={color} />}
+        <span>{title}</span>
+      </h2>
+      {subtitle && <p style={{ margin: 0, color: '#475569', fontSize: '0.95rem', lineHeight: 1.55 }}>{subtitle}</p>}
+    </div>
+  );
+}
+
+function WorkflowStrip({ title, steps, accent = '#2563eb' }) {
+  return (
+    <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.1rem', marginTop: '1rem', marginBottom: '1rem' }}>
+      <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.75rem' }}>
+        {title}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+        {steps.map((step, i) => (
+          <React.Fragment key={step.label}>
+            <div style={{ flex: '1 1 130px', background: '#ffffff', border: `1px solid ${accent}35`, borderTop: `3px solid ${accent}`, borderRadius: '10px', padding: '0.7rem 0.85rem' }}>
+              <div style={{ fontSize: '0.72rem', fontWeight: 800, color: accent }}>Step {i + 1}</div>
+              <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0f172a', margin: '2px 0' }}>{step.label}</div>
+              <div style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.4 }}>{step.desc}</div>
+            </div>
+            {i < steps.length - 1 && (
+              <ArrowRight size={16} color="#64748b" style={{ flexShrink: 0 }} />
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function CertGenAIAgenticDay1({
+  activeTab: rawTab = 'orientation',
+  onNavigate,
+  openAITutor,
+  completedLessons = [],
+  onToggleComplete,
+  session,
+  onSubmitTask
+}) {
+  const activeTab = DAY1_SECTIONS.some(s => s.id === rawTab)
+    ? rawTab
+    : (LEGACY_TAB_MAP[rawTab] || 'orientation');
+
+  // Local fallback progress persistence when previewed without a student session
+  const [guestCompleted, setGuestCompleted] = useState(() => {
+    try {
+      const saved = localStorage.getItem('lms_cert_genai_day1_progress');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+
+  const [selectedTimelineId, setSelectedTimelineId] = useState('trad');
+  const [selectedRing, setSelectedRing] = useState('agentic');
+  const [openEthicsIdx, setOpenEthicsIdx] = useState(0);
+  const [copiedPromptId, setCopiedPromptId] = useState(null);
+  const [doneActivities, setDoneActivities] = useState(() => {
+    try {
+      const saved = localStorage.getItem('lms_cert_genai_day1_activities');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [glossaryFilter, setGlossaryFilter] = useState('');
+
+  // 20-MCQ Quiz state (persisted score summary if submitted, no answers revealed pre-submit)
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [reviewFilter, setReviewFilter] = useState('all'); // 'all' | 'incorrect'
+
+  // Inline Assignment submission state
+  const [assignmentUrl, setAssignmentUrl] = useState('');
+  const [assignmentNotes, setAssignmentNotes] = useState('');
+  const [assignmentStatus, setAssignmentStatus] = useState('');
 
   useEffect(() => {
-    if (propActiveTab) {
-      setActiveTab(propActiveTab);
-    }
-  }, [propActiveTab]);
+    try {
+      localStorage.setItem('lms_cert_genai_day1_activities', JSON.stringify(doneActivities));
+    } catch (e) {}
+  }, [doneActivities]);
 
-  const handleTabChange = (tabId) => {
-    setActiveTab(tabId);
+  const isSectionCompleted = (secId) => {
+    const key = `genai_agentic_ai:genai_agentic_m1:${secId}`;
+    return (
+      completedLessons.includes(key) ||
+      completedLessons.includes(`genai_agentic_m1:${secId}`) ||
+      completedLessons.includes(secId) ||
+      guestCompleted.includes(key)
+    );
+  };
+
+  const markSectionDone = (secId, value = true) => {
+    const key = `genai_agentic_ai:genai_agentic_m1:${secId}`;
+    if (session?.role === 'student' && typeof onToggleComplete === 'function') {
+      onToggleComplete(key, value);
+    } else {
+      setGuestCompleted(prev => {
+        const next = value ? Array.from(new Set([...prev, key])) : prev.filter(k => k !== key);
+        try {
+          localStorage.setItem('lms_cert_genai_day1_progress', JSON.stringify(next));
+        } catch (e) {}
+        return next;
+      });
+    }
+  };
+
+  const goSection = (secId) => {
     if (onNavigate) {
-      onNavigate('genai_agentic_m1', tabId);
+      onNavigate('genai_agentic_m1', secId);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const [selectedParadigmProblem, setSelectedParadigmProblem] = useState('food');
-  const [activeStackLayer, setActiveStackLayer] = useState(AI_STACK_LAYERS_BEGINNER[4]); // Layer 2 default
-
-  // Quiz State
-  const [quizAnswers, setQuizAnswers] = useState({});
-  const [quizSubmitted, setQuizSubmitted] = useState(false);
-
-  // Live API Simulator State (for Beginner Python Tab)
-  const [simPromptIndex, setSimPromptIndex] = useState(0);
-  const [isSimulating, setIsSimulating] = useState(false);
-  const [simOutput, setSimOutput] = useState(null);
-
-  const samplePrompts = [
-    {
-      label: '🌱 Explain Gravity simply',
-      prompt: 'Explain what gravity is in 2 simple sentences for a 6-year-old child.',
-      reply: 'Gravity is like invisible super-glue made by the Earth that keeps our feet on the ground so we don\'t float away into the clouds! When you throw a ball in the air, gravity is the gentle hand that pulls it back down to you.',
-      tokens: 46,
-      time: '0.4s'
-    },
-    {
-      label: '💼 Write a polite Leave Request',
-      prompt: 'Write a short 3-sentence email to my manager requesting leave for Friday.',
-      reply: 'Subject: Leave Request - Friday, Nov 28\n\nHi Sarah,\nI would like to request a day off this coming Friday for personal reasons. All my priority tasks for the week are completed, and I will be available on phone in case of any urgent blockers. Thank you for understanding!',
-      tokens: 68,
-      time: '0.6s'
-    },
-    {
-      label: '🍕 Restaurant Recommendation',
-      prompt: 'Suggest 2 healthy dinner alternatives to fast-food pizza.',
-      reply: '1. Cauliflower Crust Veggie Pizza: Delivers the same savory crunch and melted cheese with 70% fewer refined carbs.\n2. Warm Mediterranean Quinoa Bowl: Packed with roasted cherry tomatoes, feta cheese, and olives for delicious Italian flavors with high protein.',
-      tokens: 58,
-      time: '0.5s'
-    }
-  ];
-
-  const handleRunSimulator = () => {
-    setIsSimulating(true);
-    setSimOutput(null);
-    setTimeout(() => {
-      setIsSimulating(false);
-      setSimOutput(samplePrompts[simPromptIndex]);
-    }, 700);
+  const completeAndNext = (currentId, nextId) => {
+    markSectionDone(currentId, true);
+    if (nextId) goSection(nextId);
   };
 
-  const calculateScore = () => {
-    let score = 0;
-    QUIZ_QUESTIONS.forEach((q, idx) => {
-      if (quizAnswers[idx] === q.ans) score++;
-    });
-    return score;
+  const completedSectionCount = DAY1_SECTIONS.filter(s => isSectionCompleted(s.id)).length;
+  const day1Percent = Math.round((completedSectionCount / DAY1_SECTIONS.length) * 100);
+
+  const handleCopyPrompt = (id, text) => {
+    try {
+      navigator.clipboard.writeText(text);
+      setCopiedPromptId(id);
+      setTimeout(() => setCopiedPromptId(null), 1600);
+    } catch (e) {}
+  };
+
+  const toggleActivityDone = (id) => {
+    setDoneActivities(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
+  };
+
+  const handleAssignmentSubmit = async (e) => {
+    e.preventDefault();
+    if (!assignmentUrl.trim() && !assignmentNotes.trim()) {
+      setAssignmentStatus('error:Please enter your answers/notes or a document link before submitting.');
+      return;
+    }
+
+    const studentId = session?.studentId || session?._id || session?.id || session?.accessCode || session?.username;
+    if (session?.role === 'student' && studentId) {
+      try {
+        await fetch(`/api/students/${encodeURIComponent(studentId)}/tasks`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            moduleId: 'genai_agentic_m1',
+            tabId: 'assignment_interview',
+            taskUrl: assignmentUrl.trim(),
+            taskText: assignmentNotes.trim()
+          })
+        });
+      } catch (err) {
+        console.warn('Assignment API save fallback:', err);
+      }
+    }
+
+    try {
+      localStorage.setItem('lms_cert_genai_day1_assignment', JSON.stringify({
+        url: assignmentUrl.trim(),
+        notes: assignmentNotes.trim(),
+        submittedAt: new Date().toLocaleString()
+      }));
+    } catch (err) {}
+
+    markSectionDone('assignment_interview', true);
+    setAssignmentStatus('success:Day 1 assignment saved and Section 6 marked completed.');
+  };
+
+  const answeredCount = Object.keys(quizAnswers).length;
+  const quizScore = DAY1_MCQS.reduce((acc, q, i) => (quizAnswers[i] === q.ans ? acc + 1 : acc), 0);
+  const quizPercent = Math.round((quizScore / DAY1_MCQS.length) * 100);
+
+  const handleQuizSubmit = () => {
+    setQuizSubmitted(true);
+    try {
+      localStorage.setItem('lms_cert_genai_day1_quiz', JSON.stringify({
+        score: quizScore,
+        total: DAY1_MCQS.length,
+        percent: quizPercent,
+        submittedAt: new Date().toISOString()
+      }));
+    } catch (e) {}
+    markSectionDone('quiz_summary', true);
+  };
+
+  const activeTimeline = EVOLUTION_TIMELINE.find(e => e.id === selectedTimelineId) || EVOLUTION_TIMELINE[0];
+
+  const RING_DETAILS = {
+    ai: { title: 'Artificial Intelligence (AI)', role: 'Broad Umbrella', text: 'The overarching goal of building computer systems capable of human-like reasoning, perception, and decisions.' },
+    ml: { title: 'Machine Learning (ML)', role: 'Learns from Data', text: 'A subset of AI where computers find patterns in past data instead of relying on hardcoded IF–ELSE rules.' },
+    dl: { title: 'Deep Learning (DL)', role: 'Neural Networks', text: 'A subset of ML using multi-layer neural networks to understand images, speech, and complex raw data.' },
+    genai: { title: 'Generative AI (Gen AI)', role: 'Content Creator', text: 'Deep Learning models that synthesize brand-new text, images, code, audio, and video from simple prompts.' },
+    agentic: { title: 'Agentic AI', role: 'Autonomous Action Layer', text: 'Combines Generative AI brains with planning, tools, memory, and human approval to complete multi-step goals.' }
   };
 
   return (
-    <div style={{ padding: '1.5rem', maxWidth: 1200, margin: '0 auto', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div style={{ maxWidth: '1060px', margin: '0 auto', width: '100%', paddingBottom: '2.5rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
 
-      {/* 🚀 TOP HERO BANNER */}
-      <div style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%)',
-        borderRadius: 20,
-        padding: '2.5rem 2rem',
-        color: '#ffffff',
-        marginBottom: '2rem',
-        boxShadow: '0 15px 35px -10px rgba(15, 23, 42, 0.45)',
-        position: 'relative',
-        overflow: 'hidden',
-        border: '1px solid rgba(255, 255, 255, 0.1)'
-      }}>
-        <div style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: '1rem' }}>
-            <span style={{
-              background: 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
-              color: 'white',
-              fontWeight: 800,
-              fontSize: '0.78rem',
-              padding: '4px 14px',
-              borderRadius: 20,
-              letterSpacing: '0.5px',
-              textTransform: 'uppercase',
-              boxShadow: '0 2px 8px rgba(236, 72, 153, 0.35)'
-            }}>
-              🎓 3-Month Industry Certification (60 Days)
+      {/* Top Day 1 Progress & Section Switcher Strip */}
+      <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span style={{ background: '#dbeafe', color: '#1d4ed8', fontSize: '0.76rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+              {DAY1_METADATA.module} • Day {DAY1_METADATA.day}
             </span>
-            <span style={{ background: 'rgba(255,255,255,0.12)', color: '#e2e8f0', fontSize: '0.8rem', padding: '4px 12px', borderRadius: 20, fontWeight: 600 }}>
-              Cognitive AI Development Track
-            </span>
-            <span style={{ background: '#10b981', color: '#022c22', fontSize: '0.78rem', padding: '3px 10px', borderRadius: 20, fontWeight: 800 }}>
-              Day 1 — Beginner Friendly
+            <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0f172a' }}>
+              Day 1 Completion: {completedSectionCount} / {DAY1_SECTIONS.length} Sections ({day1Percent}%)
             </span>
           </div>
-
-          <h1 style={{ fontSize: '2.3rem', fontWeight: 900, margin: '0 0 1rem 0', lineHeight: 1.25, letterSpacing: '-0.5px' }}>
-            Certification in Generative AI &amp; Agentic AI
-          </h1>
-          <p style={{ color: '#e2e8f0', fontSize: '1.05rem', margin: 0, maxWidth: 850, lineHeight: 1.6 }}>
-            <strong>Welcome to Day 1!</strong> No prior AI experience needed. Today you will understand how AI works, why Generative AI is transforming our world, and how autonomous AI agents get real work done.
-          </p>
-
-          <div style={{ display: 'flex', gap: '1.5rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: '#93c5fd' }}>
-              <Clock size={16} /> <strong>Daily Commitment:</strong> 45–60 Mins
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: '#86efac' }}>
-              <Trophy size={16} /> <strong>Total Duration:</strong> 60 Days (3 Months)
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: '#fbcfe8' }}>
-              <Sparkles size={16} /> <strong>Zero Math Prerequisites:</strong> We start from scratch
-            </div>
-          </div>
+          <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600 }}>
+            ⏱ {DAY1_METADATA.duration} ({DAY1_METADATA.theoryHours} Theory + {DAY1_METADATA.practicalHours} Practical)
+          </span>
         </div>
 
-        {/* Decorative Background Blob */}
-        <div style={{
-          position: 'absolute',
-          right: -50,
-          bottom: -50,
-          width: 320,
-          height: 320,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(236,72,153,0.2) 0%, rgba(99,102,241,0.05) 70%, transparent 100%)',
-          pointerEvents: 'none',
-          filter: 'blur(30px)'
-        }}></div>
+        <div style={{ height: '7px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden', marginBottom: '0.85rem' }}>
+          <div style={{ width: `${day1Percent}%`, height: '100%', background: '#10b981', transition: 'width 0.25s ease' }} />
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+          {DAY1_SECTIONS.map((sec) => {
+            const isCurr = activeTab === sec.id;
+            const isDone = isSectionCompleted(sec.id);
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => goSection(sec.id)}
+                style={{
+                  flex: '1 1 120px',
+                  padding: '0.45rem 0.65rem',
+                  borderRadius: '9px',
+                  border: isCurr ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
+                  background: isCurr ? '#eff6ff' : isDone ? '#f0fdf4' : '#f8fafc',
+                  color: isCurr ? '#1d4ed8' : isDone ? '#065f46' : '#475569',
+                  fontSize: '0.79rem',
+                  fontWeight: isCurr ? 800 : 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '5px'
+                }}
+              >
+                {isDone && <CheckCircle size={13} color="#10b981" />}
+                <span>{sec.num}. {sec.short}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-
-
-      {/* ========================================================= */}
-      {/* TAB 1: COURSE ORIENTATION & 60-DAY ROADMAP */}
-      {/* ========================================================= */}
+      {/* SECTION 1: INTRODUCTION AND LEARNING OBJECTIVES */}
       {activeTab === 'orientation' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
-
-          {/* Friendly Beginner Reassurance Card */}
-          <div style={{ background: '#f0fdf4', border: '2px solid #bbf7d0', borderRadius: 16, padding: '1.5rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ background: '#16a34a', color: 'white', padding: '12px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Heart size={24} />
+        <div>
+          {/* 1. Day 1 Welcome Section */}
+          <div style={{ background: '#1e3a8a', color: '#ffffff', borderRadius: '16px', padding: '2rem', marginBottom: '1.5rem', border: '1px solid #1d4ed8' }}>
+            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '0.9rem' }}>
+              <span style={{ background: '#10b981', color: '#022c22', fontWeight: 800, fontSize: '0.76rem', padding: '4px 12px', borderRadius: '999px' }}>
+                Beginner Friendly • {DAY1_METADATA.level}
+              </span>
+              <span style={{ background: 'rgba(255,255,255,0.16)', color: '#eff6ff', fontWeight: 700, fontSize: '0.76rem', padding: '4px 12px', borderRadius: '999px' }}>
+                Prerequisite: {DAY1_METADATA.prerequisite}
+              </span>
+              <span style={{ background: 'rgba(255,255,255,0.16)', color: '#eff6ff', fontWeight: 700, fontSize: '0.76rem', padding: '4px 12px', borderRadius: '999px' }}>
+                {DAY1_METADATA.institute}
+              </span>
             </div>
-            <div>
-              <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem', color: '#166534', fontWeight: 800 }}>
-                🌱 Feeling brand new to AI? Take a breath — you are in the perfect place!
-              </h3>
-              <p style={{ margin: 0, color: '#15803d', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                You don't need complex mathematics or a computer science degree. If you know how to type on a smartphone or browser, you have everything you need. We explain every concept with real-world analogies, interactive tools, and plain human English.
-              </p>
+
+            <div style={{ fontSize: '0.88rem', color: '#bfdbfe', fontWeight: 700, marginBottom: '0.35rem' }}>
+              {DAY1_METADATA.course} • {DAY1_METADATA.module} • Day {DAY1_METADATA.day}
+            </div>
+            <h1 style={{ margin: '0 0 0.85rem 0', fontSize: '1.85rem', fontWeight: 900, lineHeight: 1.25 }}>
+              Day 1: {DAY1_METADATA.title}
+            </h1>
+            <p style={{ margin: '0 0 1.4rem 0', color: '#dbeafe', fontSize: '1rem', lineHeight: 1.65, maxWidth: '820px' }}>
+              Welcome to Day 1 at Alpha Fly Computer Education! You do not need any coding background to start. Today we build a crystal-clear mental map of Artificial Intelligence, Machine Learning, Deep Learning, Generative AI, and Agentic AI—and immediately practice them with real AI assistants.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.75rem' }}>
+              {[
+                ['Total Duration', DAY1_METADATA.duration],
+                ['Theory Session', DAY1_METADATA.theoryHours],
+                ['Practical Session', DAY1_METADATA.practicalHours],
+                ['Prerequisite', DAY1_METADATA.prerequisite]
+              ].map(([k, v]) => (
+                <div key={k} style={{ background: 'rgba(255,255,255,0.12)', borderRadius: '10px', padding: '0.7rem 0.9rem' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#bfdbfe', fontWeight: 700, textTransform: 'uppercase' }}>{k}</div>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>{v}</div>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 1rem 0', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Compass size={22} style={{ color: '#ec4899' }} /> The 3 Eras of Computing: Where We Are Today
-            </h2>
-            <p style={{ color: '#475569', fontSize: '0.98rem', lineHeight: 1.7, margin: '0 0 1.5rem 0' }}>
-              To understand why everyone is excited about Generative &amp; Agentic AI, look at how computers have evolved over the last 30 years:
-            </p>
-
-            {/* 3 Eras Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 14, padding: '1.25rem' }}>
-                <span style={{ background: '#64748b', color: 'white', fontSize: '0.75rem', fontWeight: 800, padding: '3px 8px', borderRadius: 12 }}>ERA 1 (1990s–2010s)</span>
-                <h4 style={{ margin: '8px 0 6px 0', color: '#0f172a', fontSize: '1.05rem', fontWeight: 800 }}>Strict Programming</h4>
-                <p style={{ margin: 0, color: '#64748b', fontSize: '0.86rem', lineHeight: 1.5 }}>
-                  Humans had to write strict, rigid rules for everything. If a human forgot a single semicolon, the entire program stopped working.
-                </p>
-              </div>
-
-              <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 14, padding: '1.25rem' }}>
-                <span style={{ background: '#2563eb', color: 'white', fontSize: '0.75rem', fontWeight: 800, padding: '3px 8px', borderRadius: 12 }}>ERA 2 (2012–2022)</span>
-                <h4 style={{ margin: '8px 0 6px 0', color: '#1e3a8a', fontSize: '1.05rem', fontWeight: 800 }}>Pattern Recognition (ML &amp; DL)</h4>
-                <p style={{ margin: 0, color: '#1e40af', fontSize: '0.86rem', lineHeight: 1.5 }}>
-                  Computers learned to recognize patterns from millions of past examples (e.g., face unlock on your phone, recommending movies on Netflix).
-                </p>
-              </div>
-
-              <div style={{ background: '#fdf2f8', border: '2px solid #fbcfe8', borderRadius: 14, padding: '1.25rem', boxShadow: '0 4px 12px rgba(236,72,153,0.1)' }}>
-                <span style={{ background: '#ec4899', color: 'white', fontSize: '0.75rem', fontWeight: 800, padding: '3px 8px', borderRadius: 12 }}>ERA 3 (TODAY: 2023–2026+)</span>
-                <h4 style={{ margin: '8px 0 6px 0', color: '#831843', fontSize: '1.05rem', fontWeight: 800 }}>Generative &amp; Agentic AI</h4>
-                <p style={{ margin: 0, color: '#9d174d', fontSize: '0.86rem', lineHeight: 1.5 }}>
-                  Computers can now create original human-quality writing, code, and graphics — and <strong>act like digital coworkers</strong> who can use web tools and finish real tasks!
-                </p>
-              </div>
-            </div>
-
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: '2rem 0 1rem 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Calendar size={20} color="#6366f1" /> Your Simple 3-Month Learning Journey (60 Days)
-            </h3>
-
-            {/* 3-Month Journey Timeline Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
-
-              {/* Month 1 Card */}
-              <div style={{ background: '#fdf2f8', border: '2px solid #fbcfe8', borderRadius: 14, padding: '1.5rem', position: 'relative' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <span style={{ background: '#ec4899', color: 'white', fontWeight: 800, fontSize: '0.75rem', padding: '3px 10px', borderRadius: 20 }}>
-                    MONTH 1 (DAYS 1–20)
-                  </span>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#be185d' }}>⭐ Start Here</span>
-                </div>
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', fontWeight: 800, color: '#831843' }}>
-                  Learning to Talk to AI &amp; APIs
-                </h3>
-                <p style={{ fontSize: '0.86rem', color: '#9d174d', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
-                  Discover how AI brains think, write powerful instructions (Prompt Engineering) that get perfect answers every time, and connect simple Python scripts to AI APIs.
-                </p>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 12px', fontSize: '0.82rem', color: '#831843', border: '1px solid #fbcfe8' }}>
-                  🎯 <strong>You will build:</strong> Your first automated AI chatbot that answers questions using Python code.
-                </div>
-              </div>
-
-              {/* Month 2 Card */}
-              <div style={{ background: '#f0fdf4', border: '2px solid #bbf7d0', borderRadius: 14, padding: '1.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <span style={{ background: '#16a34a', color: 'white', fontWeight: 800, fontSize: '0.75rem', padding: '3px 10px', borderRadius: 20 }}>
-                    MONTH 2 (DAYS 21–40)
-                  </span>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#15803d' }}>Step 2</span>
-                </div>
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', fontWeight: 800, color: '#14532d' }}>
-                  Giving AI Your Private Files &amp; Memory
-                </h3>
-                <p style={{ fontSize: '0.86rem', color: '#166534', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
-                  Learn how to give the AI your own private PDF documents, company handbooks, and notes so it answers with 100% accuracy (RAG), and create visual workflows with n8n &amp; Flowise.
-                </p>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 12px', fontSize: '0.82rem', color: '#14532d', border: '1px solid #bbf7d0' }}>
-                  🎯 <strong>You will build:</strong> A "Chat with your PDF" assistant that reads 100-page documents in seconds.
-                </div>
-              </div>
-
-              {/* Month 3 Card */}
-              <div style={{ background: '#eff6ff', border: '2px solid #bfdbfe', borderRadius: 14, padding: '1.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <span style={{ background: '#2563eb', color: 'white', fontWeight: 800, fontSize: '0.75rem', padding: '3px 10px', borderRadius: 20 }}>
-                    MONTH 3 (DAYS 41–60)
-                  </span>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1d4ed8' }}>Graduation</span>
-                </div>
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.15rem', fontWeight: 800, color: '#1e3a8a' }}>
-                  Building Teams of Autonomous AI Coworkers
-                </h3>
-                <p style={{ fontSize: '0.86rem', color: '#1e40af', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
-                  Build teams of AI agents that work together (e.g., one agent researches, one writes, and one fact-checks) using frameworks like CrewAI and LangGraph.
-                </p>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 12px', fontSize: '0.82rem', color: '#1e3a8a', border: '1px solid #bfdbfe' }}>
-                  🎯 <strong>You will build:</strong> An autonomous team of AI agents that conducts market research and drafts reports on its own.
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Banner Diagram Embed */}
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '1.5rem', marginBottom: '2rem', textAlign: 'center' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
-              🖼️ How Everything Fits Together: The Big Picture
-            </h3>
-            <p style={{ color: '#64748b', fontSize: '0.86rem', margin: '0 0 1rem 0' }}>
-              From simple language models to smart assistants that can use tools and take action.
-            </p>
-            <img
-              src={bannerImg}
-              alt="Generative & Agentic AI Blueprint"
-              style={{ maxWidth: '100%', height: 'auto', borderRadius: 12, border: '1px solid #cbd5e1', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
+          {/* 2. Learning Objectives */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Target}
+              title="Day 1 Learning Objectives"
+              subtitle="After completing today’s 3-hour session (1 hour theory + 2 hours practical), you will be able to:"
             />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.75rem' }}>
+              {LEARNING_OBJECTIVES.map((obj, idx) => (
+                <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.8rem 1rem' }}>
+                  <span style={{ background: '#2563eb', color: '#ffffff', width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.76rem', fontWeight: 800, flexShrink: 0 }}>
+                    {idx + 1}
+                  </span>
+                  <span style={{ fontSize: '0.92rem', color: '#0f172a', fontWeight: 600 }}>{obj}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button
-              onClick={() => handleTabChange('comparison')}
-              style={{ background: '#0f172a', color: 'white', padding: '0.75rem 1.5rem', borderRadius: 10, border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
-            >
-              Next: Traditional ML vs DL vs Gen AI <ArrowRight size={16} />
+          {/* Day 1 Roadmap Preview */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Compass}
+              title="Today’s 7-Section Learning Plan"
+              subtitle="Complete each section in order and mark your progress as you go."
+            />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.75rem' }}>
+              {DAY1_SECTIONS.map((sec) => {
+                const done = isSectionCompleted(sec.id);
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    onClick={() => goSection(sec.id)}
+                    style={{
+                      textAlign: 'left',
+                      background: done ? '#f0fdf4' : '#f8fafc',
+                      border: `1px solid ${done ? '#86efac' : '#e2e8f0'}`,
+                      borderRadius: '10px',
+                      padding: '0.85rem 1rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '8px'
+                    }}
+                  >
+                    <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>{sec.title}</span>
+                    {done ? <CheckCircle size={16} color="#10b981" /> : <ArrowRight size={15} color="#64748b" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
+            {openAITutor && (
+              <button className="btn btn-outline" onClick={() => openAITutor('Give me a 1-minute beginner welcome summary of AI, ML, DL, Gen AI, and Agentic AI.')}>
+                Ask AI Tutor
+              </button>
+            )}
+            <button className="btn btn-primary" onClick={() => completeAndNext('orientation', 'ai_fundamentals')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Complete &amp; Next: AI Fundamentals <ArrowRight size={16} />
             </button>
           </div>
-
-        </motion.div>
+        </div>
       )}
 
-      {/* ========================================================= */}
-      {/* TAB 2: TRADITIONAL ML VS DEEP LEARNING VS GENERATIVE AI */}
-      {/* ========================================================= */}
-      {activeTab === 'comparison' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
+      {/* SECTION 2: AI FUNDAMENTALS AND EVOLUTION (TOPICS 1 & 2) */}
+      {activeTab === 'ai_fundamentals' && (
+        <div>
+          {/* Topic 1: Introduction to Artificial Intelligence */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Brain}
+              title="Topic 1: Introduction to Artificial Intelligence (AI)"
+              subtitle="What AI actually is, why businesses need it, and how it compares to human thinking."
+            />
 
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem' }}>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Layers size={22} style={{ color: '#2563eb' }} /> The 4 Types of AI
-            </h2>
-            <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.6, margin: '0 0 1.5rem 0' }}>
-              People often mix up Machine Learning, Deep Learning, and Generative AI. Here is the easiest way to understand the difference forever using the <strong>Kitchen &amp; Chef Analogy</strong>:
-            </p>
-
-            {/* 4 Cards Analogy */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
-
-              {/* 1. Traditional ML */}
-              <div style={{ background: '#eff6ff', border: '2px solid #bfdbfe', borderRadius: 14, padding: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                  <span style={{ background: '#2563eb', color: 'white', padding: '4px 8px', borderRadius: 8, fontSize: '0.78rem', fontWeight: 800 }}>TYPE 1</span>
-                  <span style={{ fontWeight: 800, color: '#1e3a8a', fontSize: '0.95rem' }}>Traditional ML</span>
-                </div>
-                <div style={{ fontWeight: 700, color: '#1d4ed8', fontSize: '0.88rem', marginBottom: 6 }}>
-                  "The Calculator / Predictor" 📊
-                </div>
-                <p style={{ margin: 0, fontSize: '0.84rem', color: '#1e40af', lineHeight: 1.5 }}>
-                  <strong>What it does:</strong> Looks at past spreadsheets and predicts a single number or category.
-                  <br /><br />
-                  <strong>Real Life:</strong> Predicting house prices, spam filter ("Spam or Not Spam?"), or your Uber fare.
-                </p>
-              </div>
-
-              {/* 2. Deep Learning */}
-              <div style={{ background: '#f5f3ff', border: '2px solid #ddd6fe', borderRadius: 14, padding: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                  <span style={{ background: '#7c3aed', color: 'white', padding: '4px 8px', borderRadius: 8, fontSize: '0.78rem', fontWeight: 800 }}>TYPE 2</span>
-                  <span style={{ fontWeight: 800, color: '#5b21b6', fontSize: '0.95rem' }}>Deep Learning</span>
-                </div>
-                <div style={{ fontWeight: 700, color: '#6d28d9', fontSize: '0.88rem', marginBottom: 6 }}>
-                  "The Human Eyes &amp; Ears" 👁️
-                </div>
-                <p style={{ margin: 0, fontSize: '0.84rem', color: '#5b21b6', lineHeight: 1.5 }}>
-                  <strong>What it does:</strong> Uses artificial brain cells (neural networks) to understand messy pictures, sounds, and video.
-                  <br /><br />
-                  <strong>Real Life:</strong> Face Unlock on iPhone, self-driving cars spotting pedestrians, Siri hearing your voice.
-                </p>
-              </div>
-
-              {/* 3. Generative AI */}
-              <div style={{ background: '#fdf2f8', border: '2px solid #fbcfe8', borderRadius: 14, padding: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                  <span style={{ background: '#ec4899', color: 'white', padding: '4px 8px', borderRadius: 8, fontSize: '0.78rem', fontWeight: 800 }}>TYPE 3</span>
-                  <span style={{ fontWeight: 800, color: '#831843', fontSize: '0.95rem' }}>Generative AI</span>
-                </div>
-                <div style={{ fontWeight: 700, color: '#be185d', fontSize: '0.88rem', marginBottom: 6 }}>
-                  "The Creative Master Writer" 🎨
-                </div>
-                <p style={{ margin: 0, fontSize: '0.84rem', color: '#9d174d', lineHeight: 1.5 }}>
-                  <strong>What it does:</strong> Creates brand-new, original content (essays, computer code, images, poems) from your prompt.
-                  <br /><br />
-                  <strong>Real Life:</strong> ChatGPT writing an email, Midjourney creating a logo, GitHub Copilot coding a website.
-                </p>
-              </div>
-
-              {/* 4. Agentic AI */}
-              <div style={{ background: '#faf5ff', border: '2px solid #c084fc', borderRadius: 14, padding: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                  <span style={{ background: '#9333ea', color: 'white', padding: '4px 8px', borderRadius: 8, fontSize: '0.78rem', fontWeight: 800 }}>TYPE 4</span>
-                  <span style={{ fontWeight: 800, color: '#581c87', fontSize: '0.95rem' }}>Agentic AI</span>
-                </div>
-                <div style={{ fontWeight: 700, color: '#7e22ce', fontSize: '0.88rem', marginBottom: 6 }}>
-                  "The Autonomous Coworker" 🤖
-                </div>
-                <p style={{ margin: 0, fontSize: '0.84rem', color: '#6b21a8', lineHeight: 1.5 }}>
-                  <strong>What it does:</strong> Doesn't just give you words - it takes real actions, plans steps, clicks tools, and finishes tasks.
-                  <br /><br />
-                  <strong>Real Life:</strong> Booking flights, querying live databases, writing and sending emails to clients on its own.
-                </p>
-              </div>
-
+            <div style={HIGHLIGHT_DEF_STYLE}>
+              <strong>Definition — What is Artificial Intelligence?</strong><br />
+              Artificial Intelligence (AI) is the science of teaching computers to perform tasks that usually require human thinking—such as reading language, recognizing photos, spotting patterns, and making smart decisions.
             </div>
 
-            {/* Beginner Comparison Table */}
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '1.5rem 0 1rem 0' }}>
-              📊 Quick Comparison at a Glance
-            </h3>
-            <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem', textAlign: 'left' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800 }}>Why Do We Need AI?</h4>
+                <ul style={{ margin: 0, paddingLeft: '1.2rem', color: '#334155', fontSize: '0.88rem', lineHeight: 1.65 }}>
+                  <li><strong>Handles Huge Data Fast:</strong> Scans millions of transactions in seconds.</li>
+                  <li><strong>Works 24/7 Without Fatigue:</strong> Answers customer support questions day and night.</li>
+                  <li><strong>Reduces Repetitive Clerical Work:</strong> Drafts summaries, formats reports, and checks bills.</li>
+                  <li><strong>Helps Human Decisions:</strong> Highlights hidden trends in sales or medical scans.</li>
+                </ul>
+              </div>
+
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <h4 style={{ margin: '0 0 0.5rem 0', color: '#0f172a', fontWeight: 800 }}>Everyday Real-World Examples</h4>
+                <ul style={{ margin: 0, paddingLeft: '1.2rem', color: '#334155', fontSize: '0.88rem', lineHeight: 1.65 }}>
+                  <li><strong>Google Maps:</strong> Predicts live traffic jams and finds faster routes.</li>
+                  <li><strong>UPI / Bank Alerts:</strong> Blocks suspicious card or UPI payments instantly.</li>
+                  <li><strong>Face Unlock &amp; Google Lens:</strong> Identifies faces and translates street boards.</li>
+                  <li><strong>YouTube / Netflix:</strong> Suggests videos matched to your watch history.</li>
+                </ul>
+              </div>
+            </div>
+
+            <WorkflowStrip
+              title="How AI Works (Simple 4-Step Flow)"
+              steps={[
+                { label: '1. Input Data', desc: 'Text, photos, voice, or spreadsheet numbers enter the system.' },
+                { label: '2. Pattern Study', desc: 'The computer scans examples to learn what patterns look like.' },
+                { label: '3. Model Match', desc: 'It scores the best answer using what it learned during training.' },
+                { label: '4. Output / Action', desc: 'Shows a label, reply, summary, or triggers an alert.' }
+              ]}
+            />
+
+            {/* Human Intelligence vs Artificial Intelligence Table */}
+            <h4 style={{ margin: '1.25rem 0 0.65rem 0', fontSize: '1.02rem', fontWeight: 800, color: '#0f172a' }}>
+              Human Intelligence vs Artificial Intelligence
+            </h4>
+            <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '10px', marginBottom: '1.25rem' }}>
+              <table style={{ width: '100%', minWidth: '520px', borderCollapse: 'collapse', fontSize: '0.87rem', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
-                    <th style={{ padding: '12px 14px', fontWeight: 800, color: '#0f172a' }}>Aspect</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 800, color: '#2563eb' }}>Traditional ML</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 800, color: '#7c3aed' }}>Deep Learning</th>
-                    <th style={{ padding: '12px 14px', fontWeight: 800, color: '#ec4899' }}>Generative &amp; Agentic AI</th>
+                    <th style={{ padding: '0.7rem 0.9rem' }}>Point</th>
+                    <th style={{ padding: '0.7rem 0.9rem', color: '#1d4ed8' }}>Human Intelligence</th>
+                    <th style={{ padding: '0.7rem 0.9rem', color: '#059669' }}>Artificial Intelligence</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '12px 14px', fontWeight: 700, color: '#334155' }}>Primary Superpower</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Predicting a number / category</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Seeing pictures &amp; hearing sounds</td>
-                    <td style={{ padding: '12px 14px', color: '#be185d', fontWeight: 700 }}>Creating original content &amp; taking action</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9', background: '#fafafa' }}>
-                    <td style={{ padding: '12px 14px', fontWeight: 700, color: '#334155' }}>What you give it (Input)</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Clean spreadsheets with numbers</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Photos, videos, audio recordings</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Plain human language prompts</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '12px 14px', fontWeight: 700, color: '#334155' }}>What it gives you (Output)</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>A single score (e.g. 84% probability)</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Identifies object ("Cat", "Stop Sign")</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Full articles, software code, actions taken</td>
-                  </tr>
-                  <tr style={{ background: '#fafafa' }}>
-                    <td style={{ padding: '12px 14px', fontWeight: 700, color: '#334155' }}>Famous Examples</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Credit card fraud alerts, spam filter</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>Face ID, Google Translate voice, Tesla vision</td>
-                    <td style={{ padding: '12px 14px', color: '#475569' }}>ChatGPT, Claude, Cursor, Devin, AutoGPT</td>
-                  </tr>
+                  {[
+                    ['How It Learns', 'Life experience, emotions, common sense, and senses', 'Huge digital datasets, math patterns, and computing power'],
+                    ['Speed & Memory', 'Tires after hours; remembers limited facts at once', 'Processes millions of records in seconds without tiring'],
+                    ['Creativity & Empathy', 'True feelings, moral judgment, and original empathy', 'Simulates helpful tone; has zero real emotions or empathy'],
+                    ['New Situations', 'Adapts naturally using common sense', 'Can make silly mistakes outside its training data']
+                  ].map(([k, h, a], i) => (
+                    <tr key={k} style={{ borderBottom: '1px solid #f1f5f9', background: i % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                      <td style={{ padding: '0.65rem 0.9rem', fontWeight: 800, color: '#0f172a' }}>{k}</td>
+                      <td style={{ padding: '0.65rem 0.9rem', color: '#334155' }}>{h}</td>
+                      <td style={{ padding: '0.65rem 0.9rem', color: '#334155' }}>{a}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
 
-            {/* Quick Rule of Thumb Box */}
-            <div style={{ background: '#fffbeb', border: '2px solid #fde68a', borderRadius: 14, padding: '1.25rem' }}>
-              <div style={{ fontWeight: 800, color: '#92400e', fontSize: '0.95rem', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Lightbulb size={20} color="#d97706" /> Golden Rule for Beginners:
+            {/* Advantages & Limitations */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
+              <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '0.95rem' }}>
+                <strong style={{ color: '#166534', display: 'block', marginBottom: '0.35rem' }}>Advantages of AI</strong>
+                <div style={{ fontSize: '0.86rem', color: '#14532d', lineHeight: 1.55 }}>
+                  High speed, 24/7 availability, fewer manual typing mistakes, instant translations, and big productivity gains when paired with human skill.
+                </div>
               </div>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: '#78350f', lineHeight: 1.6 }}>
-                • Need to forecast next month's sales numbers? ➡️ <strong>Use Traditional ML</strong><br />
-                • Need to verify customer photo IDs or read road signs? ➡️ <strong>Use Deep Learning</strong><br />
-                • Need to draft emails, summarize long PDFs, or write computer code? ➡️ <strong>Use Generative AI</strong><br />
-                • Need an assistant to research flights, book the hotel, and email the tickets? ➡️ <strong>Use Agentic AI!</strong>
-              </p>
-            </div>
-
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              onClick={() => handleTabChange('orientation')}
-              style={{ background: '#f1f5f9', color: '#334155', padding: '0.75rem 1.25rem', borderRadius: 10, border: 'none', fontWeight: 700, cursor: 'pointer' }}
-            >
-              ← Back to Orientation
-            </button>
-            <button
-              onClick={() => handleTabChange('aistack')}
-              style={{ background: '#0f172a', color: 'white', padding: '0.75rem 1.5rem', borderRadius: 10, border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
-            >
-              Explore the 6 AI Building Blocks <ArrowRight size={16} />
-            </button>
-          </div>
-
-        </motion.div>
-      )}
-
-      {/* ========================================================= */}
-      {/* TAB 3: THE REAL-WORLD PRODUCTION AI STACK (6 LAYERS) */}
-      {/* ========================================================= */}
-      {activeTab === 'aistack' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
-
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10, marginBottom: '1rem' }}>
-              <div>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Server size={22} style={{ color: '#10b981' }} /> The 6 Building Blocks of Every AI Application
-                </h2>
-                <p style={{ color: '#475569', fontSize: '0.94rem', margin: 0, lineHeight: 1.5 }}>
-                  Think of building an AI application like building a modern car. Click on any layer below to see how each part works together:
-                </p>
+              <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '10px', padding: '0.95rem' }}>
+                <strong style={{ color: '#991b1b', display: 'block', marginBottom: '0.35rem' }}>Limitations of AI</strong>
+                <div style={{ fontSize: '0.86rem', color: '#7f1d1d', lineHeight: 1.55 }}>
+                  Lacks real-world common sense, can guess wrong answers (hallucinations), depends heavily on data quality, and raises privacy concerns.
+                </div>
               </div>
-              <span style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#047857', padding: '4px 12px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700 }}>
-                Simple Building Blocks
-              </span>
-            </div>
-
-            {/* Interactive Stack Visualizer */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(280px, 1fr) minmax(320px, 1.4fr)', gap: '1.5rem', marginTop: '1.5rem' }}>
-
-              {/* Stack Layers Clickable Column */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {AI_STACK_LAYERS_BEGINNER.map(item => {
-                  const isSelected = activeStackLayer.layer === item.layer;
-                  return (
-                    <div
-                      key={item.layer}
-                      onClick={() => setActiveStackLayer(item)}
-                      style={{
-                        padding: '1rem 1.25rem',
-                        borderRadius: 12,
-                        background: isSelected ? `${item.color}10` : '#f8fafc',
-                        border: `2px solid ${isSelected ? item.color : '#e2e8f0'}`,
-                        cursor: 'pointer',
-                        transition: 'all 0.2s',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        boxShadow: isSelected ? `0 4px 12px ${item.color}20` : 'none'
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <span style={{
-                          width: 28,
-                          height: 28,
-                          borderRadius: '50%',
-                          background: item.color,
-                          color: 'white',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 800,
-                          fontSize: '0.8rem'
-                        }}>
-                          {item.layer}
-                        </span>
-                        <div>
-                          <div style={{ fontWeight: 800, fontSize: '0.92rem', color: isSelected ? item.color : '#0f172a' }}>
-                            {item.name}
-                          </div>
-                          <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                            {item.badge}
-                          </div>
-                        </div>
-                      </div>
-                      <ChevronRight size={18} style={{ color: isSelected ? item.color : '#94a3b8' }} />
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Selected Layer Detailed Panel */}
-              <div style={{
-                background: '#fafafa',
-                border: `2px solid ${activeStackLayer.color}40`,
-                borderRadius: 14,
-                padding: '1.75rem',
-                boxShadow: '0 4px 14px rgba(0,0,0,0.04)'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                  <span style={{ background: activeStackLayer.color, color: 'white', fontWeight: 800, fontSize: '0.75rem', padding: '3px 10px', borderRadius: 12 }}>
-                    LAYER {activeStackLayer.layer}
-                  </span>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b' }}>
-                    {activeStackLayer.badge}
-                  </span>
-                </div>
-
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem', fontWeight: 900, color: '#0f172a' }}>
-                  {activeStackLayer.name}
-                </h3>
-
-                {/* Plain English Explanation */}
-                <div style={{ background: 'white', borderRadius: 10, padding: '1rem', border: '1px solid #e2e8f0', marginBottom: '1rem' }}>
-                  <strong style={{ color: '#0f172a', fontSize: '0.86rem', display: 'block', marginBottom: 4 }}>
-                    💡 What It Means In Simple English:
-                  </strong>
-                  <p style={{ margin: 0, color: '#334155', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                    {activeStackLayer.layman}
-                  </p>
-                </div>
-
-                {/* Relatable Analogy */}
-                <div style={{ background: '#f0fdf4', borderRadius: 10, padding: '1rem', border: '1px solid #bbf7d0', marginBottom: '1rem' }}>
-                  <strong style={{ color: '#166534', fontSize: '0.86rem', display: 'block', marginBottom: 4 }}>
-                    🚗 Real-World Car Analogy:
-                  </strong>
-                  <p style={{ margin: 0, color: '#15803d', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                    {activeStackLayer.analogy}
-                  </p>
-                </div>
-
-                {/* Everyday Example */}
-                <div style={{ background: '#eff6ff', borderRadius: 10, padding: '1rem', border: '1px solid #bfdbfe', marginBottom: '1rem' }}>
-                  <strong style={{ color: '#1e40af', fontSize: '0.86rem', display: 'block', marginBottom: 4 }}>
-                    ✨ Everyday Example:
-                  </strong>
-                  <p style={{ margin: 0, color: '#1d4ed8', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                    {activeStackLayer.example}
-                  </p>
-                </div>
-
-                {/* Famous Tools */}
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.8rem', color: '#64748b', textTransform: 'uppercase', marginBottom: 6 }}>
-                    Popular Tools In This Layer:
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {activeStackLayer.tools.map((t, i) => (
-                      <span key={i} style={{ background: '#e2e8f0', color: '#1e293b', fontSize: '0.78rem', fontWeight: 700, padding: '3px 8px', borderRadius: 6 }}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              onClick={() => handleTabChange('comparison')}
-              style={{ background: '#f1f5f9', color: '#334155', padding: '0.75rem 1.25rem', borderRadius: 10, border: 'none', fontWeight: 700, cursor: 'pointer' }}
-            >
-              ← Back to Comparison
-            </button>
-            <button
-              onClick={() => handleTabChange('simulator')}
-              style={{ background: '#0f172a', color: 'white', padding: '0.75rem 1.5rem', borderRadius: 10, border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
-            >
-              Try the Everyday Paradigm Simulator <ArrowRight size={16} />
-            </button>
-          </div>
+          {/* Topic 2: History and Evolution of AI */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Clock}
+              title="Topic 2: History and Evolution of AI (Interactive Timeline)"
+              subtitle="Click each era from Traditional Programming to Agentic AI to see how computers evolved from strict instructions to goal-driven action."
+            />
 
-        </motion.div>
-      )}
-
-      {/* ========================================================= */}
-      {/* TAB 4: INTERACTIVE PARADIGM SIMULATOR */}
-      {/* ========================================================= */}
-      {activeTab === 'simulator' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
-
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem' }}>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Cpu size={22} style={{ color: '#ec4899' }} /> Interactive AI Paradigm Simulator
-            </h2>
-            <p style={{ color: '#475569', fontSize: '0.94rem', margin: '0 0 1.5rem 0', lineHeight: 1.6 }}>
-              Pick an everyday real-world situation below to see how each type of AI handles it differently:
-            </p>
-
-            {/* Problem Selection Pills */}
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: '1.75rem' }}>
-              {Object.keys(PARADIGM_EXAMPLES).map(key => {
-                const isSelected = selectedParadigmProblem === key;
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '0.55rem', marginBottom: '1rem' }}>
+              {EVOLUTION_TIMELINE.map((item) => {
+                const isActive = item.id === activeTimeline.id;
                 return (
                   <button
-                    key={key}
-                    onClick={() => setSelectedParadigmProblem(key)}
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedTimelineId(item.id)}
                     style={{
-                      padding: '0.65rem 1.25rem',
-                      borderRadius: 12,
-                      border: isSelected ? '2px solid #ec4899' : '1px solid #cbd5e1',
-                      background: isSelected ? '#fdf2f8' : '#ffffff',
-                      color: isSelected ? '#be185d' : '#334155',
-                      fontWeight: 800,
-                      fontSize: '0.88rem',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      boxShadow: isSelected ? '0 3px 10px rgba(236,72,153,0.15)' : 'none'
+                      textAlign: 'left',
+                      padding: '0.7rem 0.85rem',
+                      borderRadius: '10px',
+                      border: isActive ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                      background: isActive ? '#eff6ff' : '#f8fafc',
+                      cursor: 'pointer'
                     }}
                   >
-                    {PARADIGM_EXAMPLES[key].icon} {PARADIGM_EXAMPLES[key].title}
+                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: isActive ? '#1d4ed8' : '#64748b' }}>{item.era}</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{item.stage}</div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Dynamic Comparison Cards */}
-            {(() => {
-              const current = PARADIGM_EXAMPLES[selectedParadigmProblem];
-              return (
-                <div>
-                  <div style={{ background: '#f8fafc', padding: '1rem', borderRadius: 12, border: '1px solid #e2e8f0', marginBottom: '1.5rem' }}>
-                    <strong style={{ color: '#0f172a', fontSize: '0.92rem' }}>🎯 The Challenge: </strong>
-                    <span style={{ color: '#475569', fontSize: '0.92rem' }}>{current.problem}</span>
-                  </div>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-
-                    {/* ML Approach */}
-                    <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 12, padding: '1.25rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                        <span style={{ background: '#2563eb', color: 'white', width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>1</span>
-                        <span style={{ fontWeight: 800, color: '#1e3a8a', fontSize: '0.9rem' }}>Traditional ML</span>
-                      </div>
-                      <div style={{ fontSize: '0.8rem', color: '#1d4ed8', marginBottom: 6, fontWeight: 700 }}>{current.ml.title}</div>
-                      <p style={{ fontSize: '0.82rem', color: '#1e40af', margin: '0 0 10px 0', lineHeight: 1.5 }}>
-                        {current.ml.action}
-                      </p>
-                      <div style={{ background: 'white', padding: '8px 10px', borderRadius: 8, fontSize: '0.8rem', color: '#1e3a8a', fontWeight: 700, border: '1px solid #bfdbfe' }}>
-                        📌 Output: {current.ml.output}
-                      </div>
-                    </div>
-
-                    {/* Deep Learning Approach */}
-                    <div style={{ background: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: 12, padding: '1.25rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                        <span style={{ background: '#7c3aed', color: 'white', width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>2</span>
-                        <span style={{ fontWeight: 800, color: '#5b21b6', fontSize: '0.9rem' }}>Deep Learning</span>
-                      </div>
-                      <div style={{ fontSize: '0.8rem', color: '#6d28d9', marginBottom: 6, fontWeight: 700 }}>{current.dl.title}</div>
-                      <p style={{ fontSize: '0.82rem', color: '#5b21b6', margin: '0 0 10px 0', lineHeight: 1.5 }}>
-                        {current.dl.action}
-                      </p>
-                      <div style={{ background: 'white', padding: '8px 10px', borderRadius: 8, fontSize: '0.8rem', color: '#5b21b6', fontWeight: 700, border: '1px solid #ddd6fe' }}>
-                        📌 Output: {current.dl.output}
-                      </div>
-                    </div>
-
-                    {/* Generative AI Approach */}
-                    <div style={{ background: '#fdf2f8', border: '1px solid #fbcfe8', borderRadius: 12, padding: '1.25rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                        <span style={{ background: '#ec4899', color: 'white', width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>3</span>
-                        <span style={{ fontWeight: 800, color: '#831843', fontSize: '0.9rem' }}>Generative AI</span>
-                      </div>
-                      <div style={{ fontSize: '0.8rem', color: '#be185d', marginBottom: 6, fontWeight: 700 }}>{current.genai.title}</div>
-                      <p style={{ fontSize: '0.82rem', color: '#9d174d', margin: '0 0 10px 0', lineHeight: 1.5 }}>
-                        {current.genai.action}
-                      </p>
-                      <div style={{ background: 'white', padding: '8px 10px', borderRadius: 8, fontSize: '0.8rem', color: '#831843', fontWeight: 700, border: '1px solid #fbcfe8' }}>
-                        📌 Output: {current.genai.output}
-                      </div>
-                    </div>
-
-                    {/* Agentic AI Approach */}
-                    <div style={{ background: '#faf5ff', border: '2px solid #a855f7', borderRadius: 12, padding: '1.25rem', boxShadow: '0 4px 12px rgba(168,85,247,0.12)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                        <span style={{ background: '#9333ea', color: 'white', width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>4</span>
-                        <span style={{ fontWeight: 800, color: '#581c87', fontSize: '0.9rem' }}>Agentic AI (Autonomous)</span>
-                      </div>
-                      <div style={{ fontSize: '0.8rem', color: '#7e22ce', marginBottom: 6, fontWeight: 700 }}>{current.agentic.title}</div>
-                      <p style={{ fontSize: '0.82rem', color: '#6b21a8', margin: '0 0 10px 0', lineHeight: 1.5 }}>
-                        {current.agentic.action}
-                      </p>
-                      <div style={{ background: '#9333ea', padding: '8px 10px', borderRadius: 8, fontSize: '0.8rem', color: 'white', fontWeight: 700 }}>
-                        🚀 Action: {current.agentic.output}
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              );
-            })()}
-
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              onClick={() => handleTabChange('aistack')}
-              style={{ background: '#f1f5f9', color: '#334155', padding: '0.75rem 1.25rem', borderRadius: 10, border: 'none', fontWeight: 700, cursor: 'pointer' }}
-            >
-              ← Back to AI Stack
-            </button>
-            <button
-              onClick={() => handleTabChange('pythonready')}
-              style={{ background: '#0f172a', color: 'white', padding: '0.75rem 1.5rem', borderRadius: 10, border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
-            >
-              Try the Python API Quickstart <ArrowRight size={16} />
-            </button>
-          </div>
-
-        </motion.div>
-      )}
-
-      {/* ========================================================= */}
-      {/* TAB 5: PYTHON API READINESS & LIVE SANDBOX */}
-      {/* ========================================================= */}
-      {activeTab === 'pythonready' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
-
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem' }}>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Terminal size={22} style={{ color: '#10b981' }} /> Understanding AI APIs (Explained Simply)
-            </h2>
-            <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: 1.6, margin: '0 0 1.5rem 0' }}>
-              Never worked with an API before? Don't worry! Here is what an API actually is in everyday life:
-            </p>
-
-            {/* The Restaurant Waiter Analogy Card */}
-            <div style={{ background: '#fffbeb', border: '2px solid #fde68a', borderRadius: 14, padding: '1.5rem', marginBottom: '2rem' }}>
-              <h3 style={{ margin: '0 0 8px 0', fontSize: '1.1rem', color: '#92400e', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Coffee size={20} color="#d97706" /> The Restaurant Waiter Analogy
-              </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 14px', border: '1px solid #fde68a' }}>
-                  <div style={{ fontWeight: 800, color: '#78350f', fontSize: '0.85rem' }}>1. You (The Customer)</div>
-                  <div style={{ fontSize: '0.8rem', color: '#92400e', marginTop: 4 }}>Your simple Python program running on your laptop.</div>
-                </div>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 14px', border: '1px solid #fde68a' }}>
-                  <div style={{ fontWeight: 800, color: '#78350f', fontSize: '0.85rem' }}>2. The Waiter (The API)</div>
-                  <div style={{ fontSize: '0.8rem', color: '#92400e', marginTop: 4 }}>Takes your order (prompt) across the internet to the AI servers.</div>
-                </div>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 14px', border: '1px solid #fde68a' }}>
-                  <div style={{ fontWeight: 800, color: '#78350f', fontSize: '0.85rem' }}>3. The Kitchen (OpenAI / Claude)</div>
-                  <div style={{ fontSize: '0.8rem', color: '#92400e', marginTop: 4 }}>The supercomputer cooks the answer and hands it to the waiter.</div>
-                </div>
-                <div style={{ background: 'white', borderRadius: 10, padding: '10px 14px', border: '1px solid #fde68a' }}>
-                  <div style={{ fontWeight: 800, color: '#78350f', fontSize: '0.85rem' }}>4. The Food (The Response)</div>
-                  <div style={{ fontSize: '0.8rem', color: '#92400e', marginTop: 4 }}>The waiter brings your hot answer back to your Python screen!</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive In-Browser API Test Simulator */}
-            <div style={{ background: '#f8fafc', border: '2px solid #e2e8f0', borderRadius: 14, padding: '1.5rem', marginBottom: '2rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: '1rem' }}>
-                <div>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Play size={18} color="#2563eb" /> Live Browser Simulation: Try Calling an AI API!
-                  </h3>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.84rem', color: '#64748b' }}>
-                    No setup or API key needed today! Test how a Python API request works right here:
-                  </p>
-                </div>
-                <span style={{ background: '#dbeafe', color: '#1e40af', padding: '3px 10px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700 }}>
-                  Live Interactive Demo
+            <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderLeft: '5px solid #2563eb', borderRadius: '12px', padding: '1.2rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.5rem' }}>
+                <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#0f172a' }}>{activeTimeline.stage}</h4>
+                <span style={{ background: '#dbeafe', color: '#1d4ed8', fontSize: '0.76rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+                  {activeTimeline.ruleType}
                 </span>
               </div>
-
-              {/* Sample Prompt Selector */}
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: '1rem' }}>
-                {samplePrompts.map((p, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => {
-                      setSimPromptIndex(idx);
-                      setSimOutput(null);
-                    }}
-                    style={{
-                      padding: '6px 12px',
-                      borderRadius: 8,
-                      border: simPromptIndex === idx ? '2px solid #2563eb' : '1px solid #cbd5e1',
-                      background: simPromptIndex === idx ? '#eff6ff' : 'white',
-                      color: simPromptIndex === idx ? '#1e40af' : '#475569',
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {p.label}
-                  </button>
-                ))}
+              <p style={{ margin: '0 0 0.6rem 0', fontSize: '0.92rem', color: '#334155', lineHeight: 1.55 }}>{activeTimeline.detail}</p>
+              <div style={{ fontSize: '0.88rem', color: '#065f46', marginBottom: '0.35rem' }}>
+                <strong>Example:</strong> {activeTimeline.example}
               </div>
-
-              {/* The Simulated Code Window */}
-              <div style={{ background: '#0f172a', borderRadius: 10, padding: '1rem', color: '#f8fafc', fontFamily: 'monospace', fontSize: '0.84rem', marginBottom: '1rem', lineHeight: 1.6 }}>
-                <span style={{ color: '#64748b' }}># 1. Your Prompt sent to OpenAI API:</span><br />
-                prompt = <span style={{ color: '#a7f3d0' }}>"{samplePrompts[simPromptIndex].prompt}"</span><br /><br />
-                <span style={{ color: '#64748b' }}># 2. Simulated Python Call:</span><br />
-                response = client.chat.completions.create(model=<span style={{ color: '#a7f3d0' }}>"gpt-4o"</span>, messages=[&#123;"role": "user", "content": prompt&#125;])
-              </div>
-
-              <button
-                onClick={handleRunSimulator}
-                disabled={isSimulating}
-                style={{
-                  background: isSimulating ? '#94a3b8' : 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                  color: 'white',
-                  padding: '0.65rem 1.25rem',
-                  borderRadius: 8,
-                  border: 'none',
-                  fontWeight: 800,
-                  fontSize: '0.88rem',
-                  cursor: isSimulating ? 'not-allowed' : 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  marginBottom: '1rem'
-                }}
-              >
-                {isSimulating ? <RefreshCw size={16} className="animate-spin" /> : <Send size={16} />}
-                {isSimulating ? 'Waiting for AI Kitchen to respond...' : '🚀 Send API Request to AI'}
-              </button>
-
-              {/* Simulated Output Card */}
-              {simOutput && (
-                <div style={{ background: '#ffffff', border: '2px solid #86efac', borderRadius: 10, padding: '1.25rem', boxShadow: '0 4px 12px rgba(22,163,74,0.1)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
-                    <span style={{ color: '#166534', fontWeight: 800, fontSize: '0.86rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <CheckCircle size={16} color="#16a34a" /> 200 OK — Response Received!
-                    </span>
-                    <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                      ⚡ Speed: {simOutput.time} | 🪙 Tokens: {simOutput.tokens}
-                    </span>
-                  </div>
-                  <div style={{ fontSize: '0.9rem', color: '#1e293b', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
-                    {simOutput.reply}
-                  </div>
-                </div>
-              )}
-
-            </div>
-
-            {/* Gentle 3-Step Local Setup Guide */}
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '2rem 0 1rem 0' }}>
-              🛠️ Preparing Your Computer (Step-by-Step for Day 2)
-            </h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 4 }}>
-                  Step 1: Download &amp; Install Python
-                </div>
-                <p style={{ margin: '0 0 8px 0', fontSize: '0.85rem', color: '#475569' }}>
-                  If you don't have Python yet, download it for free from <a href="https://python.org" target="_blank" rel="noreferrer" style={{ color: '#2563eb', fontWeight: 700 }}>python.org</a>. Make sure to check the box that says <strong>"Add Python to PATH"</strong> during installation.
-                </p>
-              </div>
-
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 4 }}>
-                  Step 2: What is an API Key?
-                </div>
-                <p style={{ margin: '0 0 8px 0', fontSize: '0.85rem', color: '#475569' }}>
-                  An API Key is like a secret digital VIP pass given to you by OpenAI or Google. It tells their servers: "This is a genuine learner, let them use the model." You keep it secret just like your email password.
-                </p>
-              </div>
-
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 4 }}>
-                  Step 3: What We Will Do in Day 2
-                </div>
-                <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
-                  Tomorrow in Day 2, we will look under the hood of Large Language Models (LLMs): how they read words as "tokens", how context windows work, and write our first real Python script together!
-                </p>
+              <div style={{ fontSize: '0.86rem', color: '#991b1b' }}>
+                <strong>Why We Evolved Beyond It:</strong> {activeTimeline.limitation}
               </div>
             </div>
-
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              onClick={() => handleTabChange('simulator')}
-              style={{ background: '#f1f5f9', color: '#334155', padding: '0.75rem 1.25rem', borderRadius: 10, border: 'none', fontWeight: 700, cursor: 'pointer' }}
-            >
-              ← Back to Simulator
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn btn-outline" onClick={() => goSection('orientation')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ArrowLeft size={16} /> Back: Welcome &amp; Objectives
             </button>
-            <button
-              onClick={() => handleTabChange('quiz')}
-              style={{ background: '#0f172a', color: 'white', padding: '0.75rem 1.5rem', borderRadius: 10, border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
-            >
-              Take Day 1 Friendly Quiz <ArrowRight size={16} />
+            <button className="btn btn-primary" onClick={() => completeAndNext('ai_fundamentals', 'ai_ml_dl_genai_agentic')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Complete &amp; Next: AI, ML, DL, Gen AI &amp; Agentic AI <ArrowRight size={16} />
             </button>
           </div>
-
-        </motion.div>
+        </div>
       )}
 
-      {/* ========================================================= */}
-      {/* TAB 6: KNOWLEDGE ASSESSMENT (QUIZ) */}
-      {/* ========================================================= */}
-      {activeTab === 'quiz' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
+      {/* SECTION 3: AI, ML, DL, GEN AI & AGENTIC AI (TOPICS 3 TO 7) */}
+      {activeTab === 'ai_ml_dl_genai_agentic' && (
+        <div>
+          {/* AI Technology Relationship Diagram (Interactive Concentric Map) */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Layers}
+              title="Visual Relationship: How AI, ML, DL, Gen AI & Agentic AI Fit Inside Each Other"
+              subtitle="They are not separate competing tools—each newer technology builds directly inside the previous layer. Click any ring to inspect it."
+            />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', alignItems: 'center' }}>
+              <svg viewBox="0 0 360 270" style={{ width: '100%', maxWidth: '360px', height: 'auto', margin: '0 auto', display: 'block' }}>
+                {[
+                  { id: 'ai', cx: 180, cy: 135, rx: 168, ry: 125, fill: '#eff6ff', stroke: '#2563eb', yLabel: 26, text: 'Artificial Intelligence (AI)' },
+                  { id: 'ml', cx: 180, cy: 145, rx: 136, ry: 98, fill: '#ecfdf5', stroke: '#059669', yLabel: 63, text: 'Machine Learning (ML)' },
+                  { id: 'dl', cx: 180, cy: 155, rx: 105, ry: 74, fill: '#f5f3ff', stroke: '#7c3aed', yLabel: 98, text: 'Deep Learning (DL)' },
+                  { id: 'genai', cx: 180, cy: 166, rx: 76, ry: 51, fill: '#fffbeb', stroke: '#d97706', yLabel: 132, text: 'Generative AI' },
+                  { id: 'agentic', cx: 180, cy: 178, rx: 48, ry: 27, fill: '#dbeafe', stroke: '#1d4ed8', yLabel: 182, text: 'Agentic AI' }
+                ].map((r) => (
+                  <g key={r.id} onClick={() => setSelectedRing(r.id)} style={{ cursor: 'pointer' }}>
+                    <ellipse
+                      cx={r.cx}
+                      cy={r.cy}
+                      rx={r.rx}
+                      ry={r.ry}
+                      fill={r.fill}
+                      stroke={r.stroke}
+                      strokeWidth={selectedRing === r.id ? 3.5 : 1.5}
+                    />
+                    <text x="180" y={r.yLabel} textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#0f172a">
+                      {r.text}
+                    </text>
+                  </g>
+                ))}
+              </svg>
 
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: 10 }}>
               <div>
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <HelpCircle size={22} style={{ color: '#6366f1' }} /> Day 1 Knowledge Check Quiz
-                </h2>
-                <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '4px 0 0 0' }}>
-                  No stress! Test what you learned today in 5 simple questions. You can retake it anytime.
-                </p>
-              </div>
-              {quizSubmitted && (
-                <div style={{
-                  background: calculateScore() >= 4 ? '#dcfce7' : '#fee2e2',
-                  color: calculateScore() >= 4 ? '#166534' : '#991b1b',
-                  padding: '6px 14px',
-                  borderRadius: 20,
-                  fontWeight: 800,
-                  fontSize: '0.9rem'
-                }}>
-                  Score: {calculateScore()} / {QUIZ_QUESTIONS.length} ({Math.round((calculateScore() / QUIZ_QUESTIONS.length) * 100)}%)
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
+                  {Object.keys(RING_DETAILS).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setSelectedRing(k)}
+                      style={{
+                        padding: '4px 10px',
+                        borderRadius: '8px',
+                        border: selectedRing === k ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
+                        background: selectedRing === k ? '#eff6ff' : '#ffffff',
+                        color: selectedRing === k ? '#1d4ed8' : '#334155',
+                        fontSize: '0.78rem',
+                        fontWeight: 800,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {RING_DETAILS[k].title.split(' ')[0]}
+                    </button>
+                  ))}
                 </div>
-              )}
+                <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderLeft: '4px solid #2563eb', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>
+                    {RING_DETAILS[selectedRing].role}
+                  </div>
+                  <h4 style={{ margin: '3px 0 6px 0', fontSize: '1.08rem', color: '#0f172a', fontWeight: 900 }}>
+                    {RING_DETAILS[selectedRing].title}
+                  </h4>
+                  <p style={{ margin: 0, fontSize: '0.9rem', color: '#334155', lineHeight: 1.55 }}>
+                    {RING_DETAILS[selectedRing].text}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Topic 3: Machine Learning */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Cpu}
+              title="Topic 3: Machine Learning (ML)"
+              subtitle="Computers learning from examples instead of hardcoded formulas."
+            />
+            <div style={HIGHLIGHT_DEF_STYLE}>
+              <strong>Definition:</strong> Machine Learning is a branch of AI where a computer learns mathematical patterns directly from historical data so it can predict or classify unseen future cases.
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              {QUIZ_QUESTIONS.map((question, qIdx) => {
-                const selected = quizAnswers[qIdx];
+            <WorkflowStrip
+              title="Machine Learning Workflow Diagram"
+              accent="#059669"
+              steps={[
+                { label: 'Collect Data', desc: 'Gather past sales, emails, or marks.' },
+                { label: 'Clean Data', desc: 'Fix missing fields and duplicates.' },
+                { label: 'Train Model', desc: 'Algorithm finds hidden patterns.' },
+                { label: 'Test Accuracy', desc: 'Check predictions on held-out data.' },
+                { label: 'Predict New', desc: 'Predict answers for new real cases.' }
+              ]}
+            />
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.9rem' }}>
+              <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#1d4ed8', display: 'block', marginBottom: '0.35rem' }}>1. Supervised Learning</strong>
+                <div style={{ fontSize: '0.86rem', color: '#334155', lineHeight: 1.55 }}>
+                  Learns from <strong>labeled examples</strong> (Input + Correct Answer).<br />
+                  <em>Example:</em> Predicting a student’s exam score from study hours, or classifying emails as Spam vs Safe.
+                </div>
+              </div>
+              <div style={{ background: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#6d28d9', display: 'block', marginBottom: '0.35rem' }}>2. Unsupervised Learning</strong>
+                <div style={{ fontSize: '0.86rem', color: '#334155', lineHeight: 1.55 }}>
+                  Finds hidden groups inside <strong>unlabeled data</strong> automatically.<br />
+                  <em>Example:</em> Grouping supermarket shoppers into festival buyers, budget shoppers, and bulk buyers.
+                </div>
+              </div>
+              <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#047857', display: 'block', marginBottom: '0.35rem' }}>3. Reinforcement Learning</strong>
+                <div style={{ fontSize: '0.86rem', color: '#334155', lineHeight: 1.55 }}>
+                  Learns by <strong>trial, error, reward (+), and penalty (−)</strong>.<br />
+                  <em>Example:</em> Game bots mastering chess or delivery drones choosing energy-saving paths.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Topic 4: Deep Learning & Neural Network Illustration */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Brain}
+              title="Topic 4: Deep Learning & Artificial Neural Networks"
+              subtitle="Why stacked brain-inspired layers succeed at vision, speech, and natural language."
+            />
+            <p style={{ margin: '0 0 1rem 0', fontSize: '0.94rem', color: '#334155', lineHeight: 1.6 }}>
+              While basic Machine Learning works great on Excel-style tables, <strong>Deep Learning (DL)</strong> handles messy photos, audio waves, and language using <strong>Artificial Neural Networks (ANNs)</strong>—layers of connected math nodes inspired by brain neurons.
+            </p>
+
+            {/* Clean SVG Neural Network Illustration */}
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem', marginBottom: '1rem', overflowX: 'auto' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem', textAlign: 'center' }}>
+                Neural Network Illustration: How AI Recognizes a Photo (Layer by Layer)
+              </div>
+              <svg viewBox="0 0 640 175" style={{ width: '100%', maxWidth: '640px', height: 'auto', margin: '0 auto', display: 'block' }}>
+                {/* Connections */}
+                {[38, 88, 138].map((y1) =>
+                  [32, 70, 108, 146].map((y2) => (
+                    <line key={`c1-${y1}-${y2}`} x1="100" y1={y1} x2="255" y2={y2} stroke="#cbd5e1" strokeWidth="1.2" />
+                  ))
+                )}
+                {[32, 70, 108, 146].map((y2) =>
+                  [48, 88, 128].map((y3) => (
+                    <line key={`c2-${y2}-${y3}`} x1="255" y1={y2} x2="405" y2={y3} stroke="#cbd5e1" strokeWidth="1.2" />
+                  ))
+                )}
+                {[48, 88, 128].map((y3) =>
+                  [65, 115].map((y4) => (
+                    <line key={`c3-${y3}-${y4}`} x1="405" y1={y3} x2="545" y2={y4} stroke="#93c5fd" strokeWidth="1.5" />
+                  ))
+                )}
+                {/* Nodes */}
+                {[38, 88, 138].map((y, i) => (
+                  <circle key={`in-${i}`} cx="100" cy={y} r="13" fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
+                ))}
+                {[32, 70, 108, 146].map((y, i) => (
+                  <circle key={`h1-${i}`} cx="255" cy={y} r="12" fill="#ede9fe" stroke="#7c3aed" strokeWidth="2" />
+                ))}
+                {[48, 88, 128].map((y, i) => (
+                  <circle key={`h2-${i}`} cx="405" cy={y} r="12" fill="#ede9fe" stroke="#7c3aed" strokeWidth="2" />
+                ))}
+                {[65, 115].map((y, i) => (
+                  <circle key={`out-${i}`} cx="545" cy={y} r="14" fill="#d1fae5" stroke="#059669" strokeWidth="2" />
+                ))}
+                {/* Labels */}
+                <text x="100" y="168" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1d4ed8">Input Layer (Pixels)</text>
+                <text x="255" y="168" textAnchor="middle" fontSize="11" fontWeight="700" fill="#6d28d9">Hidden 1 (Edges)</text>
+                <text x="405" y="168" textAnchor="middle" fontSize="11" fontWeight="700" fill="#6d28d9">Hidden 2 (Shapes)</text>
+                <text x="545" y="168" textAnchor="middle" fontSize="11" fontWeight="700" fill="#047857">Output (Answer)</text>
+              </svg>
+            </div>
+
+            <div style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.6 }}>
+              <strong>How It Works Simply:</strong> Each connection carries an importance score called a <em>weight</em>. During training, if the network guesses wrong, it adjusts those weights slightly until accuracy improves across thousands of examples.
+              <br />
+              <strong>Real Examples:</strong> Smartphone Face Unlock, Tamil-to-English Voice Translation, Hospital X-ray Tumor Screening, and Self-Driving Road Sign Detection.
+            </div>
+          </div>
+
+          {/* Topic 5: Generative AI */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Sparkles}
+              title="Topic 5: Generative AI (Creating Brand-New Content)"
+              subtitle="Moving from recognizing things to creating original text, images, audio, video, and code."
+            />
+            <div style={HIGHLIGHT_DEF_STYLE}>
+              <strong>Definition:</strong> Generative AI refers to deep learning models (like LLMs and diffusion models) that generate original content—text, pictures, music, video, or code—based on a user’s plain-language prompt.
+            </div>
+
+            <WorkflowStrip
+              title="Generative AI Workflow Diagram"
+              accent="#7c3aed"
+              steps={[
+                { label: 'User Prompt', desc: 'Type a clear question or creative request.' },
+                { label: 'Tokenization', desc: 'Text splits into small units (tokens).' },
+                { label: 'Foundation Model', desc: 'Transformer scores best continuation.' },
+                { label: 'Generated Output', desc: 'Produces fresh text, code, image, audio or video.' }
+              ]}
+            />
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.85rem' }}>
+              {[
+                ['Text Generation', 'Drafts emails, essays, resumes, exam notes & translations (ChatGPT, Claude, Gemini).'],
+                ['Image Generation', 'Creates posters, product mockups & illustrations from descriptions (Midjourney, DALL-E, Canva AI).'],
+                ['Audio Generation', 'Generates natural voiceovers, podcasts & background music (ElevenLabs, Suno).'],
+                ['Video Generation', 'Turns text or images into short promotional & explainer clips (Runway, Sora).'],
+                ['Code Generation', 'Writes HTML/Python/SQL code, explains bugs & speeds up app creation (Copilot, Cursor).'],
+                ['Multimodal AI', 'Combines text + photo + voice in one conversation—like photographing a math problem and hearing the solution.']
+              ].map(([title, desc]) => (
+                <div key={title} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem' }}>
+                  <strong style={{ color: '#0f172a', fontSize: '0.9rem', display: 'block', marginBottom: '4px' }}>{title}</strong>
+                  <span style={{ fontSize: '0.83rem', color: '#475569', lineHeight: 1.45 }}>{desc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Topic 6: Agentic AI */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Bot}
+              title="Topic 6: Agentic AI (From Chatting to Taking Action)"
+              subtitle="Giving Generative AI planning ability, software tools, memory, and human approval checkpoints."
+            />
+            <div style={HIGHLIGHT_DEF_STYLE}>
+              <strong>Definition:</strong> Agentic AI is an AI system that does not just answer one prompt—it breaks a goal into steps, uses external tools (search, email, spreadsheets, APIs), remembers context, and checks its result before finishing.
+            </div>
+
+            <WorkflowStrip
+              title="Agentic AI Execution Workflow"
+              accent="#d97706"
+              steps={[
+                { label: 'Goal Received', desc: 'User gives an objective (not step-by-step clicks).' },
+                { label: 'Plan & Reason', desc: 'Breaks goal into ordered subtasks.' },
+                { label: 'Tools & Memory', desc: 'Reads files, checks DB, calls APIs & recalls context.' },
+                { label: 'Human Approval', desc: 'Asks user sign-off for risky/money actions.' },
+                { label: 'Task Done', desc: 'Verifies outcome and logs final report.' }
+              ]}
+            />
+
+            {/* Chatbot vs AI Agent Comparison */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
+              <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#334155', display: 'block', marginBottom: '0.35rem' }}>Standard AI Chatbot</strong>
+                <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.55 }}>
+                  • Answers one message at a time.<br />
+                  • Cannot open your files or send real emails by itself.<br />
+                  • <em>Example:</em> Writes a sample invoice reminder text; you manually check Excel and send the email.
+                </div>
+              </div>
+              <div style={{ background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#065f46', display: 'block', marginBottom: '0.35rem' }}>Agentic AI System</strong>
+                <div style={{ fontSize: '0.86rem', color: '#14532d', lineHeight: 1.55 }}>
+                  • Plans multi-step tasks and acts using connected tools.<br />
+                  • Keeps track of progress and asks <strong>Human Approval</strong> before risky actions.<br />
+                  • <em>Example:</em> Reads overdue invoice sheet, drafts emails, shows you a preview button, and sends after your click!
+                </div>
+              </div>
+            </div>
+
+            <div style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.6 }}>
+              <strong>Key Building Blocks:</strong> <strong>Tools &amp; Actions</strong> (web search, databases, calendar, email), <strong>Planning</strong> (deciding step order), <strong>Memory</strong> (remembering user preferences &amp; past results), and <strong>Human Approval</strong> (preventing accidental payments or deletions).
+              <br />
+              <strong>Business Automation Examples:</strong> Automated customer support ticket triage, supplier PDF bill checking against purchase orders, and daily sales summary alerts.
+            </div>
+          </div>
+
+          {/* Topic 7: AI Technology Comparison Table */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={BookOpen}
+              title="Topic 7: Complete AI Technology Comparison Table"
+              subtitle="Side-by-side summary of AI, ML, DL, Generative AI, and Agentic AI."
+            />
+            <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+              <table style={{ width: '100%', minWidth: '680px', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0', color: '#0f172a' }}>
+                    <th style={{ padding: '0.75rem' }}>Technology</th>
+                    <th style={{ padding: '0.75rem' }}>Purpose</th>
+                    <th style={{ padding: '0.75rem' }}>Working Method</th>
+                    <th style={{ padding: '0.75rem' }}>Examples</th>
+                    <th style={{ padding: '0.75rem' }}>Real-World Applications</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {AI_COMPARISON_ROWS.map((row, idx) => (
+                    <tr key={row.tech} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? '#ffffff' : '#fafafa' }}>
+                      <td style={{ padding: '0.7rem 0.75rem', fontWeight: 800, color: '#1d4ed8' }}>{row.tech}</td>
+                      <td style={{ padding: '0.7rem 0.75rem', color: '#334155' }}>{row.purpose}</td>
+                      <td style={{ padding: '0.7rem 0.75rem', color: '#334155' }}>{row.method}</td>
+                      <td style={{ padding: '0.7rem 0.75rem', color: '#334155' }}>{row.example}</td>
+                      <td style={{ padding: '0.7rem 0.75rem', color: '#065f46', fontWeight: 600 }}>{row.application}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn btn-outline" onClick={() => goSection('ai_fundamentals')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ArrowLeft size={16} /> Back: AI Fundamentals
+            </button>
+            <button className="btn btn-primary" onClick={() => completeAndNext('ai_ml_dl_genai_agentic', 'tools_applications')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Complete &amp; Next: AI Tools &amp; Real-World Apps <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* SECTION 4: AI TOOLS, INDUSTRIES & ETHICS (TOPICS 8, 9, 10) */}
+      {activeTab === 'tools_applications' && (
+        <div>
+          {/* Topic 8: AI in Different Industries */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Award}
+              title="Topic 8: AI in Different Industries (Indian Business & Student Examples)"
+              subtitle="See how 8 major sectors use AI in real life today."
+            />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(235px, 1fr))', gap: '0.9rem' }}>
+              {INDUSTRY_APPLICATIONS.map((item) => (
+                <div key={item.industry} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderTop: '3px solid #2563eb', borderRadius: '12px', padding: '1rem' }}>
+                  <h4 style={{ margin: '0 0 0.35rem 0', fontSize: '1rem', color: '#0f172a', fontWeight: 800 }}>{item.industry}</h4>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1d4ed8', marginBottom: '0.45rem' }}>{item.useCase}</div>
+                  <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>{item.indianExample}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Topic 9: Popular AI Tools */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Cpu}
+              title="Topic 9: Popular AI Tools You Will Explore Today"
+              subtitle="Purpose, key features, beginner examples, and official websites for the top 5 AI assistants."
+            />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+              {POPULAR_AI_TOOLS.map((tool) => (
+                <div key={tool.name} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '14px', padding: '1.2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.75rem' }}>
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                      <h4 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#0f172a' }}>{tool.name}</h4>
+                      <span style={{ background: '#eff6ff', color: '#1d4ed8', fontSize: '0.73rem', fontWeight: 800, padding: '2px 9px', borderRadius: '999px' }}>
+                        {tool.maker}
+                      </span>
+                    </div>
+                    <p style={{ margin: '0 0 0.65rem 0', fontSize: '0.85rem', color: '#334155', lineHeight: 1.5 }}>
+                      <strong>Purpose:</strong> {tool.purpose}
+                    </p>
+                    <ul style={{ margin: '0 0 0.65rem 0', paddingLeft: '1.1rem', fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>
+                      {tool.features.map((f) => <li key={f}>{f}</li>)}
+                    </ul>
+                    <div style={{ fontSize: '0.82rem', color: '#334155', marginBottom: '0.55rem' }}>
+                      <strong>Applications:</strong> {tool.applications}
+                    </div>
+                    <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.55rem 0.7rem', fontSize: '0.8rem', color: '#0f172a' }}>
+                      <strong>Beginner Example:</strong> {tool.example}
+                    </div>
+                  </div>
+                  <a
+                    href={tool.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', padding: '0.55rem 0.9rem', borderRadius: '9px', fontSize: '0.82rem', fontWeight: 700 }}
+                  >
+                    Open Official Website <ExternalLink size={14} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Topic 10: AI Ethics and Limitations */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Shield}
+              title="Topic 10: AI Ethics, Risks & Responsible Usage"
+              subtitle="Click each card to review critical safety habits every AI student and office professional must practice."
+              color="#d97706"
+            />
+            <div style={{ display: 'grid', gap: '0.65rem', marginBottom: '1rem' }}>
+              {ETHICS_LIMITATIONS.map((eth, idx) => {
+                const isOpen = openEthicsIdx === idx;
                 return (
-                  <div key={qIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#0f172a', marginBottom: 10, display: 'flex', gap: 8 }}>
-                      <span style={{ color: '#6366f1' }}>Q{qIdx + 1}.</span> {question.q}
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                      {question.opts.map((opt, optIdx) => {
-                        let optStyle = {
-                          padding: '10px 14px',
-                          borderRadius: 8,
-                          fontSize: '0.88rem',
-                          border: '1px solid #cbd5e1',
-                          background: 'white',
-                          cursor: quizSubmitted ? 'default' : 'pointer',
-                          textAlign: 'left',
-                          transition: 'all 0.15s'
-                        };
-
-                        if (selected === optIdx) {
-                          optStyle.borderColor = '#6366f1';
-                          optStyle.background = '#eef2ff';
-                          optStyle.fontWeight = 700;
-                        }
-
-                        if (quizSubmitted) {
-                          if (optIdx === question.ans) {
-                            optStyle.borderColor = '#16a34a';
-                            optStyle.background = '#dcfce7';
-                            optStyle.color = '#14532d';
-                            optStyle.fontWeight = 700;
-                          } else if (selected === optIdx) {
-                            optStyle.borderColor = '#dc2626';
-                            optStyle.background = '#fee2e2';
-                            optStyle.color = '#991b1b';
-                          }
-                        }
-
-                        return (
-                          <button
-                            key={optIdx}
-                            disabled={quizSubmitted}
-                            onClick={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: optIdx }))}
-                            style={optStyle}
-                          >
-                            {opt}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {quizSubmitted && (
-                      <div style={{ marginTop: 10, background: '#f1f5f9', padding: '8px 12px', borderRadius: 8, fontSize: '0.82rem', color: '#334155' }}>
-                        <strong>Explanation:</strong> {question.explanation}
+                  <div key={eth.title} style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', background: '#ffffff' }}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenEthicsIdx(isOpen ? -1 : idx)}
+                      style={{ width: '100%', textAlign: 'left', border: 'none', background: isOpen ? '#fffbeb' : '#f8fafc', padding: '0.9rem 1.1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+                    >
+                      <strong style={{ color: '#0f172a', fontSize: '0.95rem' }}>{eth.title}</strong>
+                      {isOpen ? <ChevronUp size={18} color="#d97706" /> : <ChevronDown size={18} color="#64748b" />}
+                    </button>
+                    {isOpen && (
+                      <div style={{ padding: '0.9rem 1.1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.88rem', color: '#334155', lineHeight: 1.55 }}>
+                        <div style={{ marginBottom: '0.4rem' }}><strong>Why It Matters:</strong> {eth.risk}</div>
+                        <div style={{ color: '#065f46', fontWeight: 700 }}>Best Practice: {eth.rule}</div>
                       </div>
                     )}
                   </div>
@@ -1268,167 +999,482 @@ export default function CertGenAIAgenticDay1({ activeTab: propActiveTab = 'orien
               })}
             </div>
 
-            <div style={{ marginTop: '1.75rem', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-              {!quizSubmitted ? (
-                <button
-                  disabled={Object.keys(quizAnswers).length < QUIZ_QUESTIONS.length}
-                  onClick={() => setQuizSubmitted(true)}
-                  style={{
-                    background: Object.keys(quizAnswers).length === QUIZ_QUESTIONS.length ? '#2563eb' : '#94a3b8',
-                    color: 'white',
-                    padding: '0.75rem 1.5rem',
-                    borderRadius: 10,
-                    border: 'none',
-                    fontWeight: 800,
-                    cursor: Object.keys(quizAnswers).length === QUIZ_QUESTIONS.length ? 'pointer' : 'not-allowed'
-                  }}
-                >
-                  Submit Quiz Answers
-                </button>
-              ) : (
-                <button
-                  onClick={() => {
-                    setQuizAnswers({});
-                    setQuizSubmitted(false);
-                  }}
-                  style={{ background: '#f1f5f9', color: '#334155', padding: '0.65rem 1.25rem', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer' }}
-                >
-                  Retake Quiz
-                </button>
-              )}
+            <div style={IMPORTANT_NOTE_STYLE}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, marginBottom: '3px' }}>
+                <AlertTriangle size={16} color="#d97706" /> Important Classroom Safety Rule
+              </div>
+              Treat AI like a fast junior assistant: never paste Aadhaar/PAN/passwords/customer bank details into public tools, and verify dates, laws, and numbers before sending anything externally.
             </div>
-
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <button
-              onClick={() => handleTabChange('pythonready')}
-              style={{ background: '#f1f5f9', color: '#334155', padding: '0.75rem 1.25rem', borderRadius: 10, border: 'none', fontWeight: 700, cursor: 'pointer' }}
-            >
-              ← Back to Python Readiness
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn btn-outline" onClick={() => goSection('ai_ml_dl_genai_agentic')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ArrowLeft size={16} /> Back: Core Technologies
             </button>
-            <button
-              onClick={() => handleTabChange('assignment')}
-              style={{ background: '#0f172a', color: 'white', padding: '0.75rem 1.5rem', borderRadius: 10, border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}
-            >
-              Go to Day 1 Practical Assignment <ArrowRight size={16} />
+            <button className="btn btn-primary" onClick={() => completeAndNext('tools_applications', 'practical_session')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Complete &amp; Next: 2-Hour Practical Session <ArrowRight size={16} />
             </button>
           </div>
-
-        </motion.div>
+        </div>
       )}
 
-      {/* ========================================================= */}
-      {/* TAB 7: DAY 1 PRACTICAL ASSIGNMENT & TASKS */}
-      {/* ========================================================= */}
-      {activeTab === 'assignment' && (
-        <motion.div variants={containerVariants} initial="hidden" animate="show" exit="exit">
-
-          <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: '2rem', marginBottom: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10, marginBottom: '1.25rem' }}>
-              <div>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Award size={22} style={{ color: '#16a34a' }} /> Day 1 Practical Assignment &amp; Self-Reflection
-                </h2>
-                <p style={{ color: '#64748b', fontSize: '0.92rem', margin: '4px 0 0 0' }}>
-                  Take a few minutes to reflect on what you learned today, write your thoughts, and submit for instructor evaluation.
-                </p>
-              </div>
-              <span style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '4px 14px', borderRadius: 20, fontWeight: 700, fontSize: '0.82rem' }}>
-                4 Guided Questions
+      {/* SECTION 5: PRACTICAL SESSION (2 HOURS) */}
+      {activeTab === 'practical_session' && (
+        <div>
+          <div style={BOX_STYLE}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem' }}>
+              <SectionHeading
+                icon={Terminal}
+                title="Practical Session (2 Hours): Exploring and Comparing AI Assistants"
+                subtitle="Complete all 6 hands-on activities step-by-step using free ChatGPT, Gemini, Claude, or Perplexity."
+                color="#059669"
+              />
+              <span style={{ background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', padding: '5px 12px', borderRadius: '999px', fontWeight: 800, fontSize: '0.82rem' }}>
+                Activities Done: {doneActivities.length} / {PRACTICAL_ACTIVITIES.length}
               </span>
             </div>
 
-            {/* Practical Task Cards */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
+            <div style={{ display: 'grid', gap: '1.2rem' }}>
+              {PRACTICAL_ACTIVITIES.map((act) => {
+                const isDone = doneActivities.includes(act.id);
+                return (
+                  <div key={act.id} style={{ background: '#f8fafc', border: `1px solid ${isDone ? '#86efac' : '#cbd5e1'}`, borderLeft: `5px solid ${isDone ? '#10b981' : '#2563eb'}`, borderRadius: '14px', padding: '1.25rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.65rem' }}>
+                      <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#0f172a' }}>{act.title}</h3>
+                      <button
+                        type="button"
+                        onClick={() => toggleActivityDone(act.id)}
+                        style={{
+                          padding: '5px 12px',
+                          borderRadius: '8px',
+                          border: isDone ? '1px solid #10b981' : '1px solid #cbd5e1',
+                          background: isDone ? '#d1fae5' : '#ffffff',
+                          color: isDone ? '#065f46' : '#334155',
+                          fontSize: '0.78rem',
+                          fontWeight: 800,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px'
+                        }}
+                      >
+                        <CheckCircle size={14} color={isDone ? '#10b981' : '#64748b'} />
+                        {isDone ? 'Activity Done' : 'Mark Activity Done'}
+                      </button>
+                    </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ background: '#2563eb', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem' }}>1</span>
-                  Task 1: Identify Everyday AI in Your Life
-                </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6 }}>
-                  Name at least 2 AI tools or features you have seen or used (e.g. ChatGPT, Apple Siri, Netflix movie suggestions, Gmail spam filter, Google Lens). Based on what you learned today, explain whether each one is Traditional ML, Deep Learning, or Generative AI.
-                </p>
-              </div>
+                    <div style={{ fontSize: '0.88rem', color: '#334155', marginBottom: '0.35rem' }}>
+                      <strong>Objective:</strong> {act.objective}
+                    </div>
+                    <div style={{ fontSize: '0.86rem', color: '#475569', marginBottom: '0.75rem' }}>
+                      <strong>Required Tools:</strong> {act.tools}
+                    </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ background: '#2563eb', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem' }}>2</span>
-                  Task 2: Chatbot vs. Autonomous Agent
-                </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6 }}>
-                  In your own simple words, explain the difference between asking ChatGPT a question versus having an Agentic AI assistant (Hint: remember the Chef vs. Personal Butler analogy!).
-                </p>
-              </div>
+                    {/* Copyable Sample Prompt */}
+                    <div style={{ background: '#0f172a', color: '#e2e8f0', borderRadius: '10px', padding: '0.85rem 1rem', marginBottom: '0.85rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#93c5fd', textTransform: 'uppercase' }}>Sample Prompt to Copy</span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyPrompt(act.id, act.prompt)}
+                          style={{ background: 'rgba(255,255,255,0.12)', border: 'none', color: '#ffffff', borderRadius: '6px', padding: '3px 9px', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        >
+                          {copiedPromptId === act.id ? <Check size={13} color="#4ade80" /> : <Copy size={13} />}
+                          {copiedPromptId === act.id ? 'Copied' : 'Copy Prompt'}
+                        </button>
+                      </div>
+                      <div style={{ fontSize: '0.84rem', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{act.prompt}</div>
+                    </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ background: '#2563eb', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem' }}>3</span>
-                  Task 3: Your Dream AI Coworker
-                </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6 }}>
-                  Think of one boring, repetitive task in your daily life, college, or job (e.g., sorting invoices, organizing study notes, replying to standard emails). Describe how you would want an autonomous AI agent to do it for you.
-                </p>
-              </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.85rem', marginBottom: '0.75rem' }}>
+                      <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
+                        <strong style={{ fontSize: '0.85rem', color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Step-by-Step Procedure</strong>
+                        <ol style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.83rem', color: '#334155', lineHeight: 1.55 }}>
+                          {act.steps.map((st, idx) => <li key={idx}>{st}</li>)}
+                        </ol>
+                      </div>
+                      <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
+                        <strong style={{ fontSize: '0.85rem', color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Expected Output</strong>
+                        <p style={{ margin: 0, fontSize: '0.83rem', color: '#475569', lineHeight: 1.55 }}>{act.expectedOutput}</p>
+                      </div>
+                    </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '1.25rem' }}>
-                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ background: '#2563eb', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem' }}>4</span>
-                  Task 4: Your 60-Day Learning Commitment
-                </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6 }}>
-                  Write down your personal learning goal for this 60-day certification. What kind of AI project or career milestone are you aiming to achieve by the end of this course?
-                </p>
-              </div>
-
+                    <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '9px', padding: '0.65rem 0.9rem', fontSize: '0.84rem', color: '#1e3a8a', fontWeight: 600 }}>
+                      <strong>Student Task:</strong> {act.studentTask}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-
-            {/* Call to Action Banner to Submit on Assignment Page */}
-            <div style={{
-              background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-              border: '2px solid #86efac',
-              borderRadius: 14,
-              padding: '1.75rem',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '1rem'
-            }}>
-              <div>
-                <h3 style={{ margin: '0 0 0.35rem 0', color: '#14532d', fontSize: '1.15rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <CheckCircle size={20} color="#16a34a" /> Ready to Submit Your Day 1 Reflection?
-                </h3>
-                <p style={{ margin: 0, color: '#166534', fontSize: '0.9rem', maxWidth: 650, lineHeight: 1.5 }}>
-                  Submitting your reflection unlocks your Day 1 milestone and queues your submission in the Instructor Evaluation Panel for review.
-                </p>
-              </div>
-
-              <button
-                onClick={() => onNavigate && onNavigate('genai_agentic_m1', 'assignment')}
-                style={{
-                  background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
-                  color: 'white',
-                  border: 'none',
-                  padding: '0.85rem 1.75rem',
-                  borderRadius: 10,
-                  fontWeight: 800,
-                  fontSize: '0.95rem',
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 12px rgba(22, 163, 74, 0.3)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8
-                }}
-              >
-                Open Day 1 Submission Form <ArrowRight size={18} />
-              </button>
-            </div>
-
           </div>
 
-        </motion.div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn btn-outline" onClick={() => goSection('tools_applications')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ArrowLeft size={16} /> Back: Tools &amp; Ethics
+            </button>
+            <button className="btn btn-primary" onClick={() => completeAndNext('practical_session', 'assignment_interview')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Complete &amp; Next: Assignment &amp; Interview Prep <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* SECTION 6: ASSIGNMENT, INTERVIEW PREP (10) & GLOSSARY (15) */}
+      {activeTab === 'assignment_interview' && (
+        <div>
+          {/* Daily Assignment */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={PenTool}
+              title="Day 1 Daily Assignment"
+              subtitle="Includes 5 descriptive questions, 5 practical tasks, 1 real-world case study, and 1 individual homework activity."
+            />
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <h4 style={{ margin: '0 0 0.6rem 0', fontSize: '1rem', fontWeight: 800, color: '#1d4ed8' }}>Part A: 5 Descriptive Questions</h4>
+                <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.86rem', color: '#334155', lineHeight: 1.65 }}>
+                  {DAILY_ASSIGNMENT.descriptive.map((q, i) => <li key={i} style={{ marginBottom: '0.35rem' }}>{q}</li>)}
+                </ol>
+              </div>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <h4 style={{ margin: '0 0 0.6rem 0', fontSize: '1rem', fontWeight: 800, color: '#059669' }}>Part B: 5 Practical Tasks</h4>
+                <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.86rem', color: '#334155', lineHeight: 1.65 }}>
+                  {DAILY_ASSIGNMENT.practical.map((t, i) => <li key={i} style={{ marginBottom: '0.35rem' }}>{t}</li>)}
+                </ol>
+              </div>
+            </div>
+
+            {/* Real-World Case Study */}
+            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '1.1rem', marginBottom: '1rem' }}>
+              <h4 style={{ margin: '0 0 0.4rem 0', fontSize: '1rem', fontWeight: 800, color: '#1e3a8a' }}>
+                Part C: {DAILY_ASSIGNMENT.caseStudy.title}
+              </h4>
+              <p style={{ margin: '0 0 0.6rem 0', fontSize: '0.88rem', color: '#1e40af', lineHeight: 1.55 }}>
+                {DAILY_ASSIGNMENT.caseStudy.scenario}
+              </p>
+              <div style={{ fontSize: '0.85rem', color: '#0f172a', display: 'grid', gap: '0.25rem', fontWeight: 600 }}>
+                {DAILY_ASSIGNMENT.caseStudy.questions.map((cq) => <div key={cq}>{cq}</div>)}
+              </div>
+            </div>
+
+            {/* Individual Homework Activity */}
+            <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem' }}>
+              <strong style={{ color: '#166534', display: 'block', marginBottom: '0.3rem' }}>Part D: Individual Homework Activity</strong>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: '#14532d', lineHeight: 1.55 }}>{DAILY_ASSIGNMENT.homework}</p>
+            </div>
+
+            {/* Assignment Submission Form (Uses existing student task API + storage) */}
+            <form onSubmit={handleAssignmentSubmit} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '12px', padding: '1.1rem' }}>
+              <h4 style={{ margin: '0 0 0.6rem 0', fontSize: '0.98rem', fontWeight: 800, color: '#0f172a' }}>
+                Submit Day 1 Assignment Notes
+              </h4>
+              <input
+                type="text"
+                placeholder="Optional: Google Doc / Drive link to your answers"
+                value={assignmentUrl}
+                onChange={(e) => setAssignmentUrl(e.target.value)}
+                style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', marginBottom: '0.6rem', fontSize: '0.88rem' }}
+              />
+              <textarea
+                rows={3}
+                placeholder="Type your answers to Parts A–D or key practical findings here..."
+                value={assignmentNotes}
+                onChange={(e) => setAssignmentNotes(e.target.value)}
+                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', marginBottom: '0.75rem', fontSize: '0.88rem', fontFamily: 'inherit' }}
+              />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: assignmentStatus.startsWith('error:') ? '#dc2626' : '#059669' }}>
+                  {assignmentStatus ? assignmentStatus.split(':').slice(1).join(':') : ''}
+                </div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {onSubmitTask && (
+                    <button type="button" className="btn btn-outline" onClick={onSubmitTask}>
+                      Open Quick Modal
+                    </button>
+                  )}
+                  <button type="submit" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <Send size={15} /> Save &amp; Submit Assignment
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          {/* 8. Interview Preparation (10 Expandable Q&A Cards) */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={HelpCircle}
+              title="Interview Preparation: 10 Beginner Questions & Simple Answers"
+              subtitle="Click any question to practice your answer and compare it with our clear spoken response."
+            />
+            <div style={{ display: 'grid', gap: '0.6rem' }}>
+              {INTERVIEW_QA.map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', background: '#ffffff' }}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                      style={{ width: '100%', textAlign: 'left', border: 'none', background: isOpen ? '#eff6ff' : '#f8fafc', padding: '0.85rem 1.05rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
+                    >
+                      <strong style={{ fontSize: '0.92rem', color: '#0f172a' }}>Q{idx + 1}. {item.q}</strong>
+                      {isOpen ? <ChevronUp size={17} color="#2563eb" /> : <ChevronDown size={17} color="#64748b" />}
+                    </button>
+                    {isOpen && (
+                      <div style={{ padding: '0.85rem 1.05rem', borderTop: '1px solid #e2e8f0', fontSize: '0.88rem', color: '#334155', lineHeight: 1.6 }}>
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 9. AI Glossary (15 Terms) */}
+          <div style={BOX_STYLE}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem' }}>
+              <SectionHeading
+                icon={BookOpen}
+                title="AI Glossary: 15 Key Terms in Simple Words"
+                subtitle="Quick revision dictionary for every term introduced on Day 1."
+              />
+              <div style={{ position: 'relative', minWidth: '220px' }}>
+                <Search size={15} color="#64748b" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
+                <input
+                  type="text"
+                  placeholder="Filter glossary..."
+                  value={glossaryFilter}
+                  onChange={(e) => setGlossaryFilter(e.target.value)}
+                  style={{ width: '100%', padding: '0.45rem 0.75rem 0.45rem 2rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
+                />
+              </div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.75rem' }}>
+              {AI_GLOSSARY.filter(g =>
+                `${g.term} ${g.def}`.toLowerCase().includes(glossaryFilter.trim().toLowerCase())
+              ).map((g) => (
+                <div key={g.term} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.85rem' }}>
+                  <strong style={{ color: '#1d4ed8', fontSize: '0.88rem', display: 'block', marginBottom: '3px' }}>{g.term}</strong>
+                  <span style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>{g.def}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn btn-outline" onClick={() => goSection('practical_session')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ArrowLeft size={16} /> Back: Practical Session
+            </button>
+            <button className="btn btn-primary" onClick={() => completeAndNext('assignment_interview', 'quiz_summary')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Complete &amp; Next: 20-MCQ Quiz &amp; Summary <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* SECTION 7: INTERACTIVE 20-MCQ QUIZ & DAY 1 SUMMARY */}
+      {activeTab === 'quiz_summary' && (
+        <div>
+          {/* 7. Interactive MCQ Quiz (20 Questions) */}
+          <div style={BOX_STYLE}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '1rem' }}>
+              <SectionHeading
+                icon={CheckCircle}
+                title="Day 1 Knowledge Check: 20 Interactive MCQs"
+                subtitle="Select your answer for all 20 questions, then click Submit Quiz to view your score and review explanations."
+                color="#2563eb"
+              />
+              {quizSubmitted ? (
+                <div style={{ background: quizPercent >= 70 ? '#dcfce7' : '#fef3c7', color: quizPercent >= 70 ? '#166534' : '#92400e', border: `1px solid ${quizPercent >= 70 ? '#86efac' : '#fde68a'}`, padding: '0.55rem 1rem', borderRadius: '10px', fontWeight: 900, fontSize: '0.95rem' }}>
+                  Score: {quizScore} / {DAY1_MCQS.length} ({quizPercent}%)
+                </div>
+              ) : (
+                <div style={{ background: '#f1f5f9', color: '#334155', padding: '0.5rem 0.95rem', borderRadius: '10px', fontWeight: 700, fontSize: '0.84rem' }}>
+                  Answered: {answeredCount} / {DAY1_MCQS.length}
+                </div>
+              )}
+            </div>
+
+            {quizSubmitted && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '0.75rem 1rem', marginBottom: '1.1rem' }}>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setReviewFilter('all')}
+                    style={{ padding: '4px 11px', borderRadius: '7px', border: reviewFilter === 'all' ? '1.5px solid #2563eb' : '1px solid #cbd5e1', background: reviewFilter === 'all' ? '#eff6ff' : '#ffffff', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}
+                  >
+                    All Questions (20)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setReviewFilter('incorrect')}
+                    style={{ padding: '4px 11px', borderRadius: '7px', border: reviewFilter === 'incorrect' ? '1.5px solid #dc2626' : '1px solid #cbd5e1', background: reviewFilter === 'incorrect' ? '#fee2e2' : '#ffffff', color: '#991b1b', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}
+                  >
+                    Review Incorrect Only ({DAY1_MCQS.length - quizScore})
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuizAnswers({});
+                    setQuizSubmitted(false);
+                    setReviewFilter('all');
+                  }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#0f172a', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '5px 12px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  <RotateCcw size={14} /> Retry Quiz
+                </button>
+              </div>
+            )}
+
+            <div style={{ display: 'grid', gap: '1rem' }}>
+              {DAY1_MCQS.map((item, qIdx) => {
+                const picked = quizAnswers[qIdx];
+                const isWrong = quizSubmitted && picked !== item.ans;
+                if (quizSubmitted && reviewFilter === 'incorrect' && !isWrong) return null;
+
+                return (
+                  <div key={qIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem 1.15rem' }}>
+                    <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.93rem', marginBottom: '0.65rem' }}>
+                      {qIdx + 1}. {item.q}
+                    </div>
+                    <div style={{ display: 'grid', gap: '0.45rem' }}>
+                      {item.opts.map((opt, oIdx) => {
+                        const isSel = picked === oIdx;
+                        let bg = '#ffffff';
+                        let br = '#cbd5e1';
+                        let col = '#0f172a';
+                        if (quizSubmitted) {
+                          if (oIdx === item.ans) {
+                            bg = '#dcfce7';
+                            br = '#16a34a';
+                            col = '#14532d';
+                          } else if (isSel) {
+                            bg = '#fee2e2';
+                            br = '#dc2626';
+                            col = '#991b1b';
+                          }
+                        } else if (isSel) {
+                          bg = '#eff6ff';
+                          br = '#2563eb';
+                          col = '#1d4ed8';
+                        }
+
+                        return (
+                          <button
+                            key={oIdx}
+                            type="button"
+                            disabled={quizSubmitted}
+                            onClick={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: oIdx }))}
+                            style={{
+                              textAlign: 'left',
+                              padding: '0.55rem 0.85rem',
+                              borderRadius: '8px',
+                              border: `1.5px solid ${br}`,
+                              background: bg,
+                              color: col,
+                              fontSize: '0.86rem',
+                              fontWeight: isSel || (quizSubmitted && oIdx === item.ans) ? 700 : 500,
+                              cursor: quizSubmitted ? 'default' : 'pointer'
+                            }}
+                          >
+                            {String.fromCharCode(65 + oIdx)}. {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {quizSubmitted && (
+                      <div style={{ marginTop: '0.65rem', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.55rem 0.8rem', fontSize: '0.83rem', color: '#334155', lineHeight: 1.5 }}>
+                        <strong style={{ color: picked === item.ans ? '#15803d' : '#b91c1c' }}>
+                          {picked === item.ans ? 'Correct' : `Incorrect (Correct Option: ${String.fromCharCode(65 + item.ans)})`} —
+                        </strong>{' '}
+                        {item.exp}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {!quizSubmitted && (
+              <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                {answeredCount < DAY1_MCQS.length && (
+                  <span style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>
+                    Please answer remaining {DAY1_MCQS.length - answeredCount} question(s) to submit.
+                  </span>
+                )}
+                <button
+                  type="button"
+                  disabled={answeredCount < DAY1_MCQS.length}
+                  onClick={handleQuizSubmit}
+                  className="btn btn-primary"
+                  style={{ opacity: answeredCount < DAY1_MCQS.length ? 0.55 : 1, cursor: answeredCount < DAY1_MCQS.length ? 'not-allowed' : 'pointer' }}
+                >
+                  Submit Quiz ({answeredCount}/{DAY1_MCQS.length})
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* 10. Day 1 Summary */}
+          <div style={BOX_STYLE}>
+            <SectionHeading
+              icon={Lightbulb}
+              title="Day 1 Summary & Quick Revision Notes"
+              subtitle="Review everything accomplished across today’s 1-hour theory and 2-hour practical training."
+              color="#059669"
+            />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.4rem' }}>Key Takeaways</strong>
+                <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.84rem', color: '#334155', lineHeight: 1.55 }}>
+                  {DAY1_SUMMARY.takeaways.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </div>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.4rem' }}>Learning Outcomes Achieved</strong>
+                <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.84rem', color: '#334155', lineHeight: 1.55 }}>
+                  {DAY1_SUMMARY.outcomes.map((o) => <li key={o}>{o}</li>)}
+                </ul>
+              </div>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.4rem' }}>Skills Acquired</strong>
+                <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.84rem', color: '#334155', lineHeight: 1.55 }}>
+                  {DAY1_SUMMARY.skills.map((s) => <li key={s}>{s}</li>)}
+                </ul>
+              </div>
+              <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '1rem' }}>
+                <strong style={{ color: '#166534', display: 'block', marginBottom: '0.4rem' }}>Practical Activities Covered</strong>
+                <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.84rem', color: '#14532d', lineHeight: 1.55 }}>
+                  {DAY1_SUMMARY.practicalCompleted.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+              </div>
+            </div>
+
+            <div style={HIGHLIGHT_DEF_STYLE}>
+              <strong>Quick Revision Notes:</strong>
+              <ul style={{ margin: '0.4rem 0 0 0', paddingLeft: '1.2rem', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                {DAY1_SUMMARY.revisionNotes.map((r) => <li key={r}>{r}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <button className="btn btn-outline" onClick={() => goSection('assignment_interview')} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <ArrowLeft size={16} /> Back: Assignment &amp; Interview Prep
+            </button>
+            <button
+              className="btn btn-primary"
+              onClick={() => markSectionDone('quiz_summary', true)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: isSectionCompleted('quiz_summary') ? '#059669' : undefined }}
+            >
+              <CheckCircle size={16} /> {isSectionCompleted('quiz_summary') ? 'Day 1 Summary Completed' : 'Mark Day 1 Completed'}
+            </button>
+          </div>
+        </div>
       )}
 
     </div>

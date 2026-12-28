@@ -1121,7 +1121,15 @@ function App() {
                 {activeNode.moduleId === 'python_ai_module' && <AIPowerTools activeTab={activeNode.tabId} onNavigate={handleNavClick} course="python" />}
                 {/* 🎓 Certification in Generative AI & Agentic AI (60 Days Course) */}
                 {activeNode.moduleId === 'genai_agentic_m1' && (
-                  <CertGenAIAgenticDay1 activeTab={activeNode.tabId || 'orientation'} onNavigate={handleNavClick} openAITutor={openAITutor} />
+                  <CertGenAIAgenticDay1
+                    activeTab={activeNode.tabId || 'orientation'}
+                    onNavigate={handleNavClick}
+                    openAITutor={openAITutor}
+                    completedLessons={completedLessons}
+                    onToggleComplete={toggleLessonCompletion}
+                    session={session}
+                    onSubmitTask={() => setShowTaskModal(true)}
+                  />
                 )}
                 {activeNode.moduleId === 'genai_module1' && activeNode.tabId === 'day1' && <GenAIDay1 activeTab="intro" onNavigate={handleNavClick} openAITutor={openAITutor} />}
                 {activeNode.moduleId === 'genai_module1' && activeNode.tabId === 'day2' && <GenAIDay2 activeTab="intro" onNavigate={handleNavClick} openAITutor={openAITutor} />}
