@@ -286,40 +286,8 @@ export default function CertGenAIAgenticDay1({
           </span>
         </div>
 
-        <div style={{ height: '7px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden', marginBottom: '0.85rem' }}>
+        <div style={{ height: '7px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden' }}>
           <div style={{ width: `${day1Percent}%`, height: '100%', background: '#10b981', transition: 'width 0.25s ease' }} />
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-          {DAY1_SECTIONS.map((sec) => {
-            const isCurr = activeTab === sec.id;
-            const isDone = isSectionCompleted(sec.id);
-            return (
-              <button
-                key={sec.id}
-                type="button"
-                onClick={() => goSection(sec.id)}
-                style={{
-                  flex: '1 1 120px',
-                  padding: '0.45rem 0.65rem',
-                  borderRadius: '9px',
-                  border: isCurr ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
-                  background: isCurr ? '#eff6ff' : isDone ? '#f0fdf4' : '#f8fafc',
-                  color: isCurr ? '#1d4ed8' : isDone ? '#065f46' : '#475569',
-                  fontSize: '0.79rem',
-                  fontWeight: isCurr ? 800 : 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '5px'
-                }}
-              >
-                {isDone && <CheckCircle size={13} color="#10b981" />}
-                <span>{sec.num}. {sec.short}</span>
-              </button>
-            );
-          })}
         </div>
       </div>
 
