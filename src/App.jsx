@@ -272,6 +272,7 @@ const SpokoReasoningLevel3Day20 = lazy(() => import('./pages/spoko/SpokoReasonin
 const SpokoReasoningLevel3Day21 = lazy(() => import('./pages/spoko/SpokoReasoningLevel3Day21'));
 import { htmlCourseData, sqlCourseData, summerSqlCourseData, daSqlCourseData, powerBiCourseData, agenticAiCourseData, inductionCourseData, pythonFullStackCourseData, pythonCourseData, pythonDaCourseData, generativeAiCourseData, genaiAgenticAiCourseData, reactCourseData, gitCourseData, jsonCourseData, djangoCourseData, devopsCourseData, statsCourseData, numpyCourseData, coreJsCourseData, pandasCourseData, matplotlibCourseData, seabornCourseData, tallyCourseData, webDesignCourseData, spokoStoryCourseData, spokoProCourseData, spokoHrCourseData, spokoReasoningCourseData } from './courseData';
 const CertGenAIAgenticDay1 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay1'));
+const CertGenAIAgenticDay2 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay2'));
 const BeforeTallyModule = lazy(() => import('./pages/tally/BeforeTallyModule'));
 const TallyCourseDay = lazy(() => import('./pages/tally/TallyCourseDay'));
 const AssignmentSubmissionPage = lazy(() => import('./components/AssignmentSubmissionPage'));
@@ -1123,6 +1124,17 @@ function App() {
                 {activeNode.moduleId === 'genai_agentic_m1' && (
                   <CertGenAIAgenticDay1
                     activeTab={activeNode.tabId || 'orientation'}
+                    onNavigate={handleNavClick}
+                    openAITutor={openAITutor}
+                    completedLessons={completedLessons}
+                    onToggleComplete={toggleLessonCompletion}
+                    session={session}
+                    onSubmitTask={() => setShowTaskModal(true)}
+                  />
+                )}
+                {activeNode.moduleId === 'genai_agentic_m2' && (
+                  <CertGenAIAgenticDay2
+                    activeTab={activeNode.tabId || 'd2_intro'}
                     onNavigate={handleNavClick}
                     openAITutor={openAITutor}
                     completedLessons={completedLessons}

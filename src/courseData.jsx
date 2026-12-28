@@ -1441,6 +1441,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'assignment_interview', label: '6. Assignment & Interview Prep', icon: <PenTool size={18} /> },
       { id: 'quiz_summary', label: '7. MCQ Quiz & Day 1 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m2',
+    title: 'Day 2 — AI Tools, Applications, Limitations, Risks & Ethics',
+    items: [
+      { id: 'd2_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd2_tools', label: '2. AI Tools & Categories', icon: <Cpu size={18} /> },
+      { id: 'd2_industries_automation', label: '3. Industry Apps & Business Automation', icon: <Briefcase size={18} /> },
+      { id: 'd2_risks_ethics', label: '4. AI Limitations, Risks & Ethics', icon: <Shield size={18} /> },
+      { id: 'd2_practical', label: '5. Practical Activities', icon: <Terminal size={18} /> },
+      { id: 'd2_project_assignment', label: '6. Mini Project & Assignment', icon: <PenTool size={18} /> },
+      { id: 'd2_quiz_summary', label: '7. MCQ Quiz & Day 2 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
