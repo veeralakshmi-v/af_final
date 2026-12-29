@@ -280,6 +280,7 @@ const CertGenAIAgenticDay6 = lazy(() => import('./pages/cert-genai-agentic/CertG
 const CertGenAIAgenticDay7 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay7'));
 const CertGenAIAgenticDay8 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay8'));
 const CertGenAIAgenticDay9 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay9'));
+const CertGenAIAgenticDay10 = lazy(() => import('./pages/cert-genai-agentic/CertGenAIAgenticDay10'));
 const BeforeTallyModule = lazy(() => import('./pages/tally/BeforeTallyModule'));
 const TallyCourseDay = lazy(() => import('./pages/tally/TallyCourseDay'));
 const AssignmentSubmissionPage = lazy(() => import('./components/AssignmentSubmissionPage'));
@@ -1219,6 +1220,17 @@ function App() {
                 {activeNode.moduleId === 'genai_agentic_m9' && (
                   <CertGenAIAgenticDay9
                     activeTab={activeNode.tabId || 'd9_intro'}
+                    onNavigate={handleNavClick}
+                    openAITutor={openAITutor}
+                    completedLessons={completedLessons}
+                    onToggleComplete={toggleLessonCompletion}
+                    session={session}
+                    onSubmitTask={() => setShowTaskModal(true)}
+                  />
+                )}
+                {activeNode.moduleId === 'genai_agentic_m10' && (
+                  <CertGenAIAgenticDay10
+                    activeTab={activeNode.tabId || 'd10_intro'}
                     onNavigate={handleNavClick}
                     openAITutor={openAITutor}
                     completedLessons={completedLessons}

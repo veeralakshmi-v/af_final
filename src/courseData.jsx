@@ -1545,6 +1545,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd9_assignment', label: '6. Day 9 Assignment & Assessment', icon: <PenTool size={18} /> },
       { id: 'd9_quiz_summary', label: '7. MCQ Quiz & Day 9 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m10',
+    title: 'Day 10 — Python OOP (Classes & Four Pillars)',
+    items: [
+      { id: 'd10_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd10_classes_methods', label: '2. Classes, Objects & Methods', icon: <Box size={18} /> },
+      { id: 'd10_four_pillars', label: '3. Four Pillars of OOP', icon: <Layers size={18} /> },
+      { id: 'd10_practice_sandbox', label: '4. OOP Sandbox & 13 Exercises', icon: <Code size={18} /> },
+      { id: 'd10_project', label: '5. Practical Project: AI Assistant Class', icon: <Bot size={18} /> },
+      { id: 'd10_assignment', label: '6. Day 10 Assignment & Assessment', icon: <PenTool size={18} /> },
+      { id: 'd10_quiz_summary', label: '7. MCQ Quiz & Day 10 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
