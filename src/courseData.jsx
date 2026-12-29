@@ -1454,6 +1454,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd2_project_assignment', label: '6. Mini Project & Assignment', icon: <PenTool size={18} /> },
       { id: 'd2_quiz_summary', label: '7. MCQ Quiz & Day 2 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m3',
+    title: 'Day 3 — Python Fundamentals: Setup, Variables & Data Types',
+    items: [
+      { id: 'd3_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd3_python_setup', label: '2. Python Fundamentals & Environment Setup', icon: <Settings size={18} /> },
+      { id: 'd3_vars_types_input', label: '3. Variables, Data Types & User Input', icon: <Code size={18} /> },
+      { id: 'd3_code_practice', label: '4. Code Examples & Practice', icon: <Cpu size={18} /> },
+      { id: 'd3_practicals', label: '5. Practical Activities', icon: <Terminal size={18} /> },
+      { id: 'd3_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
+      { id: 'd3_quiz_summary', label: '7. MCQ Quiz & Day 3 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
