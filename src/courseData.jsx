@@ -1480,6 +1480,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd4_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
       { id: 'd4_quiz_summary', label: '7. MCQ Quiz & Day 4 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m5',
+    title: 'Day 5 — Python Loops & Iterative Programming',
+    items: [
+      { id: 'd5_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd5_for_range', label: '2. For Loop & range() Function', icon: <Code size={18} /> },
+      { id: 'd5_while_control', label: '3. While Loop & Loop Control Statements', icon: <RefreshCw size={18} /> },
+      { id: 'd5_nested_iterative', label: '4. Nested Loops & Iterative Programming', icon: <Layers size={18} /> },
+      { id: 'd5_practicals', label: '5. Practical Activities', icon: <Terminal size={18} /> },
+      { id: 'd5_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
+      { id: 'd5_quiz_summary', label: '7. MCQ Quiz & Day 5 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
