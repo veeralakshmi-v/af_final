@@ -1558,6 +1558,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd10_assignment', label: '6. Day 10 Assignment & Assessment', icon: <PenTool size={18} /> },
       { id: 'd10_quiz_summary', label: '7. MCQ Quiz & Day 10 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m11',
+    title: 'Day 11 — APIs, JSON & Environment Variables',
+    items: [
+      { id: 'd11_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd11_http_json', label: '2. APIs, HTTP Methods, Status & JSON', icon: <Globe size={18} /> },
+      { id: 'd11_requests_env_ai', label: '3. Requests, Errors, .env & AI APIs', icon: <Key size={18} /> },
+      { id: 'd11_practice_sandbox', label: '4. API & JSON Sandbox + 13 Exercises', icon: <Code size={18} /> },
+      { id: 'd11_project', label: '5. Practical Project: Smart Weather System', icon: <Cpu size={18} /> },
+      { id: 'd11_assignment', label: '6. Day 11 Assignment & Assessment', icon: <PenTool size={18} /> },
+      { id: 'd11_quiz_summary', label: '7. MCQ Quiz & Day 11 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
