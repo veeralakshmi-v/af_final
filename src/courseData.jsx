@@ -1532,6 +1532,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd8_assignment', label: '6. Day 8 Assignment & Assessment', icon: <PenTool size={18} /> },
       { id: 'd8_quiz_summary', label: '7. MCQ Quiz & Day 8 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m9',
+    title: 'Day 9 — Python Functions',
+    items: [
+      { id: 'd9_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd9_functions_core', label: '2. Functions, Parameters & Return Values', icon: <Zap size={18} /> },
+      { id: 'd9_scope_lambda_builtins', label: '3. Variable Scope, Lambda & Built-ins', icon: <Sliders size={18} /> },
+      { id: 'd9_practice_sandbox', label: '4. Interactive Sandbox & 13 Exercises', icon: <Code size={18} /> },
+      { id: 'd9_project', label: '5. Practical Project: Calculator & Billing', icon: <Cpu size={18} /> },
+      { id: 'd9_assignment', label: '6. Day 9 Assignment & Assessment', icon: <PenTool size={18} /> },
+      { id: 'd9_quiz_summary', label: '7. MCQ Quiz & Day 9 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
