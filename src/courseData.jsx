@@ -1571,6 +1571,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd11_assignment', label: '6. Day 11 Assignment & Assessment', icon: <PenTool size={18} /> },
       { id: 'd11_quiz_summary', label: '7. MCQ Quiz & Day 11 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m12',
+    title: 'Day 12 — Generative AI & Large Language Models',
+    items: [
+      { id: 'd12_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd12_genai_llms', label: '2. AI/ML/DL/GenAI, LLMs & Models', icon: <Brain size={18} /> },
+      { id: 'd12_tokens_embeddings_params', label: '3. Tokens, Embeddings, Context & Safety', icon: <Sliders size={18} /> },
+      { id: 'd12_practice_sandbox', label: '4. Token/LLM Sandbox & 13 Exercises', icon: <Code size={18} /> },
+      { id: 'd12_project', label: '5. Practical Project: Content Generator', icon: <Sparkles size={18} /> },
+      { id: 'd12_assignment', label: '6. Day 12 Assignment & Assessment', icon: <PenTool size={18} /> },
+      { id: 'd12_quiz_summary', label: '7. MCQ Quiz & Day 12 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
