@@ -2,7 +2,7 @@ export const DAY4_SECTIONS = [
   { id: 'd4_intro', num: 1, title: '1. Introduction & Learning Objectives', short: 'Intro & Objectives' },
   { id: 'd4_arith_assign', num: 2, title: '2. Arithmetic & Assignment Operators', short: 'Arithmetic & Assignment' },
   { id: 'd4_comp_logic_other', num: 3, title: '3. Comparison, Logical & Other Operators', short: 'Logic & Precedence' },
-  { id: 'd4_conditionals', num: 4, title: '4. Conditional Statements & Decision Making', short: 'If / Elif / Else' },
+  { id: 'd4_conditionals', num: 4, title: '4. Conditional Statements', short: 'If / Elif / Else' },
   { id: 'd4_practicals', num: 5, title: '5. Practical Activities', short: '120-Min Practicals' },
   { id: 'd4_assignment_project', num: 6, title: '6. Assignment & Mini Project', short: 'Project, Tasks & Q&A' },
   { id: 'd4_quiz_summary', num: 7, title: '7. MCQ Quiz & Day 4 Summary', short: '20-MCQ Quiz & Summary' }

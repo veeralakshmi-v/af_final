@@ -117,18 +117,18 @@ export default function Sidebar({ courseStructure, activeNode, onNavClick, onBac
                               courseStructure?.[0]?.id?.includes('genai_agentic') ? 'Generative & Agentic AI Certification' :
                                 courseStructure?.[0]?.id?.includes('agentic') ? 'Agentic AI Development' :
                                   courseStructure?.[0]?.id?.includes('genai') ? 'Generative AI' :
-                                  courseStructure?.[0]?.id?.includes('core_js') ? 'Vanilla JS' :
-                                    courseStructure?.[0]?.id?.includes('react') ? 'AI powered React JS' :
-                                      courseStructure?.[0]?.id?.includes('js') ? 'AI-Powered JavaScript' :
-                                        courseStructure?.[0]?.id?.includes('git') ? 'Git & GitHub' :
-                                          courseStructure?.[0]?.id?.includes('json') ? 'JSON Essentials' :
-                                            courseStructure?.[0]?.id?.includes('django') ? 'Django Framework' :
-                                              courseStructure?.[0]?.id?.includes('devops') ? 'DevOps Framework' :
-                                                courseStructure?.[0]?.id?.includes('pandas') ? 'Pandas for Data Science' :
-                                                  courseStructure?.[0]?.id?.includes('matplotlib') ? 'Matplotlib for Data Science' :
-                                                    courseStructure?.[0]?.id?.includes('seaborn') ? 'Seaborn for Data Science' :
-                                                      courseStructure?.[0]?.id?.includes('tally') ? 'AI powered Tally' :
-                                                        'HTML, CSS & Bootstrap'}
+                                    courseStructure?.[0]?.id?.includes('core_js') ? 'Vanilla JS' :
+                                      courseStructure?.[0]?.id?.includes('react') ? 'AI powered React JS' :
+                                        courseStructure?.[0]?.id?.includes('js') ? 'AI-Powered JavaScript' :
+                                          courseStructure?.[0]?.id?.includes('git') ? 'Git & GitHub' :
+                                            courseStructure?.[0]?.id?.includes('json') ? 'JSON Essentials' :
+                                              courseStructure?.[0]?.id?.includes('django') ? 'Django Framework' :
+                                                courseStructure?.[0]?.id?.includes('devops') ? 'DevOps Framework' :
+                                                  courseStructure?.[0]?.id?.includes('pandas') ? 'Pandas for Data Science' :
+                                                    courseStructure?.[0]?.id?.includes('matplotlib') ? 'Matplotlib for Data Science' :
+                                                      courseStructure?.[0]?.id?.includes('seaborn') ? 'Seaborn for Data Science' :
+                                                        courseStructure?.[0]?.id?.includes('tally') ? 'AI powered Tally' :
+                                                          'HTML, CSS & Bootstrap'}
         </h2>
       </div>
 
@@ -159,8 +159,8 @@ export default function Sidebar({ courseStructure, activeNode, onNavClick, onBac
                   background: module.levelHeader.includes('Level 3')
                     ? 'linear-gradient(135deg, #fdf4ff 0%, #ede9fe 100%)'
                     : module.levelHeader.includes('Level 2') || module.levelHeader.includes('Before Tally')
-                    ? 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)'
-                    : 'linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%)',
+                      ? 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)'
+                      : 'linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%)',
                   border: `1.5px solid ${module.levelHeader.includes('Level 3') ? '#d8b4fe' : (module.levelHeader.includes('Level 2') || module.levelHeader.includes('Before Tally')) ? '#6ee7b7' : '#c7d2fe'}`,
                   borderRadius: '10px',
                   display: 'flex',
@@ -183,100 +183,100 @@ export default function Sidebar({ courseStructure, activeNode, onNavClick, onBac
               )}
               <div style={{ marginBottom: '0.5rem' }}>
                 {/* Accordion Header */}
-              <div
-                onClick={() => {
-                  toggleModule(module.id);
-                  if (isSingleItem && !isLocked && typeof onNavClick === 'function') {
-                    onNavClick(module.id, module.items[0].id);
-                  }
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.75rem 1.5rem',
-                  cursor: 'pointer',
-                  fontWeight: isModuleActive ? '800' : '700',
-                  color: isLocked ? '#94a3b8' : isModuleActive ? '#1d4ed8' : '#1e293b',
-                  backgroundColor: isModuleActive && isSingleItem ? 'rgba(37, 99, 235, 0.08)' : 'transparent',
-                  borderLeft: isModuleActive && isSingleItem ? '3px solid #2563eb' : '3px solid transparent',
-                  fontSize: '1.02rem',
-                  userSelect: 'none',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                {!isSingleItem && (isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />)}
-                {isSingleItem && (module.items[0]?.icon || <ChevronRight size={18} />)}
-                <span style={{ flex: 1 }}>{module.title}</span>
-                {isLocked && <Lock size={15} color="#ea580c" title="Previous Day Assignment/Completion Required" />}
-              </div>
+                <div
+                  onClick={() => {
+                    toggleModule(module.id);
+                    if (isSingleItem && !isLocked && typeof onNavClick === 'function') {
+                      onNavClick(module.id, module.items[0].id);
+                    }
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.75rem 1.5rem',
+                    cursor: 'pointer',
+                    fontWeight: isModuleActive ? '800' : '700',
+                    color: isLocked ? '#94a3b8' : isModuleActive ? '#1d4ed8' : '#1e293b',
+                    backgroundColor: isModuleActive && isSingleItem ? 'rgba(37, 99, 235, 0.08)' : 'transparent',
+                    borderLeft: isModuleActive && isSingleItem ? '3px solid #2563eb' : '3px solid transparent',
+                    fontSize: '1.02rem',
+                    userSelect: 'none',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  {!isSingleItem && (isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />)}
+                  {isSingleItem && (module.items[0]?.icon || <ChevronRight size={18} />)}
+                  <span style={{ flex: 1 }}>{module.title}</span>
+                  {isLocked && <Lock size={15} color="#ea580c" title="Previous Day Assignment/Completion Required" />}
+                </div>
 
-              {/* Accordion Content */}
-              <AnimatePresence initial={false}>
-                {isExpanded && !isSingleItem && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    style={{ overflow: 'hidden' }}
-                  >
-                    <div style={{ padding: '0.5rem 0' }}>
-                      {module.items.map((item) => {
-                        const isActive = activeNode?.moduleId === module.id && activeNode?.tabId === item.id;
-                        const itemKey = `${activeCourse}:${module.id}:${item.id}`;
-                        const isCompleted = completedLessons.includes(itemKey) ||
-                          completedLessons.includes(`${module.id}:${item.id}`) ||
-                          completedLessons.includes(item.id) ||
-                          completedLessons.some(c => typeof c === 'string' && (c === item.id || c.endsWith(`:${item.id}`)));
+                {/* Accordion Content */}
+                <AnimatePresence initial={false}>
+                  {isExpanded && !isSingleItem && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <div style={{ padding: '0.5rem 0' }}>
+                        {module.items.map((item) => {
+                          const isActive = activeNode?.moduleId === module.id && activeNode?.tabId === item.id;
+                          const itemKey = `${activeCourse}:${module.id}:${item.id}`;
+                          const isCompleted = completedLessons.includes(itemKey) ||
+                            completedLessons.includes(`${module.id}:${item.id}`) ||
+                            completedLessons.includes(item.id) ||
+                            completedLessons.some(c => typeof c === 'string' && (c === item.id || c.endsWith(`:${item.id}`)));
 
-                        return (
-                          <div
-                            key={item.id}
-                            onClick={() => onNavClick(module.id, item.id)}
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '0.75rem',
-                              padding: '0.6rem 1.5rem 0.6rem 3rem',
-                              cursor: 'pointer',
-                              backgroundColor: isActive ? 'rgba(37, 99, 235, 0.08)' : 'transparent',
-                              borderLeft: isActive ? '3px solid #2563eb' : '3px solid transparent',
-                              transition: 'all 0.2s ease',
-                              color: isLocked ? '#94a3b8' : isActive ? '#1d4ed8' : '#475569',
-                              opacity: isLocked ? 0.7 : 1
-                            }}
-                          >
-                            <div style={{
-                              color: isLocked ? '#94a3b8' : isActive ? '#2563eb' : '#64748b',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center'
-                            }}>
-                              {isLocked ? <Lock size={16} color="#ea580c" /> : item.icon}
+                          return (
+                            <div
+                              key={item.id}
+                              onClick={() => onNavClick(module.id, item.id)}
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.75rem',
+                                padding: '0.6rem 1.5rem 0.6rem 3rem',
+                                cursor: 'pointer',
+                                backgroundColor: isActive ? 'rgba(37, 99, 235, 0.08)' : 'transparent',
+                                borderLeft: isActive ? '3px solid #2563eb' : '3px solid transparent',
+                                transition: 'all 0.2s ease',
+                                color: isLocked ? '#94a3b8' : isActive ? '#1d4ed8' : '#475569',
+                                opacity: isLocked ? 0.7 : 1
+                              }}
+                            >
+                              <div style={{
+                                color: isLocked ? '#94a3b8' : isActive ? '#2563eb' : '#64748b',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                              }}>
+                                {isLocked ? <Lock size={16} color="#ea580c" /> : item.icon}
+                              </div>
+                              <span style={{
+                                fontWeight: isActive ? '600' : '500',
+                                fontSize: '0.95rem',
+                                flex: 1
+                              }}>
+                                {item.label}
+                              </span>
+                              {isCompleted && !isLocked && (
+                                <CheckCircle size={15} color="#10b981" fill="#d1fae5" style={{ flexShrink: 0 }} />
+                              )}
+                              {isLocked && (
+                                <span style={{ fontSize: '0.72rem', color: '#ea580c', fontWeight: 700, background: '#ffedd5', padding: '2px 6px', borderRadius: 4 }}>Locked</span>
+                              )}
                             </div>
-                            <span style={{
-                              fontWeight: isActive ? '600' : '500',
-                              fontSize: '0.95rem',
-                              flex: 1
-                            }}>
-                              {item.label}
-                            </span>
-                            {isCompleted && !isLocked && (
-                              <CheckCircle size={15} color="#10b981" fill="#d1fae5" style={{ flexShrink: 0 }} />
-                            )}
-                            {isLocked && (
-                              <span style={{ fontSize: '0.72rem', color: '#ea580c', fontWeight: 700, background: '#ffedd5', padding: '2px 6px', borderRadius: 4 }}>Locked</span>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </React.Fragment>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </React.Fragment>
           );
         })}
       </div>
