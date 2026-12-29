@@ -1506,6 +1506,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd6_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
       { id: 'd6_quiz_summary', label: '7. MCQ Quiz & Day 6 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m7',
+    title: 'Day 7 — Python Lists, Tuples & Sets',
+    items: [
+      { id: 'd7_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd7_lists', label: '2. Introduction & Python Lists', icon: <List size={18} /> },
+      { id: 'd7_tuples_sets', label: '3. Python Tuples & Sets', icon: <Layers size={18} /> },
+      { id: 'd7_practice_sandbox', label: '4. Interactive Sandbox & Exercises', icon: <Code size={18} /> },
+      { id: 'd7_project', label: '5. Practical Project: Student Analyser', icon: <Cpu size={18} /> },
+      { id: 'd7_assignment', label: '6. Day 7 Assignment & Assessment', icon: <PenTool size={18} /> },
+      { id: 'd7_quiz_summary', label: '7. MCQ Quiz & Day 7 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
