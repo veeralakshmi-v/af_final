@@ -1467,6 +1467,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd3_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
       { id: 'd3_quiz_summary', label: '7. MCQ Quiz & Day 3 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m4',
+    title: 'Day 4 — Python Operators & Conditional Statements',
+    items: [
+      { id: 'd4_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd4_arith_assign', label: '2. Arithmetic & Assignment Operators', icon: <Cpu size={18} /> },
+      { id: 'd4_comp_logic_other', label: '3. Comparison, Logical & Other Operators', icon: <Shield size={18} /> },
+      { id: 'd4_conditionals', label: '4. Conditional Statements & Decision Making', icon: <GitBranch size={18} /> },
+      { id: 'd4_practicals', label: '5. Practical Activities', icon: <Terminal size={18} /> },
+      { id: 'd4_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
+      { id: 'd4_quiz_summary', label: '7. MCQ Quiz & Day 4 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
