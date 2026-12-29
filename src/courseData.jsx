@@ -1519,6 +1519,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd7_assignment', label: '6. Day 7 Assignment & Assessment', icon: <PenTool size={18} /> },
       { id: 'd7_quiz_summary', label: '7. MCQ Quiz & Day 7 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m8',
+    title: 'Day 8 — Python Dictionaries & Strings',
+    items: [
+      { id: 'd8_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd8_dicts', label: '2. Dictionaries, Methods & Advanced Dicts', icon: <Database size={18} /> },
+      { id: 'd8_strings', label: '3. Python Strings, Methods & Formatting', icon: <Type size={18} /> },
+      { id: 'd8_practice_sandbox', label: '4. Interactive Sandbox & 13 Exercises', icon: <Code size={18} /> },
+      { id: 'd8_project', label: '5. Practical Project: Customer Manager', icon: <Cpu size={18} /> },
+      { id: 'd8_assignment', label: '6. Day 8 Assignment & Assessment', icon: <PenTool size={18} /> },
+      { id: 'd8_quiz_summary', label: '7. MCQ Quiz & Day 8 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
