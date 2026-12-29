@@ -1493,6 +1493,19 @@ export const genaiAgenticAiCourseData = [
       { id: 'd5_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
       { id: 'd5_quiz_summary', label: '7. MCQ Quiz & Day 5 Summary', icon: <HelpCircle size={18} /> }
     ]
+  },
+  {
+    id: 'genai_agentic_m6',
+    title: 'Day 6 — Python Functions & Reusable Programming',
+    items: [
+      { id: 'd6_intro', label: '1. Introduction & Learning Objectives', icon: <Compass size={18} /> },
+      { id: 'd6_builtin_udf', label: '2. Built-in & User-Defined Functions', icon: <Cpu size={18} /> },
+      { id: 'd6_params_return', label: '3. Parameters, Arguments & Return Values', icon: <Layers size={18} /> },
+      { id: 'd6_scope_args_lambda', label: '4. Variable Scope, Advanced Args & Lambda', icon: <Shield size={18} /> },
+      { id: 'd6_practicals', label: '5. Practical Activities', icon: <Terminal size={18} /> },
+      { id: 'd6_assignment_project', label: '6. Assignment & Mini Project', icon: <PenTool size={18} /> },
+      { id: 'd6_quiz_summary', label: '7. MCQ Quiz & Day 6 Summary', icon: <HelpCircle size={18} /> }
+    ]
   }
 ];
 
